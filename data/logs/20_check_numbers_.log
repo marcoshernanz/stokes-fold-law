@@ -1,0 +1,5 @@
+$ python paper/check_numbers.py
+9 inequalities of the last two subsections checked
+148 entries checked, 0 failures
+floating point: A0 = 0.6410, amplitude of q = 2.2985, P^Q = -0.6083, A_lambda = 1.3730, phi_lambda = -0.8341
+bounds for A_lambda: [0.01819, 103.837];  sup |q| <= 68.978;  6 pi lam/L = 2.6321

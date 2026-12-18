@@ -1,0 +1,4 @@
+$ python rig/table.py 6600 2
+edges done 24.181052923202515
+cells done 40.98680090904236
+written ./data/table_6600.pkl

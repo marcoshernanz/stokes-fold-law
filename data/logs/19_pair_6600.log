@@ -1,0 +1,5 @@
+$ python rig/pair.py 6600
+moments below the cut: |m| in [0.59309, 0.61532], phase in [0.6014, 0.6384]  (neck part <= 5.37e-03);  |c^| in [0.9907, 1.0279]
+errors: Wronskian 4.64e-03, theta 1.57e-02 (39 blocks, sum X TV = 75339.0), C 3.17e-03, lam 3.00e-03;  e0 = 2.652e-02
+(2/omega)|m|^2 in [0.5876, 0.6325];  s0 = 0.0451, alpha0 = 0.0452, phase width 0.0370, delta0 = 0.0822
+consecutive folds below a_ref:  a_n / a_(n+1) in [72.465, 91.209]   (exp(pi/kappa) = 81.2985)

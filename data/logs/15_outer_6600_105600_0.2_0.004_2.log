@@ -1,0 +1,6 @@
+$ python rig/outer.py 6600 105600 0.2 0.004 2
+trough lemma: L = 3.5095, A_L >= 0.71999, G_L <= 1.3455, I1 <= 5.1501, theta = 0.0775, sup on [L, L+1] 0.5714;  |z| <= 0.5714 e^-l, |w| <= 1.4973 e^-l
+fine table N = 105600: cells 99200 .. 105599 of B, 6524 pieces, 1503 collocation cells (largest 0.2939, the first 0.0038), sigma_T = 10.657, l_T = 7.669, tail mass 7.00e-04  (1 s)
+matrices assembled (103 s)
+||K|| <= 4.6849, ||Z|| = 4.1163, q = 0.01804 (residual 1.45e-11, intervals 0.01804);  max T = 3.1488, zeta_n = 4.2067;  e_n = 0.00961 (finite rows 0.00961 at row 824, tail rows 0.00182)
+||(1 - K)^-1|| <= 4.3840   for all a <= a_ref   (int_B |w| dl <= 2.7666)   (103 s)

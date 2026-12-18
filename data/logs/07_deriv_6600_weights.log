@@ -1,0 +1,4 @@
+$ python rig/deriv.py 6600 weights
+a priori: sup|z| <= 5.808, sup|d_l F| <= 15.691, sup|d_l z| <= 31.55;  sup|theta0 - thetabar| <= 5.85e-18, sup|d_l^2 thetabar| <= 0.118
+|z_0 - d_l thetabar| <= 1.925e-08 (Landau);  sup|z_0| <= 0.19268;  ZRb = 3.550e-08, ZLb = 2.554e-02
+column weights zin, zout, zLs added

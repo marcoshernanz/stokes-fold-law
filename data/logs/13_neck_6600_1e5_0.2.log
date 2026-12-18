@@ -1,0 +1,5 @@
+$ python rig/neck.py 6600 1e5 0.2
+neck: cells 1719 .. 6199 (u from 9.998e+04 a to 0.2008);  int_A |eps| dl <= 0.12760, sup_A |eps| <= 0.09785, sup_B |eps| <= 0.5781
+flat part (a < a_ref): sup |eps| <= 1.054e-04, int |eps| dl <= 6.146e-04, contributes <= 1.129e-03
+gamma_A <= 0.24177   gamma_AB <= 0.04453   (conjugate kernel: 0.18205, 0.01426)
+source varrho:  k_A <= 0.12404   k_AB <= 0.05417   (conjugate kernel: 0.09031, 0.01735);  int_A varrho dl <= 0.06142

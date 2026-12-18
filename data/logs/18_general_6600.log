@@ -1,0 +1,3 @@
+$ python rig/general.py 6600
+general wave, a <= a_ref (cut at u1 = 0.0500): spectral radius of the system 0.8569
+sup_{u < u1} |hper| <= 3.2467 a,   sup_{u > u1} |hper| <= 29.9651 a,   sup_neck |Y| <= 2.0368 a,   |Ldot| <= 304.5590 a

@@ -1,0 +1,6 @@
+$ python rig/inner.py 26400 1e5 6600
+inner zone: u <= 9.998e+04 a (edge 6876, l = -35.802);  inflation: theta 5.23e-08, z 5.25e-05, Ys 2.89e-07 (relative), E-term at the edge 1.05e-03
+first cell: E_1/a = 4.894e-04, TV(theta) <= 1.518e-04, |Ys/a + i| <= 8.091e-04, source moment <= 1.435e-03
+M_I/a = ([0.5 +/- 0.0163]) + i ([0.4 +/- 0.0576]),  |M_I|/a <= 0.61595,  (2/omega)|M_I|/a <= 1.02893;  int_I |Fsrc| ds/s <= 0.9014 a;  non-oscillating part <= 2.927e-05 a
+sup_I |h|/a <= 1.01186,  sup_I |Y1|/a <= 0.83980
+I_inner/a^2 in [-0.87897, -0.86243]   (int |integrand| = 1.2227, first cell +- 6.61e-04)

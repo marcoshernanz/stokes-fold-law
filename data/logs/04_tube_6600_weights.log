@@ -1,0 +1,16 @@
+$ python rig/tube.py 6600 weights
+lc = -25.9996 (edge 3030), u = 1.022e-11;  m* = lc + 16.001 (edge 5170), E*^2 = 2.07e-09
+theta0(lc) - pi/6 = [-1.8805676e-10 +/- 1.59e-18],  |Ac/Ec - 1| <= 1.115e-09,  beta' = 1.115e-09
+Fmax 1.08010  Cmax 2.09911  cS 2.31176  cA 4.36194  theta_max 0.530209  cos_min 0.862701
+eps_- (reference) 1.13e-10   eps_- (tube) 5.00e-08
+   lc -20: Theta 1.771e-01  Phi 2.725e-01  nu* 6.683e-01
+   lc -15: Theta 9.191e-04  Phi 9.120e-04  nu* 3.984e-03
+   lc -10: Theta 3.588e-06  Phi 1.123e-05  nu* 3.539e-05
+   lc  -5: Theta 1.217e-08  Phi 1.252e-07  nu* 2.796e-07
+   lc  -1: Theta 4.621e-10  Phi 1.586e-09  nu* 4.990e-09
+   lc  +1: Theta 6.078e-10  Phi 7.894e-10  nu* 4.059e-09
+   lc  +5: Theta 1.797e-08  Phi 1.397e-08  nu* 4.295e-08
+   lc +10: Theta 9.899e-07  Phi 7.692e-07  nu* 1.937e-06
+   lc +15: Theta 5.487e-05  Phi 4.264e-05  nu* 1.066e-04
+   lc +20: Theta 3.040e-03  Phi 2.376e-03  nu* 5.938e-03
+column weights written

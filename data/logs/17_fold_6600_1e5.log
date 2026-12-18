@@ -1,0 +1,11 @@
+$ python rig/fold.py 6600 1e5
+inner zone: u <= 9.998e+04 a (edge 1719, l = -35.802);  inflation: theta 5.23e-08, z 5.25e-05, Ys 2.89e-07 (relative), E-term at the edge 1.05e-03
+first cell: E_1/a = 1.957e-03, TV(theta) <= 6.214e-04, |Ys/a + i| <= 3.253e-03, source moment <= 5.772e-03
+M_I/a = ([0.5 +/- 0.0358]) + i ([0.4 +/- 0.0800]),  |M_I|/a <= 0.64674,  (2/omega)|M_I|/a <= 1.08036;  int_I |Fsrc| ds/s <= 0.9288 a;  non-oscillating part <= 2.974e-05 a
+sup_I |h|/a <= 1.01191,  sup_I |Y1|/a <= 0.83999
+I_inner/a^2 in [-0.89435, -0.84344]   (int |integrand| = 1.2361, first cell +- 2.66e-03)
+inner zone: constants of the table 105600
+closing: d1 = 1.01543, 1 - gamma_A - gamma_AB zeta >= 0.5630;  sup |h|/a <= 1.8036 (neck), 7.9070 (outer);  sup |Y1|/a <= 1.2619 (inner zone and neck), 23.1373 (outer)
+int_{|u| > R1 a} h'^2 du <= 5.7676 a/R1   (sources below R1 a/2: 0.8419, beyond: 2.2023)
+tail of I/a^2 (times R1):  g 16.537,  hh2 20.805,  ph2h 11.069,  p2h3 1.309,  Yth 0.002,  pYth 0.000;  outer region 6.82e-15
+I(a)/a^2 in [-0.87533, -0.86697]   at every fold with a <= a_ref   (inner part [-0.87483, -0.86747], the rest <= 4.97e-04)

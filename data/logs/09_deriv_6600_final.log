@@ -1,0 +1,10 @@
+$ python rig/deriv.py 6600 final
+a priori: sup|z| <= 5.808, sup|d_l F| <= 15.691, sup|d_l z| <= 31.55;  sup|theta0 - thetabar| <= 5.85e-18, sup|d_l^2 thetabar| <= 0.118
+|z_0 - d_l thetabar| <= 1.925e-08 (Landau);  sup|z_0| <= 0.19268;  ZRb = 3.550e-08, ZLb = 2.554e-02
+in    rows: |src| <= 5.921e-06 at row 1 (KK[beta] 1.37e-06, column term 1.00e-12, int|D_a - D_0| 7.88e-06)
+out   rows: |src| <= 9.912e-06 at row 6598 (KK[beta] 5.34e-06, column term 1.00e-12, int|D_a - D_0| 7.91e-06)
+neck  rows: |src| <= 2.310e-07 exp(-0.1 t) + 2.733e-08 exp(-0.6 t')   (KK[beta]: 7.98e-09, 7.20e-10;  D Z: 3.52e-08 + 1.88e-07, 2.66e-08)
+|z_a - Z_tau| <= delta_z om_tau,  delta_z = 9.912e-06 / (1 - 0.810423) = 5.229e-05
+weight min(E,1)^0.6: outer rows 0.793549, norm of D_a <= 0.810423;  |rho_a| <= 1.6551 min(E,1)^0.6;  |w_a| <= 8.731 min(E,1)^0.6
+weight om_in: norm of D_a <= 0.804969;  |r_a| <= 0.5667 (inner rows), 8.614e-09 om_in (neck and outer rows);  |v_a| <= 2.906 om_in
+max theta0 in [0.530208178, 0.530208533] rad;  max of theta_a, a <= a_ref (and of the inner solution): [30.3786879, 30.3787142] degrees
