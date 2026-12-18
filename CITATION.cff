@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "Stokes Waves Near the Highest Wave: All Turning Points and the Law of Longuet-Higgins and Fox"
+authors:
+  - family-names: Hernanz
+    given-names: Marcos
+repository-code: "https://github.com/marcoshernanz/stokes-fold-law"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Stokes Waves Near the Highest Wave: All Turning Points and the Law of Longuet-Higgins and Fox"
+  authors:
+    - family-names: Hernanz
+      given-names: Marcos
+  year: 2026
+  notes: "Preprint"
