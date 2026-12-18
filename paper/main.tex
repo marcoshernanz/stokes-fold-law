@@ -1,0 +1,99 @@
+% Build: latexmk (settings in .latexmkrc; the PDF is build/main.pdf). Appearance is in preamble.tex.
+% Figures: python paper/make_figures.py (from the repository root) writes figures/fig_law.pdf and figures/fig_inner.pdf
+% from data/float_law.json (made by experiments/float_law.py) and data/pair_6600.json.
+% Numbers: python paper/check_numbers.py compares the constants quoted in the text with the files in data/.
+\documentclass[11pt, a4paper]{article}
+\input{preamble}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\aref}{a_{\mathrm{ref}}}
+\newcommand{\Href}{H_{\mathrm{ref}}}
+\newcommand{\Hend}{H_{\mathrm{end}}}
+\newcommand{\hper}{h}
+\newcommand{\Lop}{\mathcal{L}}
+\newcommand{\lamh}{\hat\lambda}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\pv}{\mathrm{p.v.}\!}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\om}{\omega}
+% Address of the deposit of the programs and data, and the commit that the text describes.
+\newcommand{\depositaddress}{\href{https://github.com/marcoshernanz/stokes-fold-law}{\texttt{https://github.com/\allowbreak marcoshernanz/\allowbreak stokes-fold-law}}}
+\newcommand{\depositcommit}{\href{https://github.com/marcoshernanz/stokes-fold-law/tree/16bf29fe37ed712174ad1128ac42731c67080f7c}{\texttt{16bf29fe37ed}}}
+\newcommand{\deposit}{the repository \depositaddress}
+
+\title{Stokes Waves Near the Highest Wave:\\ All Turning Points and the Law of\\ Longuet-Higgins and Fox}
+\runningtitle{Stokes Waves Near the Highest Wave}
+\author{Marcos Hernanz}
+\contact{marcos@hernanz.io}
+\headnote{\textbf{Technical report}}
+
+\emergencystretch=2em
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  We study the branch of periodic gravity waves on deep water, the Stokes waves, from the flat surface to the wave
+  of greatest height. Buffoni, Dancer and Toland proved that this branch contains infinitely many points that are
+  turning points or bifurcation points and left open which of the two occurs, and Longuet-Higgins and Fox
+  predicted by matched asymptotic expansions that the speed oscillates infinitely often according to an explicit
+  law. We prove that every singular point of the branch is a nondegenerate fold. In terms of the reciprocal $a$ of
+  Nekrasov's parameter the folds beyond the tenth form a sequence $a_{11}>a_{12}>\cdots\to0$, the ratios $a_n/a_{n+1}$ lie in
+  $[72.46,91.21]$ for every $n\ge11$ and converge to $\ee^{\pi/\kappa}=81.2985\ldots$, where
+  $\kappa\tanh(\pi\kappa/2)=1/\sqrt3$, and the squared speed is
+  $\lambda^*+\mathcal{A}\,a\cos(\kappa\log a+\varphi)+o(a)$ with $\mathcal{A}>0$. The energy and the momentum obey the
+  same law with another phase, and they have a critical point between any two consecutive folds. At every fold the
+  Morse index increases by one, no waves of the same period bifurcate from the branch, symmetric or not, and the
+  number of real unstable eigenvalues of the linearized water wave problem is at least the number of folds passed, so
+  it tends to infinity. Waves of twice the period, and of every prime multiple of the period, do bifurcate, at
+  infinitely many points that accumulate at the highest wave, and for perturbations of twice the period the
+  number of real unstable eigenvalues is at least twice the number of folds passed, up to a bounded term. On the way we prove that the waves converge to a wave with a corner of $120^\circ$, that their
+  rescaled crests converge to a solution of the inner problem of Longuet-Higgins and Fox, and that the maximal slope of
+  the waves of the branch near the highest one lies between $30.3786878^\circ$ and $30.3787142^\circ$. The proof is
+  computer-assisted. It combines a contraction for Nekrasov's equation that is uniform up to the highest wave, around a
+  two-scale approximation built from a single validated wave, with a Green's function for the linearization at the
+  corner flow and an identity of Wronskian type between two waves, and all constants are enclosed in interval
+  arithmetic.
+\end{abstract}
+
+\tableofcontents
+
+\input{sec_intro}
+\input{sec_results}
+\input{sec_nonlinear}
+\input{sec_linear}
+\input{sec_bounds}
+\input{sec_pair}
+\input{sec_consequences}
+\input{sec_computations}
+
+% This heading stays on the page of the last section.
+\gdef\sectionpage{\gdef\sectionpage{\clearpage}}
+\section*{Use of AI}
+\addcontentsline{toc}{section}{Use of AI}\markboth{Use of AI}{}
+
+This work was carried out by the AI systems Claude Fable 5.2 and Claude Opus 5.5 (Anthropic), which produced the
+mathematical arguments, the programs and the writing under the direction of the author.
+
+\input{sec_appendix}
+
+\bibliography{references}
+
+\end{document}

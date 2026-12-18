@@ -1,0 +1,287 @@
+\section{Two Waves: the Folds and the Law}
+\label{sec:pair}
+
+The bounds of \cref{sec:bounds} do not locate the zeros of $\lambda_a$: the supremum norm loses the phase of
+the oscillation. The phase is recovered from an identity for \emph{two} waves. For $a\le\aref$ let
+\begin{equation}
+  \lamh_a=\frac{\lambda_a}{a}=\frac{1}{2\pi}\frac{\dd L}{\dd a}, \qquad
+  q_a=\frac1a\int_0^\pi\rho_a\hper_a\,\dd u, \qquad \mathbf{v}(a)=(\lamh_a,q_a)\in\R^2,
+  \label{eq:v-vector}
+\end{equation}
+and for two vectors of the plane write $\mathbf{v}\wedge\mathbf{w}=v_1w_2-v_2w_1$. By \cref{thm:signI}, at a
+zero of $\lamh$ the derivative $\dd\lamh/\dd a$ is not zero and has the sign of $q_a$.
+
+\subsection{The Identity}
+
+Let $m_a$ be the moment of the source $f$ of \cref{eq:rep} below the neck point $\xi_c=\ee^{l_c}$,
+\begin{equation}
+  m_a=\Bigl(\frac{a}{\aref}\Bigr)^{\ii\kappa}\frac1a\int_0^{\xi_c}s^{-\ii\kappa}f_a(s)\frac{\dd s}{s}
+  =\abs{m_a}\ee^{\ii\varphi_a} .
+  \label{eq:moment}
+\end{equation}
+
+\begin{proposition}
+  \label{prop:pair}
+  For all $a,b\in(0,\aref]$,
+  \begin{equation}
+    \mathbf{v}(a)\wedge\mathbf{v}(b)=\frac2\om\abs{m_a}\abs{m_b}\sin\Bigl(\kappa\log\frac ab+\varphi_b-\varphi_a\Bigr)+e(a,b),
+    \qquad\abs{e(a,b)}\le e_0=0.02653,
+    \label{eq:pair}
+  \end{equation}
+  and for all $a\le\aref$
+  \begin{equation}
+    0.59309\le\abs{m_a}\le0.61533, \qquad 0.6014\le\varphi_a\le0.6385 .
+    \label{eq:moment-box}
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  As in \cref{lem:green} we use $\zeta=\ee^{t+\ii\varphi}$ in the quarter plane. For the harmonic extensions of
+  $\hper_a$ and $\hper_b$ let
+  \[
+    W(t)=\int_0^{\pi/2}\bigl(\hper_a\,\partial_t\hper_b-\hper_b\,\partial_t\hper_a\bigr)\,\dd\varphi .
+  \]
+  Since both functions are harmonic, satisfy a Neumann condition at $\varphi=\pi/2$, and satisfy
+  $-\partial_\varphi\hper=\xi\abs{D_\xi}\hper$ at $\varphi=0$, \cref{eq:halfplane} gives
+  \[
+    \frac{\dd W}{\dd t}=(\varepsilon_a-\varepsilon_b)\hper_a\hper_b+\lambda_a\varrho_a\hper_b-\lambda_b\varrho_b\hper_a
+    \qquad\text{at }\xi=\ee^t,
+  \]
+  and $W(t)\to0$ as $t\to\pm\infty$, because the crest and the trough are regular points of both functions.
+  Integrating from the cut $t=l_c$ to infinity,
+  \begin{equation}
+    \lambda_a\int_{l_c}^\infty\varrho_a\hper_b\,\dd l-\lambda_b\int_{l_c}^\infty\varrho_b\hper_a\,\dd l
+    =-W(l_c)+\int_{l_c}^\infty(\varepsilon_b-\varepsilon_a)\hper_a\hper_b\,\dd l .
+    \label{eq:green2}
+  \end{equation}
+  We evaluate $W(l_c)$ with the eigenfunctions $f_j$ of \cref{lem:green}. Write $\hper=a\eta+\phi$ and
+  $\phi=\sum_ja_j(t)f_j(\varphi)$. By \cref{eq:a0},
+  \[
+    a_0=-\frac{f_0(0)}{\kappa}\operatorname{Im}\bigl(\ee^{\ii\kappa t}M(t)\bigr),\qquad
+    a_0'=-f_0(0)\operatorname{Re}\bigl(\ee^{\ii\kappa t}M(t)\bigr),\qquad
+    M(t)=\int_{-\infty}^t\ee^{-\ii\kappa t'}f(\ee^{t'})\,\dd t',
+  \]
+  so the mode $j=0$ contributes
+  $(f_0(0)^2/\kappa)\operatorname{Im}(M_a\overline{M_b})=(2/\om)\operatorname{Im}(M_a\overline{M_b})$ to $W$.
+  By the definition \cref{eq:moment} and after division by $ab$ this is the main term of \cref{eq:pair},
+  with the sign of \cref{eq:green2}. By \cref{eq:aj}
+  the modes $j\ge1$ satisfy $\abs{a_j}\le(c_j/2P_j)^{1/2}\mathcal{E}_j$ and
+  $\abs{a_j'}\le(P_jc_j/2)^{1/2}\mathcal{E}_j$ with
+  $\mathcal{E}_j(t)=\int\ee^{-P_j\abs{t-t'}}\abs{f(\ee^{t'})}\,\dd t'$, so they contribute at most
+  $\sum_jc_j\mathcal{E}_j^a\mathcal{E}_j^b$; the cross terms with $\eta$ are of the order
+  $(a+b)/\xi_c$. The sums are bounded at the row $l_c$ as in the neck, with the bounds of
+  \cref{prop:closing}. This is the error $e_W\le4.645\cdot10^{-3}$.
+
+  On the left of \cref{eq:green2} we replace $\varrho_a$ by $\varrho_b$ in the first integral and
+  $\varrho_b$ by $\varrho_a$ in the second, and extend the integrals to all of $\R$. Beyond $l_c$ both waves
+  are within the tube of the reference wave, so $\abs{\varrho_a-\varrho_b}$ is of the order $10^{-6}\varrho$; below $l_c$ the function $\varrho$ is less than $10^{-12}$. With \cref{prop:closing} this is the
+  error $e_\lambda\le3.003\cdot10^{-3}$, and the left side becomes $ab\,(\lamh_aq_b-\lamh_bq_a)$.
+
+  On the right, $\varepsilon_b-\varepsilon_a=(C_b-C_a)/3-(z_b-z_a)$. The first part is bounded pointwise by the
+  tube, which gives $e_C\le3.173\cdot10^{-3}$. For the second part the tube only gives
+  $\abs{z_a-z_b}\le2\delta_z$, which is too large when it is multiplied by the bounds for $\hper$ on the outer
+  region and integrated. Since $z=\partial_l\theta$, we integrate by parts:
+  \[
+    \int_{l_c}^\infty(z_b-z_a)\hper_a\hper_b\,\dd l=\bigl[(\theta_b-\theta_a)\hper_a\hper_b\bigr]_{l_c}^\infty
+    -\int_{l_c}^\infty(\theta_b-\theta_a)\,\partial_l(\hper_a\hper_b)\,\dd l ,
+  \]
+  with $\abs{\theta_a-\theta_b}\le4.004\,r_\theta$ beyond $l_c$. The total variation of $\hper$ is bounded on the
+  dyadic blocks $[p,2p]$, $p=2^ku(l_c)$, from $\hper'=-\mathcal{H}[V\hper+\lambda_a\rho]$: the part of the
+  source below $p/2$ is treated as in the proof of \cref{thm:signI} and the rest in $L^2$. There are $39$
+  blocks up to the trough, and the result is $e_\theta\le1.5706\cdot10^{-2}$.
+
+  Finally $m_a$ differs from the moment $m^{\mathrm I}_a$ of \cref{eq:inner-const} by the integral of the
+  source over the neck below $l_c$, which is at most $5.38\cdot10^{-3}$ by the bounds of the neck, and by the
+  terms with $\lambda_a$ on the inner zone, which are below $10^{-10}$ and are included in this number. This gives
+  \cref{eq:moment-box}, and $e_0=e_W+e_\lambda+e_C+e_\theta$.
+\end{proof}
+
+The identity \cref{eq:pair} says that the vectors $\mathbf{v}(a)$ rotate: in terms of
+$\beta(a)=\kappa\log a-\varphi_a$,
+\[
+  \mathbf{v}(a)\wedge\mathbf{v}(b)=\frac2\om\abs{m_a}\abs{m_b}\sin\bigl(\beta(a)-\beta(b)\bigr)+e(a,b) .
+\]
+The function $\beta$ is continuous on $(0,\aref]$ (\cref{lem:regular}) with
+$\beta(a)-\kappa\log a\in[-0.6385,-0.6014]$, so it takes every value below $\beta(\aref)$; it need not be
+monotone. Let
+\begin{equation}
+  s_0=\frac{e_0\,\om}{2\min\abs{m}^2}\le0.04515, \qquad \alpha_0=\arcsin s_0\le0.04516, \qquad
+  \delta_0=\alpha_0+\Delta\varphi\le0.08217 ,
+  \label{eq:s0}
+\end{equation}
+where $\Delta\varphi\le0.03701$ is the length of the interval of the phases. The program computes $s_0$,
+$\alpha_0$, $\Delta\varphi$ and $\delta_0$ from the unrounded enclosures, and the numbers printed here are these
+values rounded up; they are slightly smaller than what the rounded numbers of \cref{eq:moment-box} and
+$e_0\le0.02653$ give.
+
+\subsection{Proof of \texorpdfstring{\cref*{thm:folds}}{Theorem 2}(a) and (b)}
+\label{sec:proof-folds}
+
+\begin{lemma}
+  \label{lem:rotation}
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+    \item $\mathbf{v}(a)\neq0$ for all $a\le\aref$.
+    \item If $a>b$ are zeros of $\lamh$, then $\beta(a)-\beta(b)\in\pi\Z+[-\alpha_0,\alpha_0]$.
+    \item There are no two zeros $a>b$ of $\lamh$ with $\abs{\beta(a)-\beta(b)}\le\alpha_0$.
+    \item If $b<a\le\aref$ and $\beta(a)-\beta(b)>\pi+2\arcsin(\sqrt2\,s_0)$, then $\lamh$ takes both signs
+          on $(b,a)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) Choose $b$ with $\beta(b)=\beta(a)-\pi/2$. Then
+  $\mathbf{v}(a)\wedge\mathbf{v}(b)\ge(2/\om)\min\abs m^2-e_0>0$.
+
+  (ii) If $\lamh_a=\lamh_b=0$, the left side of \cref{eq:pair} vanishes, so
+  $\abs{\sin(\beta(a)-\beta(b))}\le s_0$.
+
+  (iii) Suppose there are such zeros. The zeros of $\lamh$ are simple by \cref{thm:signI}, so there are
+  finitely many in $[b,a]$. For $b<c<a$ we have $\kappa\log b<\kappa\log c<\kappa\log a$, so by
+  \cref{eq:moment-box} the number $\beta(c)$ lies in $[\beta(b)-\Delta\varphi,\beta(a)+\Delta\varphi]$, within
+  $\alpha_0+\Delta\varphi$ of $\beta(a)$. If $c$ is a zero, then $\abs{\beta(c)-\beta(a)}\le\alpha_0$ by (ii), because
+  $\alpha_0+\Delta\varphi<\pi-\alpha_0$. Two zeros in $[b,a]$ therefore have values of $\beta$ that differ by at most
+  $2\alpha_0<\pi-\alpha_0$, hence by at most $\alpha_0$, again by (ii). We may therefore assume that $a$ and
+  $b$ are consecutive zeros.
+  Then $\dd\lamh/\dd a$ has opposite signs at $a$ and $b$, and so do $q_a$ and $q_b$ by \cref{thm:signI}.
+  Choose $c$ with $\beta(c)=\beta(a)-\pi/2$. Since $\lamh_a=0$, \cref{eq:pair} gives
+  $-\lamh_cq_a=\mathbf{v}(a)\wedge\mathbf{v}(c)>0$, and since $\abs{\beta(b)-\beta(c)-\pi/2}\le\alpha_0$ and
+  $\cos\alpha_0>s_0$ also $-\lamh_cq_b=\mathbf{v}(b)\wedge\mathbf{v}(c)>0$. So $q_aq_b>0$, a contradiction.
+
+  (iv) Fix $c_1\le\aref$ and $c_2$ with $\beta(c_2)=\beta(c_1)-\pi/2$. By \cref{eq:pair} the vectors
+  $\mathbf{v}(c_1)$ and $\mathbf{v}(c_2)$ are linearly independent, so
+  $(0,1)=\alpha\mathbf{v}(c_1)+\beta'\mathbf{v}(c_2)$, and
+  \[
+    \lamh_a=\mathbf{v}(a)\wedge(0,1)=\frac2\om\abs{m_a}\bigl(\alpha\abs{m_{c_1}}\sin(\beta(a)-\beta(c_1))
+    +\beta'\abs{m_{c_2}}\cos(\beta(a)-\beta(c_1))\bigr)+e'
+  \]
+  with $\abs{e'}\le(\abs\alpha+\abs{\beta'})e_0$.
+  The bracket is $R\sin(\beta(a)-\beta(c_1)+\chi)$ with
+  $R\ge\min\abs m\,(\alpha^2+\beta'^2)^{1/2}\ge\min\abs m\,(\abs\alpha+\abs{\beta'})/\sqrt2$. Hence $\lamh_a$ has
+  the sign of this sine whenever its modulus exceeds $\sqrt2s_0$. An interval longer than
+  $\pi+2\arcsin(\sqrt2s_0)$ contains points where the sine is above $\sqrt2s_0$ and points where it is below
+  $-\sqrt2s_0$, and $\beta$ takes on $(b,a)$ all values between $\beta(b)$ and $\beta(a)$.
+\end{proof}
+
+Since $\beta(a)\to-\infty$ as $a\to0$, \cref{lem:rotation}(iv) shows that $\lamh$ has infinitely many zeros;
+they accumulate only at $0$ because they are simple. Let $a>b$ be consecutive zeros. Then
+$\beta(a)-\beta(b)\ge-\Delta\varphi$, so by (ii) and (iii)
+$\beta(a)-\beta(b)\in k\pi+[-\alpha_0,\alpha_0]$ for an integer $k\ge1$, and $k\ge2$ is excluded by (iv),
+because $2\pi-\alpha_0>\pi+2\arcsin(\sqrt2s_0)$. Hence
+$\kappa\log(a/b)=\beta(a)-\beta(b)+\varphi_a-\varphi_b\in[\pi-\delta_0,\pi+\delta_0]$, which is
+\cref{thm:folds}(b); the bounds for the ratio are $\exp((\pi\mp\delta_0)/\kappa)$. Since
+$\dd\lambda/\dd a=-(6\pi\lambda/L)\lamh_a$ by \cref{eq:lambda}, the zeros of $\dd\lambda/\dd a$ in
+$(0,\aref]$ are those of $\lamh$, they are simple, and the sign of $\lambda''$ alternates. The numbering and the
+signs in \cref{thm:folds}(a) follow from \cref{lem:direction} below: the curve $\mathcal{C}$ passes the ten
+folds of \citet{hernanz2026} before the reference wave, the tenth is a minimum of $\lambda$, and
+the derivative of $\lambda$ along $\mathcal{C}$ does not vanish between it and the first zero below $\aref$,
+which is therefore a maximum.
+
+\subsection{The Limit}
+
+\begin{proposition}
+  \label{prop:limit}
+  There is a complex number $\hat m$ with $0.59309\le\abs{\hat m}\le0.61533$ such that
+  \[
+    \mathbf{v}(a)\wedge\mathbf{v}(b)=\frac2\om\abs{\hat m}^2\sin\Bigl(\kappa\log\frac ab\Bigr)+r(a,b), \qquad
+    \sup_{b\le a\le c}\abs{r(a,b)}\to0\quad\text{as }c\to0 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  Let $b\le a$. We use \cref{eq:green2} with the cut at $\xi_T=\sqrt a$ in the place of $\xi_c$, and write
+  $o(1)$ for quantities that tend to zero as $a\to0$ uniformly in $b\le a$. The point $\xi_T$ lies in the neck
+  of both waves, and there $\abs{\varepsilon_a},\abs{\varepsilon_b}\le2C_\varepsilon a^{0.05}$ by
+  \cref{eq:eps-decay}.
+
+  \emph{The moments.} Let $M_a(t)$ be as in the proof of \cref{prop:pair}. For fixed $R$ the substitution
+  $s=a\sigma$ gives $a^{\ii\kappa}M_a(\log Ra)/a=\int_0^R\sigma^{-\ii\kappa}f_a(a\sigma)/a\,\dd\sigma/\sigma$. By
+  \cref{eq:inner-h} and \cref{thm:curve}(b), $\hper_a(a\sigma)/a$ converges for every $\sigma$ as $a\to0$, to
+  the function $\hat\hper$ given by the first two terms of \cref{eq:inner-h} for the inner solution $\Theta$,
+  and likewise $\varepsilon_a(a\sigma)$ converges, because $\theta_a(a\,\cdot)$ converges locally uniformly and
+  $\partial_lz_a$ is bounded (\cref{prop:derivatives}), while $\lambda_a\varrho_a/a\to0$ on the inner zone. The
+  integrands are bounded by an integrable function of $\sigma$ on $(0,R)$, uniformly in $a$ (near
+  $\sigma=0$ by \cref{lem:first-cell} and the bounds for $\hper$ and $f$ that follow it in
+  \cref{sec:app-first}), so the integrals converge to a
+  number $\hat m_R$.
+  Between $Ra$ and $\sqrt a$ the moment changes by at most
+  \[
+    \frac1a\int_{Ra}^{\sqrt a}\abs{f_a}\frac{\dd s}{s}\le
+    C\int_{Ra}^{\sqrt a}\bigl[(s/a)^{-0.1}+s^{0.6}+s^{4/3}+(s/a)^{-1}\bigr]\frac{\dd s}{s}\le C'(R^{-0.1}+a^{0.3}),
+  \]
+  by \cref{eq:eps-decay}, \cref{prop:closing}, $\varrho\le Cs^{4/3}$ and the decay of the source of $\eta$.
+  The same holds for the wave $b$ and the cut $\sqrt a\ge\sqrt b$. Hence $\hat m=\lim_R\hat m_R$ exists, and
+  $a^{\ii\kappa}M_a(\log\sqrt a)/a=\hat m+o(1)$ and $b^{\ii\kappa}M_b(\log\sqrt a)/b=\hat m+o(1)$. For $a<\xi_c^2$ the cut $\sqrt a$ lies below $\xi_c$, and the proof of \cref{prop:pair} shows that the moment
+  of \cref{eq:moment} with any cut between $R_1a$ and $\xi_c$ in the place of $\xi_c$ has a modulus in the
+  interval of \cref{eq:moment-box}, which gives the bounds for $\abs{\hat m}$.
+
+  \emph{The Wronskian.} The modes $j\ge1$ and the terms with $\eta$ contribute $o(ab)$ to $W(\log\sqrt a)$:
+  in $\mathcal{E}_j$ the sources near the cut are $o(a)$, respectively $o(b)$, by the bound on
+  $\varepsilon$, and the sources at a distance $d$ in $t$ are damped by $\ee^{-P_1d}$. So
+  $W/(ab)=(2/\om)\operatorname{Im}(\hat m\,a^{-\ii\kappa}\,\overline{\hat m\,b^{-\ii\kappa}})+o(1)
+  =-(2/\om)\abs{\hat m}^2\sin(\kappa\log(a/b))+o(1)$.
+
+  \emph{The remaining terms.} By \cref{prop:derivatives}(d),
+  $\abs{a\,\partial_a\theta_a(\xi)}\le2.91\,(\xi/Ka)^{-0.1}$ in the neck, with $K=E_c/\aref$, and
+  $\abs{a\,\partial_a\theta_a}\le2.91\,(a/\aref)^{0.1}$ beyond it. Integrating in $\log a$ gives
+  $\abs{\theta_a-\theta_b}\le29.1\max((\xi/Ka)^{-0.1},(a/\aref)^{0.1})\le Ca^{0.05}$ for
+  $\xi\ge\sqrt a$, and the same bound holds for $\abs{A_a/A_b-1}$ and for $\abs{C_a-C_b}$. For the derivative we
+  use the inequality of Landau: $\sup\abs{z_a-z_b}\le2(\sup\abs{\theta_a-\theta_b}\cdot2Z_1)^{1/2}\le Ca^{0.025}$
+  on $\xi\ge\sqrt a$. Therefore $\int_{\sqrt a<\xi<1/a}\abs{\varepsilon_a-\varepsilon_b}\,\dd l=o(1)$, and
+  the part $\xi>1/a$ is at most $3a$ by the decay at the trough (\cref{prop:outer}). With
+  $\abs{\hper_a\hper_b}\le900\,ab$ the last integral in \cref{eq:green2} is $o(ab)$. In the same way
+  $\int_{\xi>\sqrt a}\abs{\varrho_a-\varrho_b}\,\dd l=o(1)$ and $\int_{\xi<\sqrt a}\varrho\,\dd l=o(1)$, so the
+  left side of \cref{eq:green2} is $ab\,(\mathbf{v}(a)\wedge\mathbf{v}(b)+o(1))$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:folds}(c) and of \cref{eq:law}]
+  Let $x_a=\kappa\log a$ and $\mathfrak{m}=(2/\om)\abs{\hat m}^2$. Three vectors of the plane satisfy
+  $\mathbf{u}\,(\mathbf{v}\wedge\mathbf{w})+\mathbf{v}\,(\mathbf{w}\wedge\mathbf{u})+\mathbf{w}\,(\mathbf{u}\wedge\mathbf{v})=0$.
+  For $a\le b$ and $b'=b\,\ee^{-\pi/(2\kappa)}$ this identity and \cref{prop:limit} give, since
+  $\mathbf{v}$ is bounded (\cref{prop:closing}) and $\mathbf{v}(b)\wedge\mathbf{v}(b')=\mathfrak{m}+o(1)$,
+  \[
+    \mathbf{v}(a)=\mathbf{v}(b)\cos(x_a-x_b)-\mathbf{v}(b')\sin(x_a-x_b)+\epsilon_b(a)
+    =\mathbf{P}_b\cos x_a+\mathbf{Q}_b\sin x_a+\epsilon_b(a),
+  \]
+  with $\mathbf{P}_b=\mathbf{v}(b)\cos x_b+\mathbf{v}(b')\sin x_b$,
+  $\mathbf{Q}_b=\mathbf{v}(b)\sin x_b-\mathbf{v}(b')\cos x_b$ and $\sup_{a\le b}\abs{\epsilon_b(a)}\to0$ as
+  $b\to0$. Comparing two values $b_1>b_2$ at points $a\le b_2$ with $x_a\in2\pi\Z$ and
+  $x_a\in\pi/2+2\pi\Z$ shows that $\mathbf{P}_b$ and $\mathbf{Q}_b$ are Cauchy as $b\to0$. With their limits
+  $\mathbf{P}$ and $\mathbf{Q}$,
+  \begin{equation}
+    \mathbf{v}(a)=\mathbf{P}\cos(\kappa\log a)+\mathbf{Q}\sin(\kappa\log a)+o(1) \qquad (a\to0),
+    \label{eq:v-limit}
+  \end{equation}
+  and inserting this in \cref{prop:limit} gives $\mathbf{P}\wedge\mathbf{Q}=-\mathfrak{m}\neq0$. In
+  particular the first components satisfy $(P_1,Q_1)\neq0$, so
+  \[
+    \lamh_a=\mathcal{A}_0\cos(\kappa\log a-\varphi_0)+o(1), \qquad \mathcal{A}_0=(P_1^2+Q_1^2)^{1/2}>0 .
+  \]
+  By \cref{eq:lambda}, $\dd\lambda/\dd a=-(6\pi\lambda/L)\lamh_a$, and $\lambda\to\lambda^*$,
+  $L\to L^*=2\pi(3/\lambda^*)^{1/3}$. Since the derivative is bounded, $\lambda(a)-\lambda^*$ is its integral
+  from $0$ to $a$, and
+  \[
+    \int_0^a\cos(\kappa\log s-\varphi_0)\,\dd s=(1+\kappa^2)^{-1/2}\,a\cos(\kappa\log a-\varphi_0-\arctan\kappa).
+  \]
+  This is \cref{eq:law} with
+  $\mathcal{A}_\lambda=(6\pi\lambda^*/L^*)\mathcal{A}_0(1+\kappa^2)^{-1/2}$ and
+  $\varphi_\lambda=\pi-\varphi_0-\arctan\kappa$.
+
+  The zeros of $\lamh$ are those of $\mathcal{A}_0\cos(\kappa\log a-\varphi_0)+o(1)$, so for small $a$ they
+  lie in $o(1)$-neighborhoods, in the variable $\kappa\log a$, of the points $\varphi_0+\pi/2-k\pi$. By
+  \cref{lem:rotation}(iii) and \cref{thm:folds}(b) each neighborhood contains exactly one zero for large $k$.
+  Hence $\kappa\log a_n+n\pi$ converges, which is \cref{thm:folds}(c).
+\end{proof}
+
+\begin{remark}
+  \label{rem:amplitude}
+  The proof gives bounds for the amplitude. On one hand $\mathcal{A}_0\le\sup\abs{\lamh}\le48.48$ by
+  \cref{prop:closing}. On the other hand
+  $\mathfrak{m}=\abs{\mathbf{P}\wedge\mathbf{Q}}\le\mathcal{A}_0\,(P_2^2+Q_2^2)^{1/2}$, and
+  $(P_2^2+Q_2^2)^{1/2}\le\limsup\abs{q_a}\le69.2$ by \cref{prop:closing,prop:outer}, so
+  $\mathcal{A}_0\ge0.5875/69.2$. With $6\pi\lambda^*/L^*=2.632$ and $(1+\kappa^2)^{1/2}=1.2289$ this gives
+  $0.018\le\mathcal{A}_\lambda\le104$. In floating point $\mathcal{A}_0=0.64$, the amplitude of $q_a$ is
+  $2.30$, $\mathbf{P}\wedge\mathbf{Q}=-0.61$, and $\mathcal{A}_\lambda=1.37$ (\cref{fig:law}). The gap
+  between the bounds and the true value comes from the supremum norm in \cref{prop:closing}; the phase
+  $\varphi_0$ is determined by the outer problem for the highest wave, which the proof does not resolve.
+\end{remark}

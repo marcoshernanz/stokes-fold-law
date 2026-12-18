@@ -1,0 +1,169 @@
+\section{The Linearized Problem}
+\label{sec:linear}
+
+From now on $a\in(0,\aref]$ and $\theta_a$ is the wave of \cref{thm:curve}; a dot denotes $a\,\partial_a$ at a
+fixed value of the potential. Recall that $z=x+\ii y$ with $y$ downward, so the fluid is the half-plane
+$\psi>0$ of the variable $w=\phi+\ii\psi$, and that on the surface $z_w=\ee^{\ii\theta}/q$ with $q=A^{1/3}$.
+The conformal map is normalized by $z(0)=\frac32\ii a^{2/3}$, in accordance with $q^2=\frac23y$. We set
+\[
+  V=\frac{\cos\theta}{3A}-\theta', \qquad \rho=q\cos\theta>0, \qquad p=\frac{\sin\theta}{3A}=\frac{q'}{q},
+\]
+where a prime is the derivative in $u$, and we let $\abs{D}$ act on functions of $u$ of period $2\pi$. If $f$ is
+the boundary value of a bounded harmonic function in $\psi>0$, then $\abs{D}f=-\partial_\psi f$ on $\psi=0$.
+
+\subsection{The Function \texorpdfstring{$h$}{h}}
+
+Since $z(w+2\pi)=z(w)+L$, the function $\dot z-\lambda_aw$ with
+\begin{equation}
+  \lambda_a=\frac{a}{2\pi}\frac{\dd L}{\dd a}
+  \label{eq:lambda-a}
+\end{equation}
+has the period $2\pi$. Let
+\begin{equation}
+  \mathcal{Y}=\frac{\dot z-\lambda_aw}{z_w}, \qquad Y=\operatorname{Re}\mathcal{Y}, \qquad
+  \hper=\operatorname{Im}\mathcal{Y}\quad\text{on }\psi=0 .
+  \label{eq:Y}
+\end{equation}
+Geometrically, $\hper/q$ is the displacement of the surface along its normal when $a$ changes, after the
+stretching of the wavelength has been removed. We write $\hper_a$, $Y_a$, $V_a$, $\rho_a$ when the dependence on
+$a$ matters. By \cref{eq:lambda}, $\dd\lambda/\dd a=-(6\pi\lambda/L)\lambda_a/a$, so the zeros of $\lambda_a$ are
+the critical points of the speed.
+
+\begin{lemma}
+  \label{lem:h}
+  The function $\mathcal{Y}$ is holomorphic and bounded in the fluid and has the period $2\pi$. On the surface
+  $\hper$ is even, $Y$ is odd, $\hper(0)=a$, and
+  \begin{align}
+    (\abs{D}-V)\hper&=\lambda_a\rho, & Y'&=-V\hper-\lambda_a\rho, \label{eq:S}\\
+    \dot\theta&=\hper'-p\hper+Y\theta'-\lambda_aq\sin\theta, & A\,\partial_a(\log A)\,a&=\hper\cos\theta+Y\sin\theta. \label{eq:vg}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  At infinite depth $z-(L/2\pi)w$ tends to a constant, so $\dot z-\lambda_aw$ is bounded and $z_w\to L/2\pi$.
+  The parity follows from the symmetry $z(-\bar w)=-\overline{z(w)}$, and $\dot z(0)=\ii a^{2/3}$ gives
+  $\mathcal{Y}(0)=\ii a^{2/3}q(0)=\ii a$. Let $\Omega=\log z_w=-\log q+\ii\theta$. From
+  $\dot z=\mathcal{Y}z_w+\lambda_aw$ we get $\dot z_w/z_w=\mathcal{Y}_w+\mathcal{Y}\Omega_w+\lambda_a/z_w$, whose
+  real and imaginary parts on the surface are $-\dot q/q$ and $\dot\theta$:
+  \[
+    -\frac{\dot q}{q}=Y'-pY-\hper\theta'+\lambda_a\rho, \qquad
+    \dot\theta=\hper'+Y\theta'-p\hper-\lambda_aq\sin\theta .
+  \]
+  Bernoulli's condition $q^2=\frac23\operatorname{Im}z$, differentiated, gives
+  $2q\dot q=\frac23\operatorname{Im}(\mathcal{Y}z_w)=\frac23(Y\sin\theta+\hper\cos\theta)/q$. Since
+  $\dot A/A=3\dot q/q$ this is the second identity of \cref{eq:vg}, and inserting it in the first
+  line, the terms with $Y\sin\theta$ cancel and $Y'=-V\hper-\lambda_a\rho$ remains. Finally
+  $Y'=\partial_\phi\operatorname{Re}\mathcal{Y}=\partial_\psi\operatorname{Im}\mathcal{Y}=-\abs{D}\hper$ by
+  the Cauchy--Riemann equations.
+\end{proof}
+
+Let $\Lop_a=\abs{D}-V_a$. It is self-adjoint on $L^2(\T)$ with domain $H^1(\T)$ and compact resolvent, it
+preserves parity, and by \cref{eq:S} the function $\hper_a$ is in its kernel when $\lambda_a=0$. Two
+more solutions of inhomogeneous equations come from the symmetries of the problem.
+
+\begin{lemma}
+  \label{lem:symmetries}
+  Let $X=x-(L/2\pi)u$ and $\hper_{\mathrm d}=\frac32A\cos\theta-qX\sin\theta$. Then
+  \begin{equation}
+    \Lop_a\rho=-\frac{1}{3q^2}, \qquad \Lop_a\hper_{\mathrm d}=\frac{L}{2\pi}\rho-\frac32,
+    \label{eq:symm}
+  \end{equation}
+  and consequently, for the means over a period,
+  \begin{equation}
+    \langle\hper\rangle=\frac23\Bigl[\frac{L}{2\pi}\langle\rho\,\hper\rangle-\lambda_a\langle\hper_{\mathrm d}\,\rho\rangle\Bigr].
+    \label{eq:meanh}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The function $\ii/z_w$ is bounded, holomorphic and periodic, with imaginary part $\rho$ and real part
+  $q\sin\theta$ on the surface, so $\abs{D}\rho=-(q\sin\theta)'=-p\,q\sin\theta-q\cos(\theta)\theta'$, and
+  subtracting $V\rho$ gives the first identity. For the second, the dilations $z\mapsto(1+s)z$,
+  $w\mapsto(1+s)^{3/2}w$ map solutions of the free boundary problem to solutions, with the generator
+  $z-\frac32wz_w$. As in the proof of \cref{lem:h}, with this generator in the place of $\dot z$, the harmonic
+  function $\operatorname{Im}(z/z_w)-\frac32\psi$ satisfies the homogeneous boundary condition, that is,
+  $H_0=\operatorname{Im}(z/z_w)$ satisfies $-\partial_\psi H_0-VH_0=-\frac32$ on $\psi=0$. Now
+  $z=(z-(L/2\pi)w)+(L/2\pi)w$. The first part gives the bounded periodic function with boundary values
+  $\hper_{\mathrm d}$, since $y=\frac32q^2$. For $G=\operatorname{Im}(w/z_w)$ one finds on the surface
+  $G=-uq\sin\theta$ and $\partial_\psi G=(u\rho)'$, and $\rho'=Vq\sin\theta$ by a direct computation, hence
+  $-\partial_\psi G-VG=-\rho$. Together, $\Lop_a\hper_{\mathrm d}=-\frac32+(L/2\pi)\rho$. \Cref{eq:meanh} is
+  $\langle\Lop_a\hper_{\mathrm d},\hper\rangle=\langle\hper_{\mathrm d},\Lop_a\hper\rangle$ with \cref{eq:S}.
+\end{proof}
+
+\subsection{Folds and the Kernel}
+
+\begin{lemma}
+  \label{lem:kernel}
+  The kernel of $\Lop_a$ on even functions is spanned by $\hper_a$ if $\lambda_a=0$, and it is trivial if
+  $\lambda_a\neq0$.
+\end{lemma}
+
+\begin{proof}
+  Let $\varphi$ be even with $\Lop_a\varphi=0$; it is smooth. Let $\mathcal{Z}=Z+\ii\varphi$ be the bounded
+  periodic holomorphic function in the fluid with imaginary part $\varphi$ on the surface and $Z(0)=0$. Then $Z$
+  is odd and $Z'=-\abs{D}\varphi=-V\varphi$. Put $\Xi=\mathcal{Z}_w+\mathcal{Z}\Omega_w$, a periodic holomorphic
+  function that tends to zero at infinite depth, and on the surface let $\nu=\operatorname{Im}\Xi$ and
+  $\gamma=-3\operatorname{Re}\Xi$. The computation in the proof of \cref{lem:h}, read backwards with
+  $\lambda_a=0$, gives $A\gamma=\varphi\cos\theta+Z\sin\theta$ and hence $(A\gamma)'=\nu\cos\theta$ and
+  $(A\gamma)(0)=\varphi(0)$, while $\nu$ is the conjugate function of $-\gamma/3$. These are the equations
+  of the linearization of \cref{eq:nekrasov} for the pair $(\nu,\dot a)$ with $\dot a=\varphi(0)$: in the
+  variable $l$,
+  $(1-D_a)\nu=-\KK[\varphi(0)F/A]$. By \cref{thm:tube} the operator $1-D_a$ is injective on $L^\infty$, and by
+  \cref{eq:v} the solution is $\nu=(\varphi(0)/a)\dot\theta_a$. Then $\gamma=(\varphi(0)/a)\,\dot A/A$, and so
+  $\Xi=(\varphi(0)/a)\,\dot\Omega$. At infinite depth $\dot\Omega\to\dot L/L$ and $\Xi\to0$, hence
+  $\varphi(0)\lambda_a=0$. If $\varphi(0)=0$, then $\Xi=0$, which means $(\mathcal{Z}z_w)_w=0$; so
+  $\mathcal{Z}z_w$ is constant, and it vanishes at $w=0$, so $\varphi=0$. If $\varphi(0)\neq0$, then
+  $\lambda_a=0$, and the same argument applied to $\varphi-(\varphi(0)/a)\hper_a$ shows that $\varphi$ is a
+  multiple of $\hper_a$.
+\end{proof}
+
+At a zero of $\lambda_a$ we differentiate \cref{eq:S} in $a$, which is possible by \cref{lem:regular}, and pair
+with $\hper_a$. Since $\langle\Lop_a\dot\hper,\hper\rangle=\langle\dot\hper,\Lop_a\hper\rangle=0$,
+\begin{equation}
+  a\frac{\dd\lambda_a}{\dd a}\int_{-\pi}^\pi\rho_a\hper_a\,\dd u=-I(a), \qquad
+  I(a):=\int_{-\pi}^{\pi}\dot V_a\,\hper_a^2\,\dd u .
+  \label{eq:F}
+\end{equation}
+With \cref{eq:vg} and one integration by parts, $I(a)$ becomes an integral of first derivatives only: at a zero
+of $\lambda_a$,
+\begin{equation}
+  I(a)=\int_{-\pi}^{\pi}\Bigl[-\frac{\cos\theta\,(\hper\cos\theta+Y\sin\theta)}{3A^2}\hper^2+2\hper\hper'^2-3p\hper^2\hper'
+  +p^2\hper^3+2Y\theta'\hper\hper'-pY\theta'\hper^2\Bigr]\dd u .
+  \label{eq:I}
+\end{equation}
+The main result of the next section is that $I(a)<0$ at every such zero (\cref{thm:signI}). The integral
+is dominated by the inner zone, where it is $-0.871\,a^2$, but its sign does not follow from a pointwise
+inequality: the weight $\dot V_a$ changes sign.
+
+\subsection{The Half-Plane}
+
+The map $\zeta=\tan(w/2)$ takes one period of the fluid onto the upper half-plane, the surface onto the real
+line with $\xi=\tan(u/2)=\ee^l$, the crest to $0$, and the trough to infinity. A bounded periodic harmonic
+function in the fluid becomes a bounded harmonic function in the half-plane, and an even one is even in
+$\xi$. Since $\dd\zeta/\dd w=(1+\zeta^2)/2$ and $\xi\cdot2/(1+\xi^2)=\sin u$, \cref{eq:S} becomes
+\begin{equation}
+  \xi\abs{D_\xi}\hper=(c_0+\varepsilon)\hper+\lambda_a\varrho, \quad
+  \varepsilon=V\sin u-c_0=\frac C3-z-c_0, \quad \varrho=\rho\sin u, \quad c_0=\frac{1}{\sqrt3},
+  \label{eq:halfplane}
+\end{equation}
+where $\abs{D_\xi}$ is the Dirichlet-to-Neumann operator of the half-plane, and
+\[
+  Y(\xi)=-\int_0^\xi\bigl((c_0+\varepsilon)\hper+\lambda_a\varrho\bigr)\,\frac{\dd s}{s}.
+\]
+In the corner flow $C=3c_0$ and $z=0$, so $\varepsilon$ is small in the neck: by \cref{thm:tube} and \cref{prop:derivatives},
+\begin{equation}
+  \abs{\varepsilon_a(\xi)}\le C_\varepsilon\bigl[(\xi/a)^{-0.1}+\xi^{0.6}\bigr] \qquad\text{for }a\le\xi\le1
+  \label{eq:eps-decay}
+\end{equation}
+with a constant $C_\varepsilon$ that does not depend on $a\le\aref$, while $\varepsilon\to-c_0$ at the crest
+and at the trough. Indeed, on the flat part of the template $\varepsilon$ of the template is
+$c_0(F_\tau-1)$, which is at most $0.59(\beta_1E_ca_0^{-1}(\xi/a)^{-1}+2\xi^2)$ by fact (ii) of the proof of
+\cref{thm:tube} (see \cref{lem:flat}), and the wave differs from the template by at most a multiple of $(r_\theta+\delta_z)\om_\tau$
+in $\varepsilon$, where $\om_{\mathrm{in}}=(E_c/a_0)^{0.1}(\xi/a)^{-0.1}$ and
+$\om_{\mathrm{out}}=E_c^{-0.6}\xi^{0.6}$ there. On the rest of $a\le\xi\le1$ the function $\varepsilon$ is
+bounded and one of the two terms on the right of \cref{eq:eps-decay} is bounded below:
+$(\xi/a)^{-0.1}\ge(E_c/a_0)^{-0.1}$ for $\xi/a\le E_c/a_0$, and $\xi^{0.6}\ge E_c^{0.6}$ for $\xi\ge E_c$. The
+constant $C_\varepsilon$ is large, but only its existence is used, in \cref{prop:limit} and in
+\cref{sec:subharmonic,sec:doubling}. The potential $c_0/\xi$ is critical: the even homogeneous solutions of
+$\xi\abs{D_\xi}\phi=c_0\phi$ are $\abs\xi^P$ with $P\tan(\pi P/2)=-c_0$, and the only roots that are not real are
+$P=\pm\ii\kappa$ (\cref{lem:green}).

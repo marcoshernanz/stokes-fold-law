@@ -1,0 +1,362 @@
+\section{Setting and Results}
+\label{sec:results}
+
+\subsection{Nekrasov's Equation}
+
+We use the complex potential $w=\phi+\ii\psi$ of the steady flow in the frame of the wave as the independent
+variable, scaled so that one wavelength corresponds to the period $2\pi$ in $\phi$, the surface is $\psi=0$, and
+the fluid is $\psi>0$. The crest is at $\phi=0$ and the trough at $\phi=\pi$. We write $u$ for $\phi$ on the
+surface. If $z=x+\ii y$ is the physical coordinate, with $y$ pointing downward, then
+$\dd z/\dd w=\ee^{\ii\theta}/q$ on the surface, where $q$ is the speed of the fluid and $\theta$ the angle of
+the surface with the horizontal, positive on $(0,\pi)$ for a wave that descends from the crest to the trough.
+The unit of length is chosen so that Bernoulli's condition on the surface is $q^2=\frac23y$, where $y$ is measured
+from the level at which the fluid would be at rest. Then $q^3=A$ with
+\begin{equation}
+  A(u)=a+\int_0^u\sin\theta(s)\,\dd s, \qquad a=q(0)^3>0,
+  \label{eq:A}
+\end{equation}
+and the wave is a solution of the equation of \citet{nekrasov1921},
+\begin{equation}
+  \theta(u)=\frac{1}{3\pi}\int_0^\pi\log\biggl\lvert\frac{\sin\frac{u+s}{2}}{\sin\frac{u-s}{2}}\biggr\rvert\,
+  \frac{\sin\theta(s)}{a+\int_0^s\sin\theta}\,\dd s, \qquad 0\le u\le\pi .
+  \label{eq:nekrasov}
+\end{equation}
+The number $a$ is the reciprocal of the parameter of Nekrasov. Solutions with $a>0$ are real-analytic, and
+$\theta$ extends to an odd function of period $2\pi$. The trivial solution is $\theta=0$, the flat surface, and
+the branch of Stokes waves bifurcates from it at $a=1/3$. The wave of greatest height corresponds to $a=0$. In
+these units the wavelength is $L=\int_{-\pi}^{\pi}\cos(\theta)/q\,\dd u$, the speed of the wave is $2\pi/L$,
+the acceleration of gravity is $1/3$, and the dimensionless squared speed $c^2k/g$ of \cref{eq:lhf} is
+\begin{equation}
+  \lambda=3\Bigl(\frac{2\pi}{L}\Bigr)^3=3\exp\Bigl(\frac1\pi\int_0^\pi\log A(u)\,\dd u\Bigr) .
+  \label{eq:lambda}
+\end{equation}
+The second expression holds because $\log q$ is harmonic in the fluid and tends to $\log(2\pi/L)$ at infinite
+depth.
+
+In \citet{hernanz2026} the waves are described by the equation of \citet{babenko1987},
+\begin{equation}
+  \lambda\abs{D}\mathsf{w}=\mathsf{w}+\mathsf{w}\abs{D}\mathsf{w}+\tfrac12\abs{D}(\mathsf{w}^2),
+  \label{eq:babenko}
+\end{equation}
+for the elevation $\mathsf{w}(u)$ of the surface as a function of the same variable $u$, in units in which the
+wavelength is $2\pi$ and gravity is one; $\abs{D}$ is the Fourier multiplier with the symbol $\abs{k}$. The two
+descriptions are related by
+\begin{equation}
+  a=\frac{(\lambda-2\mathsf{w}(0))^{3/2}}{3\lambda^{1/2}}, \qquad
+  A=\frac{(\lambda-2\mathsf{w})^{3/2}}{3\lambda^{1/2}}, \qquad
+  \tan\theta=-\frac{\mathsf{w}'}{1+\abs{D}\mathsf{w}} .
+  \label{eq:dictionary}
+\end{equation}
+Conversely, every solution $\theta$ of \cref{eq:nekrasov} with $a>0$ and $A>0$ on $[0,\pi]$ gives a regular solution of \cref{eq:babenko}.
+Let $\mathcal{H}$ be the Hilbert transform, with the symbol $-\ii\operatorname{sign}k$, so that
+$\mathcal{H}\partial_u=\abs{D}$, let $\lambda$ be given by \cref{eq:lambda}, and put
+$\mathsf{w}=\frac\lambda2\bigl(1-\ee^{2\mathcal{H}\theta}\bigr)$. On odd functions the operator of
+\cref{eq:nekrasov} is $\frac13\abs{D}^{-1}$, so $(\mathcal{H}\theta)'=\abs{D}\theta=\sin\theta/(3A)=\frac13(\log A)'$;
+since $\mathcal{H}\theta$ has mean zero, \cref{eq:lambda} gives $A=(\lambda/3)\ee^{3\mathcal{H}\theta}$, which is the
+second formula of \cref{eq:dictionary}, and $\mathsf{w}'=-\ee^{-\mathcal{H}\theta}\sin\theta$. The function
+$\chi=\exp(-\ii(\theta-\ii\mathcal{H}\theta))$ is the boundary value of a function that is analytic and without
+zeros in the lower half-plane and tends to $1$ at $-\ii\infty$, and its imaginary part is $\mathsf{w}'$;
+therefore $\chi=1+\abs{D}\mathsf{w}+\ii\mathsf{w}'$, which gives the third formula, and
+$(\lambda-2\mathsf{w})\abs{\chi}^2=\lambda$. By the identities of \citet[\S8.1]{hernanz2026},
+$\lambda+2F(\mathsf{w},\lambda)=\mathcal{T}\bigl((\lambda-2\mathsf{w})\bar\chi\bigr)=\mathcal{T}(\lambda/\chi)=\lambda$, where
+$F$ is the difference of the two sides of \cref{eq:babenko} and $\mathcal{T}f=\operatorname{Re}f-\mathcal{H}\operatorname{Im}f$.
+So $(\mathsf{w},\lambda)$ solves \cref{eq:babenko}, $\mathsf{w}$ is even and smooth, and $\lambda-2\mathsf{w}>0$. The
+map $(\theta,a)\mapsto(\mathsf{w},\lambda)$ is analytic from the odd functions in $C^{1,\alpha}$ and $a>0$ to
+$H^1_{\mathrm e}\times\R$, so by \cref{lem:regular} below the pair $(\mathsf{w}_a,\lambda(a))$ obtained from the
+waves $\theta_a$ of \cref{thm:curve} is real-analytic in $a$.
+The linearization of \cref{eq:babenko} at a solution is the operator
+$Lk=\lambda\abs{D}k-k-k\abs{D}\mathsf{w}-\mathsf{w}\abs{D}k-\abs{D}(\mathsf{w}k)$, which is self-adjoint in
+$L^2(\T)$ with domain $H^1(\T)$ and is the Hessian of the functional of Babenko. We write $H^1_{\mathrm e}$ and
+$L^2_{\mathrm e}$ for the even functions. The height of the wave is $H=\mathsf{w}(0)-\mathsf{w}(\pi)$, and
+\begin{equation}
+  S=\langle\mathsf{w},\abs{D}\mathsf{w}\rangle, \qquad
+  E=\lambda S-\tfrac14\langle\mathsf{w}^2,\abs{D}\mathsf{w}\rangle, \qquad P=\lambda^{1/2}S,
+  \label{eq:functionals}
+\end{equation}
+with the mean $\langle f,g\rangle=(2\pi)^{-1}\int_\T fg$, are, up to normalization, twice the kinetic energy
+divided by $\lambda$, the total energy and the momentum per wavelength \citep{longuethiggins1975}.
+
+\subsection{What Is Known on the First Part of the Branch}
+
+\Citet[Thm.~1]{hernanz2026} gives a real-analytic curve $H\mapsto(\mathsf{w}_H,\lambda(H))$ of solutions of
+\cref{eq:babenko} for $0\le H\le\Hend=0.886328009922268$, which starts at the flat surface. On this curve
+$\lambda'$ has exactly ten zeros $H_1<\dots<H_{10}$ in $(0,\Hend]$, all simple, the operator $L$ on
+$H^1_{\mathrm e}$ is invertible except at these heights, where its kernel is one-dimensional and
+$\abs{D}\mathsf{w}_H$ is not in its range, and every point of the curve with $0<H<\Hend$ has a neighborhood in
+$H^1_{\mathrm e}\times\R$ that contains no other solutions. We fix the \emph{reference wave}: the wave of this curve with the height
+\[
+  \Href=0.8863280099222623, \qquad H_{10}<\Href<\Hend ,
+\]
+which is the center of the last disc of the continuation in \citet{hernanz2026}. Its parameter is
+\[
+  \aref=5.656223631130\ldots\cdot10^{-21} .
+\]
+
+\subsection{The Branch up to the Highest Wave}
+
+\begin{theorem}
+  \label{thm:curve}
+  For every $a\in(0,\aref]$ \cref{eq:nekrasov} has a solution $\theta_a$ with the following properties.
+  \begin{enumerate}[label=(\alph*)]
+    \item The map $a\mapsto\theta_a$ is real-analytic from $(0,\aref]$ to $L^\infty(0,\pi)$, and
+          $\theta_{\aref}$ is the reference wave. Every $\theta_a$ is positive on $(0,\pi)$, and
+          \[
+            30.3786878^\circ\le\sup\theta_a\le30.3787142^\circ .
+          \]
+          For each $a$ the linearization of \cref{eq:nekrasov} at $\theta_a$ with $a$ fixed is invertible on
+          $L^\infty$, and $\theta_a$ is the only solution of \cref{eq:nekrasov} in an explicit neighborhood of
+          a two-scale approximation (\cref{thm:tube}).
+    \item There is a continuous function $\Theta$ on $[0,\infty)$ with $\Theta(0)=0$ and
+          $\Theta(t)\to\pi/6$ as $t\to\infty$, which solves
+          \begin{equation}
+            \Theta(t)=\frac{1}{3\pi}\int_0^\infty\log\Bigl\lvert\frac{t+s}{t-s}\Bigr\rvert\,
+            \frac{\sin\Theta(s)}{1+\int_0^s\sin\Theta}\,\dd s ,
+            \label{eq:inner}
+          \end{equation}
+          with $\sup\Theta\in[30.3786878^\circ,30.3787142^\circ]$, such that for all $a\le\aref$ and
+          $u\in[0,\pi]$
+          \begin{equation}
+            \Bigl\lvert\theta_a(u)-\Theta\Bigl(\frac{2\tan(u/2)}{a}\Bigr)\Bigr\rvert\le14.6\,\min\bigl(\tan(u/2),1\bigr)^{0.6} .
+            \label{eq:innerconv}
+          \end{equation}
+    \item As $a\to0$ the functions $\theta_a$ converge, uniformly on $[\delta,\pi]$ for every $\delta>0$, to a
+          solution $\theta^*$ of \cref{eq:nekrasov} with $a=0$, and $\theta^*(u)\to\pi/6$ as $u\to0$. The
+          squared speed $\lambda(a)$ of \cref{eq:lambda} converges to a limit $\lambda^*$.
+  \end{enumerate}
+\end{theorem}
+
+\Cref{eq:inner} is the problem for the inner solution of \citet{longuethiggins1977} in the form of
+\citet{mcleod1997}: the flow in a neighborhood of the crest of size $a$, in the limit $a\to0$. Part (b) says that
+the crest of $\theta_a$ is the rescaled inner solution up to an error that is small for $u\ll1$
+(\cref{fig:inner}), and
+part (c) gives a wave with a stagnation point and a corner of $120^\circ$ at the crest, to which the outer parts
+of the waves converge.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_inner}
+  \caption{The angle $\theta_a$ for four values of $a$, computed in floating point, against $u$ (left) and
+    against $u/a$ (right). In the inner variable the profiles collapse onto the inner solution $\Theta$ of
+    \cref{thm:curve}, which exceeds $30^\circ$ and, in the computation, then oscillates about it (inset).}
+  \label{fig:inner}
+\end{figure}
+
+\subsection{The Folds}
+
+By \cref{eq:dictionary}, in both directions, and the local uniqueness in \citet{hernanz2026}, the curve of
+\cref{thm:curve} and the curve of \citet{hernanz2026} coincide near the reference wave. Their union $\mathcal{C}$ is a connected
+real-analytic curve of regular waves, from the flat surface to the limit $a\to0$. On the part $a\le\aref$ we use
+$a$ as the parameter and write $\mathsf{w}_a$, $\lambda(a)$, $E(a)$, and so on.
+
+\begin{theorem}
+  \label{thm:folds}
+  \leavevmode
+  \begin{enumerate}[label=(\alph*)]
+    \item The zeros of $\dd\lambda/\dd a$ in $(0,\aref]$ form a sequence $a_{11}>a_{12}>\cdots$ that tends to
+          zero. Each of them is simple, with $\lambda''(a_n)<0$ for odd $n$ and $\lambda''(a_n)>0$ for even $n$.
+    \item For all $n\ge11$,
+          \[
+            \Bigl\lvert\kappa\log\frac{a_n}{a_{n+1}}-\pi\Bigr\rvert\le0.08217, \qquad\text{hence}\qquad
+            72.46\le\frac{a_n}{a_{n+1}}\le91.21,
+          \]
+          where $\kappa=0.7143023\ldots$ is the positive root of $\kappa\tanh(\pi\kappa/2)=1/\sqrt3$.
+    \item $a_n/a_{n+1}\to\ee^{\pi/\kappa}=81.29849\ldots$, and $a_n\ee^{n\pi/\kappa}$ converges to a positive
+          number.
+    \item For $a\in(0,\aref]$ the operator $L$ at $(\mathsf{w}_a,\lambda(a))$ is invertible from
+          $H^1_{\mathrm e}$ to $L^2_{\mathrm e}$ if and only if $a\notin\{a_{11},a_{12},\dots\}$. At
+          $a=a_n$ its kernel is spanned by $\partial_a\mathsf{w}_a$, and $\abs{D}\mathsf{w}_a$ is not in its
+          range. Every point of $\mathcal{C}$ other than the flat surface has a neighborhood in
+          $H^1_{\mathrm e}\times\R$ in which all solutions of \cref{eq:babenko} lie on $\mathcal{C}$.
+  \end{enumerate}
+\end{theorem}
+
+With the ten folds of \citet{hernanz2026}, whose parameters we call $a_1,\dots,a_{10}$ in their order along
+$\mathcal{C}$, the singular points of
+$\mathcal{C}$ are the points $a_n$, $n\ge1$, and each is a nondegenerate fold: the kernel is
+one-dimensional, the curve turns back quadratically in $\lambda$, and no other solutions are nearby. The speed
+increases up to the first fold and then alternates forever.
+
+\begin{corollary}
+  \label{cor:bdt}
+  Let $\mathfrak{h}\colon(0,\infty)\to\R\times H^1_{\mathrm e}$ be the parametrization of the primary branch
+  of \citet[Thm.~3.1]{buffoni2000b}. Then $\mathfrak{h}$ is a homeomorphism onto $\mathcal{C}$ without the flat
+  surface. The points of the primary branch at which the linearization is singular are the folds $a_n$,
+  $n\ge1$, in this order. Each of them is a turning point in the sense of \citet[Def.~2.5]{buffoni2000b}, and
+  the primary branch has no bifurcation points.
+\end{corollary}
+
+\begin{remark}
+  \label{rem:uniqueness}
+  Our statements concern the waves of the curve $\mathcal{C}$, and \cref{thm:curve}(a) gives uniqueness only in a
+  neighborhood of it. The preprint \citep{neko2026unique} states that for every $a\in(0,1/3)$
+  \cref{eq:nekrasov} has exactly one nonzero continuous solution $\theta\ge0$. If this holds, then $\theta_a$ is the only
+  such solution for every $a\le\aref$, and all statements of this section on the waves $\theta_a$ hold for every Stokes
+  wave with $a\le\aref$ whose angle is nonnegative on $[0,\pi]$; for instance, the maximal slope of every such wave lies between
+  $30.3786878^\circ$ and $30.3787142^\circ$. We do not use this.
+\end{remark}
+
+\subsection{The Law for the Speed, the Energy and the Momentum}
+
+\begin{theorem}
+  \label{thm:law}
+  There are numbers $\mathcal{A}_\lambda>0$, $\mathcal{A}_E>0$ and $\varphi_\lambda,\varphi_E\in\R$, with
+  $\varphi_E-\varphi_\lambda\notin\pi\Z$, such that as $a\to0$
+  \begin{align}
+    \lambda(a)&=\lambda^*+\mathcal{A}_\lambda\,a\cos(\kappa\log a+\varphi_\lambda)+o(a),
+    \label{eq:law}\\
+    E(a)&=E^*+\mathcal{A}_E\,a\cos(\kappa\log a+\varphi_E)+o(a).
+    \label{eq:lawE}
+  \end{align}
+  The expansions can be differentiated:
+  $\dd\lambda/\dd a=\mathcal{A}_\lambda(1+\kappa^2)^{1/2}\cos(\kappa\log a+\varphi_\lambda+\arctan\kappa)+o(1)$,
+  and in the same way for $E$. The momentum satisfies $\dd P/\dd a=\lambda^{-1/2}\,\dd E/\dd a$. Moreover:
+  \begin{enumerate}[label=(\alph*)]
+    \item For $n\ge11$ the derivatives $\dd E/\dd a$ and $\dd S/\dd a$ do not vanish at $a_n$, and their sign
+          there is that of $(-1)^{n+1}$, which is opposite to the sign of $\lambda''(a_n)$.
+    \item For every $n\ge1$ the functions $E$ and $P$ have a critical point on $\mathcal{C}$ strictly between
+          the $n$th and the $(n+1)$st fold, at which their derivative along $\mathcal{C}$ changes sign.
+  \end{enumerate}
+\end{theorem}
+
+In particular $\lambda-\lambda^*$ contains no term of the order $a$ without oscillation and no term of the order
+$a\log a$. In the variable of \cref{eq:lhf} one has $a=2^{3/2}\epsilon^3/(3\lambda^{1/2})$, so \cref{eq:law} is
+the formula of Longuet-Higgins and Fox with an amplitude that does not vanish. The proof gives the bounds
+$0.018\le\mathcal{A}_\lambda\le104$ (\cref{rem:amplitude}), which are far from sharp. Numerically
+$\mathcal{A}_\lambda=1.37$ and $\varphi_\lambda=-0.83$, which corresponds to about $1.18$ and $2.2$ in \cref{eq:lhf}
+(\cref{fig:law}); we do not prove enclosures of this precision for the amplitude and the phase. By (a) and (b)
+the extrema of the energy and of the speed alternate along the whole branch, in the sense that each interval
+between consecutive folds contains a point where the derivative of the energy changes sign; for $n\le9$ it is unique by
+\citet[Thm.~2]{hernanz2026}, and for large $n$ all critical points of $E$ in $(a_{n+1},a_n)$ are within a factor
+$1+o(1)$ of each other by \cref{eq:lawE}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_law}
+  \caption{Left: the scaled derivative of the wavelength $\lamh_a$, which is a negative multiple of
+    $\dd\lambda/\dd a$, and the derivative of the energy with respect to $a$, computed in floating point for $a$ between
+    $3\cdot10^{-10}$ and $3\cdot10^{-3}$ (dots), with sinusoids in $\kappa\log a$ fitted for $a<10^{-4}$.
+    Right: the left side of \cref{eq:wedge-intro} for all pairs of these waves (dots) and the enclosure of
+    \cref{prop:pair}, which is proved for $a,b\le\aref$ (band).}
+  \label{fig:law}
+\end{figure}
+
+\subsection{The Linearized Operator and Bifurcations}
+
+\begin{theorem}
+  \label{thm:kernel}
+  Let $a\in(0,\aref]$ and let $L$ be the linearization of \cref{eq:babenko} at $(\mathsf{w}_a,\lambda(a))$.
+  \begin{enumerate}[label=(\alph*)]
+    \item If $a_{11}<a\le\aref$, then $L$ has exactly $12$ negative eigenvalues on $L^2_{\mathrm e}$, counted
+          with multiplicity, and if $a_{j+1}<a<a_j$ with $j\ge11$, it has exactly $j+2$. At each fold a simple eigenvalue crosses zero, from
+          positive to negative as $a$ decreases, with nonzero derivative in $a$. Consequently the Morse index
+          $m(a)$ on even functions satisfies $\abs{m(a)-(\kappa/\pi)\log(1/a)}\le C$ for a constant $C$.
+    \item On odd functions the kernel of $L$ is spanned by $\mathsf{w}_a'$, and $L$ has no negative eigenvalues.
+    \item The point $(\mathsf{w}_a,\lambda(a))$ has a neighborhood in $H^1(\T)\times\R$ in which every solution
+          of \cref{eq:babenko} is a translate of a point of $\mathcal{C}$.
+  \end{enumerate}
+\end{theorem}
+
+Parts (b) and (c) follow from the positivity of $\theta_a$ and a theorem of \citet[Thm.~4.3 and its proof]{buffoni2000b}.
+With \citet[Thms.~3, 4]{hernanz2026} the statements hold on all of $\mathcal{C}$: the Morse index on even
+functions is $j+2$ between the $j$th and the $(j+1)$st fold for every $j\ge0$, and no waves of the same
+period, symmetric or not, bifurcate from the branch. \Citet{plotnikov1992} for solitary waves and
+\citet[\S3.3]{buffoni2000b} for Stokes waves proved that the Morse index is unbounded, and
+\citet[Thm.~1.1]{shargorodsky2013} proved that the Morse index of every regular Stokes wave, on all functions
+of period $2\pi$, lies between $M_1\log^{1/3}(1+\nu)$ and $1+M_2\nu\log(2+\lambda\nu/2)$ with positive constants $M_1$,
+$M_2$, where $\nu=\frac23(3/\lambda)^{1/3}a^{-2/3}$ in our notation. On $\mathcal{C}$ parts (a) and (b) give its growth: it
+is $m(a)=(3\kappa/2\pi)\log\nu+O(1)$.
+
+\subsection{Waves of Larger Period}
+
+Let $q\ge2$ be an integer. \Cref{eq:babenko} makes sense for functions of period $2\pi q$, with $\abs{D}$ the
+Fourier multiplier with the symbol $\abs{\mathfrak{k}}$ on the frequencies $\mathfrak{k}\in q^{-1}\Z$, and the
+waves of $\mathcal{C}$ are solutions of it. A solution of period $2\pi q$ close to a wave of $\mathcal{C}$
+that does not have the period $2\pi$ is a wave whose crests are not all congruent. Let $H^1_q$ be the space of even functions of period $2\pi q$
+that are locally in $H^1$, and $N_q$ the space of even functions of period $2\pi q$, locally in $L^2$, that are
+orthogonal over a period to all functions of period $2\pi$; these are the functions whose frequencies are not
+integers, and for $q=2$ they are the even functions that change their sign under the shift by $2\pi$. The
+operator $L$ at a wave of period $2\pi$ maps $N_q\cap H^1_q$ to $N_q$.
+
+\begin{theorem}
+  \label{thm:subharmonic}
+  Let $q\ge2$ be an integer.
+  \begin{enumerate}[label=(\alph*)]
+    \item For $a\in(0,\aref]$ let $m_q(a)$ be the number of negative eigenvalues of $L$ at
+          $(\mathsf{w}_a,\lambda(a))$ on $N_q$, counted with multiplicity. Then
+          $m_q(a)\ge\lfloor q/2\rfloor\bigl((\kappa/\pi)\log(1/a)-C\bigr)$ with a constant $C$ that does not
+          depend on $a$ and $q$. For $q=2$ also $m_2(a)\le m(a)$, where $m(a)$ is the Morse index of
+          \cref{thm:kernel}(a).
+    \item There is a sequence $b_1>b_2>\cdots$ in $(0,\aref]$, which depends on $q$ and tends to zero, such
+          that every neighborhood of $(\mathsf{w}_{b_k},\lambda(b_k))$ in $H^1_q\times\R$ contains a solution
+          of \cref{eq:babenko} that does not have the period $2\pi$. In a sufficiently small neighborhood the
+          minimal period of every such solution is $2\pi q'$ with a divisor $q'>1$ of $q$; it is $2\pi q$ if
+          $q$ is a prime number.
+  \end{enumerate}
+\end{theorem}
+
+For $q=2$ these are period doubling bifurcations: waves of twice the period, with crests of two alternating
+shapes, bifurcate from $\mathcal{C}$ at infinitely many points that accumulate at the highest wave.
+\Citet{chen1980} found the first of them numerically, and \citet{dyachenko2023b} computed three and
+conjectured that there are infinitely many, with one between any two consecutive turning points of the
+speed. Part (b) proves the first half of this conjecture. It does not locate the points $b_k$, and the second
+half remains open beyond the ten period doubling points of \citet[Thm.~6, Cor.~2]{hernanz2026}, which lie on the
+first part of the branch and alternate with its folds. \Citet[\S4.2]{buffoni2000b} proved that waves of period
+$2\pi q$ bifurcate from suitable segments of their branch when $q$ is sufficiently large, depending on the
+segment; their method needs $q$
+large because it cannot tell the changes of the Morse index that belong to waves of period $2\pi q$ from those
+at the singular points of the branch itself, which \cref{thm:folds,thm:kernel} now identify. For waves with
+vorticity on water of finite depth \citet{kozlov2023} proved, also through changes of a Morse index, that
+bifurcation points of waves of $M_j$ times the period, with prime numbers $M_j\to\infty$, accumulate at the
+extreme wave. In (a) the rate
+$(\kappa/\pi)\log(1/a)$ is that of the Morse index on functions of period $2\pi$ in \cref{thm:kernel}(a), once
+for each of the $\lfloor q/2\rfloor$ sets of multipliers $\{\ee^{2\pi\ii j/q},\ee^{-2\pi\ii j/q}\}$,
+$1\le j\le q/2$, of the shift by $2\pi$ on $N_q$. The
+inequality $m_2\le m$ holds at every regular symmetric wave, because a function of twice the period that
+vanishes under the troughs is admissible in the variational problem for the period $2\pi$
+(\cref{sec:doubling}). On $\mathcal{C}$ it says that $m_2$ is at most $j+2$ between the $j$th and the
+$(j+1)$st fold, while $m_2=1$ near the flat surface: if $m_2$ increases by one at each period doubling point,
+as it does at the ten points of \citet[Thm.~6]{hernanz2026}, then the $(k+1)$st period doubling point cannot
+precede the $k$th fold, which is one of the two inequalities of the alternation conjectured by
+\citet{dyachenko2023b}. With the lower bound, $0\le m(a)-m_2(a)\le C$ on the whole branch: the other
+inequality holds up to a bounded shift of the index. For $q\ge3$ we have no upper bound for $m_q$.
+
+\subsection{Instability}
+
+The water wave problem linearized at a Stokes wave, for perturbations of the same period in the frame of the
+wave, has solutions proportional to $\ee^{\alpha t}$ for certain complex numbers $\alpha$, the eigenvalues
+\citep[\S3.4]{hernanz2026}.
+
+\begin{theorem}
+  \label{thm:instability}
+  Let $j\ge10$, and let $a_{j+1}<a<a_j$ if $j\ge11$ and $a_{11}<a\le\aref$ if $j=10$. Then the linearized water
+  wave problem at the wave $\theta_a$ has
+  at least $j$ real positive eigenvalues for perturbations of the same period, counted with geometric
+  multiplicity, and at $a=a_j$ with $j\ge11$ it has at least $j-1$.
+\end{theorem}
+
+With \citet[Thm.~5]{hernanz2026}, which gives the count on the first part of the branch, every wave of
+$\mathcal{C}$ beyond the first maximum of the energy is linearly unstable, and the number of real positive
+eigenvalues is at least $(\kappa/\pi)\log(1/a)-C$. With \citet[Cor.~3]{hernanz2026}, which treats the waves up
+to the height $\Hend$, every wave of $\mathcal{C}$ other than the flat surface is linearly unstable to
+perturbations of some multiple of its period.
+
+The same problem for perturbations of twice the period \citep[\S3.5]{hernanz2026} commutes with the shift by
+$2\pi$, so the space of the eigenfunctions of an eigenvalue is the sum of the space of those of the period
+$2\pi$ and the space of those that change their sign under the shift by $2\pi$.
+
+\begin{theorem}
+  \label{thm:doubling}
+  There is a constant $C$ such that for every $a\in(0,\aref]$ the linearized water wave problem at the wave
+  $\theta_a$ has at least $(\kappa/\pi)\log(1/a)-C$ real positive eigenvalues whose eigenfunctions change their
+  sign under the shift by $2\pi$, counted with the dimension of the space of these eigenfunctions.
+\end{theorem}
+
+These eigenvalues are in addition to those of \cref{thm:instability}. So for perturbations of twice its
+period the wave $\theta_a$ has at least $(2\kappa/\pi)\log(1/a)-C$ real positive eigenvalues, counted with
+geometric multiplicity; this lower bound grows twice as fast as that for perturbations of the same period. On the first part of the branch \citet[Thm.~7]{hernanz2026} counts one
+such eigenvalue for each period doubling point passed. Among the recurrent
+bifurcations of the stability spectrum described by \citet{dyachenko2026}, new bands of the spectrum emerge
+from the origin at each extremum of the speed, and new bands around the origin appear at each period doubling
+point. \Cref{thm:doubling} rests on \cref{thm:subharmonic}(a) for $q=2$ and on the fact that
+the corner flow is not critical for functions that are odd about the crest (\cref{lem:oddanti}).
+

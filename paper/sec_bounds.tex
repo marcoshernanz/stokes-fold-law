@@ -1,0 +1,373 @@
+\section{Bounds for the Linearized Problem}
+\label{sec:bounds}
+
+We bound $\hper_a$, $Y_a$ and $\lambda_a$ for all $a\le\aref$ in the supremum norm, and determine the sign of
+$I(a)$. The half-line $\xi>0$ is divided into three regions: the inner zone
+$\mathrm{I}=\{\xi\le\xi_0\}$, the neck $\mathrm{A}=\{\xi_0<\xi<\xi_1\}$, and the outer region
+$\mathrm{B}=\{\xi>\xi_1\}$, where $\xi_0=(a/\aref)\tan(R_1\aref/2)$ with $R_1=99979.4\ldots$ (the edge of the
+partition nearest to $10^5$), and $\xi_1=\tan(u_1/2)$. The zone $\mathrm{I}$ is the image under the scaling of the
+zone $u\le R_1\aref$ of the reference wave, and it differs from $\{u\le R_1a\}$ by a relative amount below
+$3\cdot10^{-32}$; where only its size matters we write it as $u\le R_1a$. We use two positions of the cut: the
+first edges of the partition with $6600$ cells above $0.2$ and above $0.05$, which are $0.20082\ldots$ and
+$0.050023\ldots$. We write $u_1=0.2$ (used at a fold) and $u_1=0.05$ (used for a general wave) for them. On $\mathrm{I}$ the function $\hper$ is explicit, on $\mathrm{A}$ the equation is
+a small perturbation of the corner flow, and on $\mathrm{B}$ it is a perturbation of a fixed problem for the
+highest wave, whose inverse is bounded with the computer.
+
+\subsection{The Green's Function of the Corner Flow}
+
+Let $\sigma(P)=-(P\tan(\pi P/2)+c_0)$. Its zeros are $\pm\ii\kappa$ with $\kappa\tanh(\pi\kappa/2)=c_0$,
+$\kappa=0.714302316\ldots$, and the real numbers $\pm P_j$, $j\ge1$, with $P_1=1.80267907\ldots$,
+$P_2=3.90659\ldots$, and $2j-1<P_j<2j$. Let
+\begin{equation}
+  \om=\frac{\frac\pi2(\kappa^2-c_0^2)+c_0}{\kappa}=1.19727379\ldots, \qquad
+  c_j=\frac{P_j}{\frac\pi2(P_j^2+c_0^2)-c_0}>0,
+  \label{eq:omega}
+\end{equation}
+so that $\om=\abs{\sigma'(\ii\kappa)}$ and $c_j=-1/\sigma'(P_j)$, and
+\begin{equation}
+  G_+(r)=\begin{cases}\sum_{j\ge1}c_jr^{P_j}, & 0<r<1,\\[2pt]
+  -\dfrac2\om\sin(\kappa\log r)+\sum_{j\ge1}c_jr^{-P_j}, & r>1.\end{cases}
+  \label{eq:Gplus}
+\end{equation}
+The number $P_1=1+\beta$ contains the exponent $\beta$ of \citet{amick1987} for the highest wave.
+
+\begin{lemma}
+  \label{lem:green}
+  Let $\phi$ be bounded, even and harmonic in the upper half-plane, twice continuously differentiable up to the
+  boundary away from $0$, and continuous at $0$ with $\phi(0)=0$. Suppose that
+  $f=\xi\abs{D_\xi}\phi-c_0\phi$ is bounded on $\xi>0$ with $\abs{f(s)}\le Cs$ near $0$. Then
+  \[
+    \phi(\xi)=\int_0^\infty G_+(\xi/s)\,f(s)\,\frac{\dd s}{s}, \qquad \xi>0 .
+  \]
+  Moreover, with $\zeta=\ee^{t+\ii\varphi}$ and the normalized eigenfunctions $f_0,f_1,\dots$ of
+  $-\dd^2/\dd\varphi^2$ on $(0,\pi/2)$ with the conditions $f'(0)=-c_0f(0)$ and $f'(\pi/2)=0$, the coefficients
+  $a_j(t)=\int_0^{\pi/2}\phi(\ee^{t+\ii\varphi})f_j(\varphi)\,\dd\varphi$ are
+  \begin{align}
+    a_0(t)&=-\frac{f_0(0)}{\kappa}\int_{-\infty}^t\sin(\kappa(t-t'))f(\ee^{t'})\,\dd t', &
+    f_0(0)^2&=\frac{2\kappa}{\om}, \label{eq:a0}\\
+    a_j(t)&=\frac{f_j(0)}{2P_j}\int_\R\ee^{-P_j\abs{t-t'}}f(\ee^{t'})\,\dd t', &
+    f_j(0)^2&=2P_jc_j\quad(j\ge1). \label{eq:aj}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  By the evenness, $\Phi(t,\varphi)=\phi(\ee^{t+\ii\varphi})$ is harmonic in the strip
+  $\R\times(0,\pi/2)$ with a Neumann condition at $\varphi=\pi/2$, and at $\varphi=0$ it satisfies
+  $-\Phi_\varphi-c_0\Phi=f(\ee^t)$. The operator $-\dd^2/\dd\varphi^2$ with the two boundary conditions belongs to
+  the closed form $\int\abs{f'}^2-c_0\abs{f(0)}^2$ on $H^1(0,\pi/2)$. Its eigenfunctions are
+  $\cos(\mu(\pi/2-\varphi))$ with $\mu\tan(\mu\pi/2)=-c_0$: there is one negative eigenvalue $-\kappa^2$, with
+  the eigenfunction $f_0$, and the others are $P_j^2$. The values $f_j(0)^2$ follow from the normalization with
+  $\tan(\pi P/2)=-c_0/P$. Two integrations by parts and the boundary conditions give
+  $a_j''-\mu_j^2a_j=-f(\ee^t)f_j(0)$. For $j\ge1$ the only bounded solution is \cref{eq:aj}. For $j=0$ the
+  equation is $a_0''+\kappa^2a_0=-f\,f_0(0)$, and $a_0(t)\to0$ as $t\to-\infty$, because $\phi$ is continuous
+  at $0$ with value $0$ and $f(\ee^t)$ is integrable at $-\infty$; this gives \cref{eq:a0}. Since
+  $\Phi(t,\cdot)$ is in the form domain, its expansion converges in $H^1$, hence uniformly, and
+  $\phi(\ee^t)=\sum_ja_j(t)f_j(0)$. The sum and the integral can be exchanged because $c_j>0$ and
+  $\sum_jc_j/P_j<\infty$.
+\end{proof}
+
+Taking the resolvent of the transverse operator at zero, whose kernel has the value $-1/c_0$ at $\varphi=\varphi'=0$, one finds
+$2c_0/(\om\kappa)-2c_0\sum_jc_j/P_j=1$. With this identity the conjugate function has a representation of the
+same kind: under the hypotheses of \cref{lem:green},
+\begin{equation}
+  -\int_0^\xi(c_0\phi+f)\,\frac{\dd s}{s}=\int_0^\infty G_{\mathrm c}(\xi/s)f(s)\,\frac{\dd s}{s},
+  \label{eq:Gc}
+\end{equation}
+where
+\begin{equation*}
+  G_{\mathrm c}(r)=\begin{cases}-c_0\sum_j\frac{c_j}{P_j}r^{P_j}, & r<1,\\[2pt]
+  -\dfrac{2c_0}{\om\kappa}\cos(\kappa\log r)+c_0\sum_j\frac{c_j}{P_j}r^{-P_j}, & r>1.\end{cases}
+\end{equation*}
+The kernel $G_{\mathrm c}$ is bounded, and $\abs{G_+}\le g$ with $g(r)=\sum_jc_jr^{P_j}$ for $r<1$ and
+$g(r)=2/\om+\sum_jc_jr^{-P_j}$ for $r>1$, which is monotone on each side of $1$, has a logarithmic
+singularity at $r=1$, and is otherwise bounded. For $G_{\mathrm c}$ we use the majorant
+$(c_0/P_1)\sum_jc_jr^{\pm P_j}$, with $2c_0/(\om\kappa)$ added for $r>1$. This is why the supremum norm is
+adequate: the oscillating part of $G_+$ transports the influence of the sources at smaller scales to all larger
+scales without decay and without growth.
+
+To apply the lemma to $\hper$, which does not vanish at the crest, let $\eta(\xi)=1/(1+\xi^2/a^2)$, the
+boundary values of the harmonic function $a\operatorname{Re}(\ii/(\zeta+\ii a))$. Then $\phi=\hper-a\eta$
+satisfies the hypotheses, and by \cref{eq:halfplane}
+\begin{equation}
+  \hper=a\eta+G_+*f, \qquad Y=G_{\mathrm c}*f-a\eta^{\mathrm c}, \qquad
+  f=\varepsilon\hper+\lambda_a\varrho-a(\xi\abs{D_\xi}\eta-c_0\eta),
+  \label{eq:rep}
+\end{equation}
+where $*$ is the multiplicative convolution of \cref{lem:green} and
+$\eta^{\mathrm c}=(\xi/a)/(1+\xi^2/a^2)$. For a region $\mathrm{R}$ we write
+$X_{\mathrm R}=\sup_{\mathrm R}\abs{\hper}/a$.
+
+\subsection{The Inner Zone}
+
+Near the crest $\hper$ is given by the wave itself. Let $\varpi=\dot\theta+\sin(u)\theta'$ be the scaling
+derivative of \cref{prop:derivatives}, and let
+\[
+  \mathcal{E}=\dot z-\tfrac23z+\sin(w)z_w .
+\]
+For an exactly self-similar family $z=a^{2/3}Z(w/a)$ and with $w$ in the place of $\sin w$ this would vanish.
+A computation as in \cref{lem:h} gives $\mathcal{E}(0)=0$ and, on the surface,
+\begin{equation}
+  \mathcal{E}_w=\Bigl[-(1-\cos u)+\frac{1}{3A}\int_0^u(1-\cos u')\sin\theta\,\dd u'
+  -\frac{1}{3A}\int_0^u\varpi\cos\theta\,\dd u'+\ii\varpi\Bigr]\frac{\ee^{\ii\theta}}{q} ,
+  \label{eq:defect}
+\end{equation}
+so by \cref{prop:derivatives}(c), $A\ge u/c_A$ and $A'\le1$,
+$\abs{\mathcal{E}(u)}\le c_1'u^{0.6+2/3}+c_2'u^{8/3}$ with
+$c_1'=8.74\,(1+c_A/3)\,c_A^{1/3}\,2^{-0.6}/(0.6+\frac23)$ and $c_2'=\frac14c_A^{1/3}$, where $c_A\le4.37$ is a
+bound for $u/A$ (\cref{lem:defect}). Hence, by \cref{eq:Y},
+\begin{equation}
+  Y+\ii\hper=\tfrac23\,q\,\ee^{-\ii\theta}(x+\ii y)-\sin u+q\,\ee^{-\ii\theta}\mathcal{E}-\lambda_a\,u\,q\,\ee^{-\ii\theta},
+  \qquad y=\tfrac32q^2,\quad x=\int_0^u\frac{\cos\theta}{q} .
+  \label{eq:inner-h}
+\end{equation}
+On $\mathrm{I}$ the term with $\mathcal{E}$ is at most $1.05\cdot10^{-3}a$, the last term is at most
+$\abs{\lambda_a}(R_1a)^{4/3}\le10^{-19}\abs{\lambda_a}$, and the first two are functions of
+$\theta_a$, which by \cref{thm:tube} is the rescaled reference wave up to $2r_\theta$ (\cref{lem:transfer}). The program evaluates them
+on the cells of the reference wave, with the function $Y_{\mathrm n}=\frac23q\ee^{\ii\theta}(x-\ii y)-\sin u$,
+the complex conjugate of the first two terms, propagated from cell to cell by its differential equation
+$\partial_lY_{\mathrm n}=(F/3+\ii z)Y_{\mathrm n}+\sin u\,((F-1)/3+1-\cos u+\ii z)$. From \cref{eq:inner-h} it
+computes the following quantities, for all $a\le\aref$:
+\begin{equation}
+  \begin{gathered}
+  X_{\mathrm I}\le1.01186, \qquad \sup_{\mathrm I}\abs{Y}/a\le0.83977,\\
+  m^{\mathrm I}_a:=\Bigl(\frac{a}{\aref}\Bigr)^{\ii\kappa}\frac1a\int_{\mathrm I}s^{-\ii\kappa}f(s)\frac{\dd s}{s}
+  \in[0.4893,0.4943]+\ii[0.3482,0.3538],\\
+  \frac1a\sup_{\xi\ge\xi_0}\sum_jc_j\int_{\mathrm I}(s/\xi)^{P_j}\abs{f(s)}\frac{\dd s}{s}\le2.917\cdot10^{-5},
+  \qquad \frac{I_{\mathrm I}(a)}{a^2}\in[-0.87483,-0.867469],
+  \end{gathered}
+  \label{eq:inner-const}
+\end{equation}
+where $I_{\mathrm I}(a)$ is the part over $\mathrm{I}$ of the integral \cref{eq:I}, evaluated with
+$\lambda_a=0$, and moreover $\abs{m^{\mathrm I}_a}\le0.607827$. These are obtained on the partition with
+$105600$ cells; the factor $(a/\aref)^{\ii\kappa}$ removes the rotation of the moment under the scaling. In
+\cref{eq:inner-const} the function $\hper$ and the source $f$ are taken without the terms that contain
+$\lambda_a$. On $\mathrm I$ these terms are at most $10^{-18}\abs{\lambda_a}$, since
+$\varrho\le Cu^{4/3}$ and $u\le R_1a<6\cdot10^{-16}$; they are carried through the estimates below by adding
+$10^{-10}$ to the constants $k$ and $k^{\mathrm c}$ of \cref{eq:neck}, which multiply
+$\Lambda=\abs{\lambda_a}/a$. In the first cell, where the
+enclosures of the reference wave lose relative precision, the program bounds the variation of
+$\theta$ and of $Y_{\mathrm n}$ directly from \cref{eq:nek-l}; the derivation is in \cref{sec:app-first}.
+
+\subsection{The Neck}
+
+For $\xi\in\mathrm{A}$ we split the convolution in \cref{eq:rep} into the parts of $f$ on $\mathrm{I}$,
+$\mathrm{A}$ and $\mathrm{B}$. The part on $\mathrm{I}$ is the oscillating term with the moment
+$m^{\mathrm I}_a$ plus the small sum in \cref{eq:inner-const}. On $\mathrm{A}\cup\mathrm{B}$ we use
+$\abs{G_+}\le g$ and $\abs f\le\abs\varepsilon\abs\hper+\abs{\lambda_a}\varrho+(\text{the part of }\eta)$. This
+gives, with $\hat Y=\sup_{\mathrm A}\abs Y/a$,
+\begin{equation}
+  \begin{aligned}
+  \max(X_{\mathrm I},X_{\mathrm A})&\le\max(X_{\mathrm I},d_1)+\gamma_{\mathrm A}X_{\mathrm A}
+     +\gamma_{\mathrm{AB}}X_{\mathrm B}+k\Lambda,\\
+  \hat Y&\le d_1^{\mathrm c}+\gamma^{\mathrm c}_{\mathrm A}X_{\mathrm A}+\gamma^{\mathrm c}_{\mathrm{AB}}X_{\mathrm B}+k^{\mathrm c}\Lambda,
+  \end{aligned}
+  \label{eq:neck}
+\end{equation}
+where
+$d_1=\eta(\xi_0)+(2/\om)\abs{m^{\mathrm I}_a}+2.917\cdot10^{-5}+(2/\om+2\sum_jc_j/P_j)(1+c_0a/\xi_0)\,a/\xi_0\le1.01543$
+and, in the same way, $d_1^{\mathrm c}\le0.82074$ collect the contributions of the inner zone and of $\eta$
+(the last term bounds the source of $\eta$ beyond $\xi_0$), and
+\[
+  \gamma_{\mathrm A}\ge\sup_{\xi\in\mathrm A}\int_{\mathrm A}g(\xi/s)\abs{\varepsilon(s)}\frac{\dd s}{s}, \qquad
+  \gamma_{\mathrm{AB}}\ge\sup_{\xi\in\mathrm A}\int_{\mathrm B}g(\xi/s)\abs{\varepsilon(s)}\frac{\dd s}{s},
+\]
+$k$ is the same with $\varrho$ in the place of $\abs\varepsilon$ on $\mathrm{A}\cup\mathrm{B}$, and the constants
+with the index c are formed with the majorant of $G_{\mathrm c}$. For $a<\aref$ the neck is longer than that of
+the reference wave by the flat part of the template. The program bounds the row sums on the cells of the
+reference wave with $\abs\varepsilon$ enlarged by the radii of \cref{thm:tube,prop:derivatives}, and accounts for
+the flat part separately: the distances between the two sides grow, which only helps because $g$ is monotone,
+the constant part $2/\om$ of $g$ sees the same integral of $\abs\varepsilon$, and on the flat part itself
+$\abs\varepsilon\le1.1\cdot10^{-4}$ with $\int\abs\varepsilon\,\dd l\le6.2\cdot10^{-4}$ (\cref{lem:flat}). The results are in
+\cref{tab:constants}.
+
+\begin{table}[t]
+  \centering
+  \caption{The constants of \cref{eq:neck} for the two positions of the cut, valid for all $a\le\aref$.}
+  \label{tab:constants}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    $u_1$ & $\gamma_{\mathrm A}$ & $\gamma_{\mathrm{AB}}$ & $\gamma^{\mathrm c}_{\mathrm A}$ & $\gamma^{\mathrm c}_{\mathrm{AB}}$ & $k$ & $k^{\mathrm c}$ \\
+    \midrule
+    $0.2$  & $0.24178$ & $0.04454$ & $0.18206$ & $0.01427$ & --- & --- \\
+    $0.05$ & $0.08443$ & $0.01685$ & $0.06374$ & $0.00540$ & $0.02997$ & $0.01749$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{The Outer Region}
+
+The map $\xi=\xi_1\cosh(\tau+\ii\varphi)$ takes the half-strip $\{\tau>0,\ 0<\varphi<\pi\}$ onto the upper
+half-plane; its sides are the two parts of $\abs\xi>\xi_1$, and its end $\tau=0$ is the segment
+$\abs\xi<\xi_1$.
+
+\begin{lemma}
+  \label{lem:outer}
+  Let $\phi$ be bounded, even and harmonic in the upper half-plane, continuous up to the boundary, with
+  $\abs{D_\xi}\phi=f$ on $\abs\xi>\xi_1$, where $(1+\xi^2)f$ is bounded, and $\phi=\phi_{\mathrm D}$ on the
+  segment. Then for $\xi=\xi_1\cosh\tau$
+  \[
+    \phi(\tau)=(\Pi\phi_{\mathrm D})(\tau)+\int_0^\infty N(\tau,\sigma)\,f\,\dd\xi(\sigma), \qquad
+    N(\tau,\sigma)=\frac1\pi\log\frac{\sinh(\tau+\sigma)}{\abs{\sinh(\tau-\sigma)}}\ge0,
+  \]
+  where $\Pi$ is a positive operator with $\Pi1=1$.
+\end{lemma}
+
+\begin{proof}
+  In the half-strip the problem is a mixed problem with a Neumann condition on the two sides, which are
+  exchanged by the symmetry, and a Dirichlet condition on the end. Its Green's function is obtained by
+  reflection: sources at the points $(\sigma,k\pi)$ and sinks at $(-\sigma,k\pi)$, $k\in\Z$. Summing the
+  logarithms gives $N$ on the side $\varphi=0$. A bounded harmonic function in the half-strip with zero data
+  vanishes, and $\Pi$ is positive with $\Pi1=1$ by the maximum principle.
+\end{proof}
+
+By \cref{eq:halfplane}, $f\,\dd\xi=(\mathsf{v}\hper+\lambda_a\varrho)\,\dd l$ with
+$\mathsf{v}=V\sin u=C/3-z$, so on $\mathrm{B}$
+\begin{equation}
+  \hper=K\hper+\Pi\hper_{\mathrm D}+\lambda_an, \qquad K\varphi=\int N(\cdot,\sigma)\,\mathsf{v}\,\varphi\,\dd l, \qquad
+  n=\int N(\cdot,\sigma)\,\varrho\,\dd l .
+  \label{eq:outer}
+\end{equation}
+The number $\lambda_a$ is determined by the flux: the integral of $V\hper+\lambda_a\rho$ over a period
+vanishes, so with $R_{\mathrm B}=\int_{\mathrm B}\varrho\,\dd l$
+\begin{equation}
+  \lambda_aR_{\mathrm B}=Y(\xi_1)-\int_{\mathrm B}\mathsf{v}\,\hper\,\dd l .
+  \label{eq:flux}
+\end{equation}
+Inserting this in \cref{eq:outer} gives $\hper=K'\hper+\Pi\hper_{\mathrm D}+\nu\,Y(\xi_1)$ with the bordered
+operator $K'=K-\nu\otimes\mathsf{v}$ and $\nu=n/R_{\mathrm B}$. The operator $K$ depends on $a$ only through
+the tube: on $\mathrm{B}$ the wave $\theta_a$ and its derivative differ from those of the reference wave by at
+most $2r_\theta$ and $2\delta_z$.
+
+\begin{proposition}
+  \label{prop:outer}
+  For all $a\le\aref$, on $L^\infty(\mathrm B)$:
+  \begin{enumerate}[label=(\alph*)]
+    \item with $u_1=0.2$, $\norm{(1-K)^{-1}}\le4.3840$ and $\int_{\mathrm B}\abs{\mathsf v}\,\dd l\le2.7667$;
+    \item with $u_1=0.05$, $\norm{(1-K')^{-1}}\le7.8292$, $\norm{(1-K')^{-1}\nu}\le2.2322$,
+          $R_{\mathrm B}\in[2.30055,2.30090]$ and $\int_{\mathrm B}\abs{\mathsf v}\,\dd l\le3.6535$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  The region $\mathrm B$ is divided into collocation cells, with a point $\tau_i$ in each; the last cell is
+  a neighborhood of the trough, with $\tau=\infty$. The program computes the matrix
+  $M_{ij}=\int_{\text{cell }j}N(\tau_i,\cdot)\,\mathsf v\,\dd l$ as a matrix of intervals that contains the matrices
+  of all waves in the tube, a floating point inverse $Z$ of $1-M$, and a bound $q<1$ for $\norm{1-Z(1-M)}$.
+  For the operator $K_n$ whose rows are frozen at the collocation points this gives
+  $\norm{(1-K_n)^{-1}}\le\zeta_n=1+\max_iT_i/(1-q)$, where $T_i$ bounds
+  $\int\abs{\sum_kZ_{ik}N(\tau_k,\sigma)}\abs{\mathsf v}\,\dd l$. The difference $K-K_n$ is bounded by the modulus
+  of continuity of the rows, $e_n$, which is computed from the antiderivative
+  $\int_0^x\log(2\sinh t)\,\dd t$ of the kernel, and then
+  $\norm{(1-K)^{-1}}\le\zeta_n/(1-\zeta_ne_n)$. The integrals over pieces of cells are enclosed to second order,
+  from the value of $\mathsf v$ at the center of the piece and an enclosure of its derivative. In case (a)
+  there are $1503$ collocation cells and the cell of the trough, $q\le0.0181$, $\zeta_n\le4.207$ and $e_n\le0.0097$; in case (b) there are $1862$ and the cell of the trough,
+  $q\le0.0673$, $\zeta_n\le6.484$ and $e_n\le0.0266$. These numbers are rounded up; the program forms
+  $\zeta_n/(1-\zeta_ne_n)$ with the unrounded values, which gives the two bounds for the inverses. In case (b) the kernel $N(\tau,\sigma)$ is replaced by
+  $N(\tau,\sigma)-\nu(\tau)$ throughout: $K_n'$ has the kernel $(N(\tau_i,\sigma)-\nu(\tau_i))\,\mathsf v(\sigma)$
+  for $\tau$ in the cell $i$, the matrix has the entries $M_{ij}-\nu(\tau_i)\int_{\text{cell }j}\mathsf v\,\dd l$,
+  and $T_i$ bounds $\int\abs{\sum_kZ_{ik}(N(\tau_k,\sigma)-\nu(\tau_k))}\abs{\mathsf v}\,\dd l$; the function $n$
+  and the number $R_{\mathrm B}$ are enclosed like $M$, and the modulus of continuity of $n$ on the cells, times
+  $\int_{\mathrm B}\abs{\mathsf v}\,\dd l/R_{\mathrm B}$, is added to $e_n$. The function $(1-K_n')^{-1}\nu$ is
+  $\nu$ plus a function that is constant on the cells, which the program encloses with this matrix, its approximate inverse $Z$, the bound $q$, the values $\nu(\tau_j)$ and the modulus of
+  continuity of $n$; this gives
+  $\norm{(1-K_n')^{-1}\nu}\le\varphi_n$ with $\varphi_n\le1.8485$, and, since
+  $(1-K')^{-1}=(1-K_n')^{-1}+(1-K')^{-1}(K'-K_n')(1-K_n')^{-1}$,
+  $\norm{(1-K')^{-1}\nu}\le\varphi_n\bigl(1+\norm{(1-K')^{-1}}e_n\bigr)\le2.2322$, where the program again forms
+  the product with the unrounded values. The bound for $\int_{\mathrm B}\abs{\mathsf v}\,\dd l$ is the sum over the
+  pieces of an upper bound for $\abs{\mathsf v}\,\dd l/\dd\sigma$ on the piece times the length of the piece in $\sigma$, and the
+  enclosure of $R_{\mathrm B}$ the sum of the enclosures of the integrals of $\varrho$ over the pieces, each with
+  the tail. Near the trough the program uses the decay $\abs{z_a(l)}\le0.58\,\ee^{-l}$ and
+  $\abs{\mathsf v(l)}\le1.50\,\ee^{-l}$ for $l\ge3.51$, which holds for all $a\le\aref$ by an argument with
+  the equation $z=\KK[\partial_lF]$ and the bound $k(x)\le c_1\ee^{-\abs x}$ for $\abs x\ge1$, where
+  $c_1=2/(1-\ee^{-2})$: one inserts $\abs z\le Z^*\ee^{-l}$ on $l\ge L$ on the right side (the supremum $Z^*$ of
+  $\abs z\,\ee^{l}=2\sin^2(u/2)\abs{\theta'}$ over $l\ge L$ is finite), uses the bounds of
+  \cref{prop:derivatives} below $L$, and solves the resulting inequality for $Z^*$.
+\end{proof}
+
+The operator $1-K$ is not uniformly invertible in $u_1$: in floating point its inverse has the norm $4.12$ for
+$u_1=0.2$, and it is nearly singular for $u_1$ near $0.04$ and near $1.5$. This reflects the oscillation of the
+solutions in the neck, and it is the reason for the two choices of $u_1$.
+
+\subsection{Closing the Estimates}
+
+\begin{proposition}
+  \label{prop:closing}
+  For all $a\le\aref$, with $u_1=0.05$,
+  \[
+    \sup_{u\le u_1}\abs{\hper_a}\le3.2467\,a, \qquad \sup_{u\ge u_1}\abs{\hper_a}\le29.966\,a, \qquad
+    \sup_{\mathrm A}\abs{Y_a}\le2.0369\,a, \qquad \abs{\lambda_a}\le48.473\,a .
+  \]
+  If $\lambda_a=0$, then with $u_1=0.2$
+  \[
+    \sup_{\mathrm I\cup\mathrm A}\abs{\hper_a}\le1.8037\,a,\qquad\sup_{\mathrm B}\abs{\hper_a}\le7.9070\,a,\qquad
+    \sup_{\mathrm I\cup\mathrm A}\abs{Y_a}\le1.2619\,a,\qquad\sup_{\mathrm B}\abs{Y_a}\le23.14\,a .
+  \]
+\end{proposition}
+
+\begin{proof}
+  On $\mathrm{B}$ the Dirichlet data are bounded by $\max(X_{\mathrm I},X_{\mathrm A})a$, so \cref{eq:outer},
+  \cref{eq:flux} and \cref{prop:outer}(b) give
+  \[
+    X_{\mathrm B}\le7.8292\max(X_{\mathrm I},X_{\mathrm A})+2.2322\,\hat Y, \qquad
+    \Lambda\le\bigl(\hat Y+3.6535\,X_{\mathrm B}\bigr)/2.30055 .
+  \]
+  Together with \cref{eq:neck} this is a linear system of inequalities $x\le b+Mx$ for the vector $x$ with the
+  components $\max(X_{\mathrm I},X_{\mathrm A})$, $\hat Y$, $X_{\mathrm B}$, $\Lambda$, with a nonnegative
+  matrix $M$ of spectral radius $0.857$, formed with the constants of \cref{tab:constants}. All four numbers
+  are finite, because $\hper_a$ is bounded, so $x\le(1-M)^{-1}b$; the program verifies a vector $\bar x$ with
+  $b+M\bar x<\bar x$ in interval arithmetic. The constants are printed here rounded outward. With the
+  printed values the system gives $3.2485$, $29.982$, $2.0380$ and $48.50$; the program works with the
+  unrounded constants and obtains the bounds of the statement, and in the same way $1.8038$, $7.9077$,
+  $1.2620$ and $23.15$ become the bounds of the second part. If $\lambda_a=0$, then $\Lambda=0$ and \cref{prop:outer}(a) and
+  the first line of \cref{eq:neck} give
+  \[
+    X_{\mathrm B}\le4.3840\max(X_{\mathrm I},X_{\mathrm A}), \qquad
+    X_{\mathrm A}\le\frac{d_1}{1-\gamma_{\mathrm A}-4.3840\,\gamma_{\mathrm{AB}}},
+  \]
+  where the denominator is at least $0.5629$; the bounds for $Y$ follow from the second line and from
+  $\abs{Y(\xi)-Y(\xi_1)}\le aX_{\mathrm B}\int_{\mathrm B}\abs{\mathsf v}\,\dd l$.
+\end{proof}
+
+The bounds of the first part of \cref{prop:closing} are far from the true sizes, which are about $1.3\,a$,
+$1.4\,a$, $1.0\,a$ and $0.64\,a$: the supremum norm does not see the cancellation in the flux
+\cref{eq:flux}. They are sufficient for what follows.
+
+\subsection{The Sign of the Fold Integral}
+
+\begin{theorem}
+  \label{thm:signI}
+  For every $a\in(0,\aref]$ with $\lambda_a=0$,
+  \[
+    -0.87533\le\frac{I(a)}{a^2}\le-0.86697 .
+  \]
+  Consequently $\dd\lambda_a/\dd a\neq0$ and $q_a:=a^{-1}\int_0^\pi\rho_a\hper_a\,\dd u\neq0$ at such a point, and
+  $\dd(\lambda_a/a)/\dd a$ has the sign of $q_a$.
+\end{theorem}
+
+\begin{proof}
+  The part of \cref{eq:I} over $\mathrm{I}$ is enclosed in \cref{eq:inner-const}. The rest is small because
+  every term of the integrand is of the order $a^3/u^2$ in the neck: we show that it is at most
+  $4.974\cdot10^{-4}a^2$. For this we need a bound for $\hper'$ beyond the inner zone. At a fold
+  $\hper'=-\mathcal{H}[V\hper]$ with the periodic Hilbert transform $\mathcal{H}$, and $V\hper=-Y'$. Fix
+  $u_0=R_1a/2$ and split $V\hper=f_1+f_2$ at $\abs u=u_0$. For $u_0<\abs u\le\pi$ one
+  integration by parts, with the evenness of $f_1$, gives
+  \[
+    \abs{\mathcal{H}f_1(u)}\le\frac{\sup_{[0,u_0]}\abs Y}{2\pi}\,2\cot\frac u2\,\frac{1+r^2}{1-r^2}, \qquad
+    r=\frac{\sin(u_0/2)}{\sin(u/2)},
+  \]
+  hence $\int_{\abs u>2u_0}(\mathcal{H}f_1)^2\le(8J/\pi^2)(1+10^{-4})\sup_{[0,u_0]}Y^2/u_0$ with
+  $J=\int_2^\infty((t^2+1)/(t^2-1))^2\,\dd t/t^2=\frac{11}{6}-\log3$. For the second part,
+  $\int(\mathcal{H}f_2)^2\le\int f_2^2=2\int_{u_0}^\pi V^2\hper^2$. With \cref{prop:closing} this yields
+  $\int_{\abs u>R_1a}\hper'^2\,\dd u\le5.768\,a/R_1$. Each of the six terms of \cref{eq:I} is now bounded on
+  $\mathrm{A}$ by the Cauchy--Schwarz inequality with the bounds for $\hper$ and $Y$ of \cref{prop:closing} and
+  with integrals of $p^2$, $\theta'^2$ and $\cos^2\theta/A^2$ over the cells, which are of the order
+  $1/(R_1a)$. On $\mathrm{B}$ the same splitting of $V\hper$, at $\abs u=u_1/2$ in the place of
+  $u_0$, gives $\int_{\mathrm B}\hper'^2\le Ca^2$ with an explicit constant, so all terms there are of
+  the order $a^3$. The program adds these bounds.
+  The consequences follow from \cref{eq:F}: $(a\,\dd\lambda_a/\dd a)\cdot2a\,q_a=-I(a)>0$.
+\end{proof}
+
+In floating point $I(a)/a^2=-0.87128$ for $a$ between $10^{-6}$ and $4\cdot10^{-11}$. The limit is
+$-\kappa\om\abs{\hat c}^2$, where $\abs{\hat c}=(2/\om)\lim\abs{m^{\mathrm I}_a}=1.009$ is the amplitude of the oscillation
+of the inner solution of the linearized problem; this is a virial identity for the inner problem, which we do
+not use.

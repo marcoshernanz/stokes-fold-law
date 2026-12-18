@@ -1,0 +1,372 @@
+\section{The Waves Near the Highest Wave}
+\label{sec:nonlinear}
+
+In this section we prove \cref{thm:curve}. We use the variable
+\[
+  l=\log\tan(u/2)\in\R, \qquad E=\ee^l, \qquad S=\sech l=\sin u, \qquad \dd u=S\,\dd l,
+\]
+in which the crest is at $l=-\infty$, the trough at $l=+\infty$, and the scaling $u\mapsto u/a$ near the crest
+is a translation. Since $\sin\frac{u+s}{2}/\sin\frac{u-s}{2}=\coth\frac{l-m}{2}$ for $\tan(s/2)=\ee^m$,
+\cref{eq:nekrasov} reads
+\begin{equation}
+  \begin{gathered}
+  \theta=T_a\theta:=\KK[F], \qquad F=\frac{S\sin\theta}{A}, \\
+  \KK f(l)=\frac{1}{3\pi}\int_\R k(l-m)f(m)\,\dd m, \qquad k(x)=\log\coth\frac{\abs{x}}{2},
+  \end{gathered}
+  \label{eq:nek-l}
+\end{equation}
+with $A(l)=a+\int_{-\infty}^lS\sin\theta$. We also write $C=S\cos(\theta)/A$. The kernel satisfies
+$\int_\R k=\pi^2/2$, so $\KK[1]=\pi/6$, and $k(x)\le c_1\ee^{-\abs x}$ for $\abs x\ge1$ with
+$c_1=2/(1-\ee^{-2})$. In the corner flow of Stokes, $\theta=\pi/6$ and $A=u/2$, one has $F=1$ for small $u$.
+
+\subsection{The Derivative of Nekrasov's Operator}
+
+A \emph{profile} is a pair $(c,A)$ of functions on $\R$ with $c$ locally integrable and $A>0$ locally
+Lipschitz. Its kernel and its row sums with a weight $w\ge0$ are
+\begin{equation}
+  \begin{gathered}
+  D(l,m)=\frac{1}{3\pi}\,c(m)\,G_l(m), \qquad
+  G_l(m)=\pv\int_m^\infty\frac{\dd l'}{\sinh(l'-l)\,A(l')}, \\
+  R_w(l)=\int_\R\abs{D(l,m)}\,w(m)\,\dd m .
+  \end{gathered}
+  \label{eq:kernel}
+\end{equation}
+For $\theta\in L^\infty$ and $a>0$ the profile of $\theta$ is $(S\cos\theta,A)$. The derivative of $T_a$ at
+$\theta$ in the direction $\phi$ is $\KK[C\phi-(F/A)\int_{-\infty}^{\,\cdot}S\cos(\theta)\phi]$, and an
+integration by parts, with $k'(x)=-1/\sinh x$, shows that it is the integral operator with the kernel $D$ of
+the profile of $\theta$. We denote it by $D[\theta]$, or $D_a$ at $\theta=\theta_a$. The principal value equals the
+absolutely convergent expression ${k(l-m)}/{A(m)}-\int_m^\infty{k(l-l')}\,{F(l')}/{A(l')}\,\dd l'$. If $(c,A)(l)$ is
+replaced by $(\ee^{-s}c,\ee^{-s}A)(l+s)$, then $D(l,m)$ becomes $D(l+s,m+s)$: this is the covariance of the
+kernel under the scaling of the crest. We say that $A$ is $\varepsilon$-monotone if
+$A(l')\ge(1-\varepsilon)A(m)$ for $l'\ge m$.
+
+The next lemma compares the row sums of two profiles. It is the tool by which all estimates for waves with
+$a<\aref$ are reduced to the reference wave.
+
+\begin{lemma}
+  \label{lem:rows}
+  Let $(c_1,A_1)$ and $(c_2,A_2)$ be profiles with $A_1$ $\varepsilon$-monotone, let $l\in\R$,
+  $m_*\in(l+1,\infty]$, $0\le p<1$, and let $w$ be a weight with $0\le w(m)\le\ee^{p(m-l)^+}$. Put
+  $\alpha=1/A_1-1/A_2$ and $U(m)=\int_{-\infty}^m\abs{c_1}$, and assume
+  \begin{enumerate}[label=(\alph*)]
+    \item $\abs{c_1-c_2}\le\eta\abs{c_2}$ on $(-\infty,m_*)$;
+    \item $\abs{c_1}\le C_1A_1$ on $(m_*,\infty)$;
+    \item $\abs{\alpha(l')}\,U(\min(l',m_*))\le\hat\nu(l')$ for all $l'$;
+    \item $\abs{\alpha}\le\alpha_0$, $\abs{\alpha'}\le\alpha_1$ and $\abs{c_1}\le c_{\mathrm{loc}}$ on $[l-1,l+1]$.
+  \end{enumerate}
+  Then the row sums $R^1_w$ of the first profile and the kernel $D_2$ of the second satisfy
+  \begin{multline*}
+    R^1_w(l)\le(1+\eta)\int_{m<m_*}\abs{D_2(l,m)}\,w(m)\,\dd m
+    +\frac{C_1}{3\pi(1-\varepsilon)}\int_{m_*-l}^\infty k(x)\ee^{px}\,\dd x\\
+    +\frac{1}{3\pi}\Bigl[\int_{\abs x\ge1}\hat\nu(l+x)\,\frac{\ee^{px^+}}{\abs{\sinh x}}\,\dd x
+    +2\alpha_1U(l)+2\ee^p\alpha_0c_{\mathrm{loc}}\Bigr] .
+  \end{multline*}
+  The same bound, with $1+\eta$ replaced by $\eta$ and the second term doubled, holds for
+  $\int\abs{D_1-D_2}(l,m)\,w(m)\,\dd m$, provided that (b) and the $\varepsilon$-monotonicity also hold for
+  $(c_2,A_2)$.
+
+  Let instead $w$ be nonincreasing with $w=1$ on $[l,\infty)$ and $w\le\ee^{p}$ on $[l-1,l]$, and let
+  $\bar U\ge U$ and $\gamma\ge1$ be such that $\int_{-\infty}^m\abs{c_1}w\le\gamma\,\bar U(m)\,w(m)$ for all $m$
+  and (c) holds with $\bar U$ in the place of $U$. Then both bounds hold with the exponent $p$ replaced by
+  $0$ in the integrals, with $\hat\nu$ replaced by $\gamma w\hat\nu$, and with $2\alpha_1U(l)$ replaced by
+  $2\gamma\alpha_1\bar U(l)$.
+\end{lemma}
+
+\begin{proof}
+  For $m>m_*$ the monotonicity gives $\abs{G^1_l(m)}\le k(m-l)/((1-\varepsilon)A_1(m))$, which with (b) is the
+  second term. For $m<m_*$ we have $\abs{D_1}\le(1+\eta)\abs{D_2}+(3\pi)^{-1}\abs{c_1(m)}\abs{J(m)}$ with
+  $J(m)=\pv\int_m^\infty\alpha(l')\,\dd l'/\sinh(l'-l)$. We bound $J$ in four ranges of $m$. If $m\ge l+1$, then
+  $\abs J\le\int_m^\infty\abs\alpha/\sinh$. If $l\le m<l+1$, then
+  $\abs J\le\alpha_0(k(m-l)-k(1))+\int_{l+1}^\infty\abs\alpha/\sinh$. If $l-1<m<l$, we split the integral at
+  $2l-m$ and $l+1$: the symmetric part is $\int_{-\abs y}^{\abs y}(\alpha(l+x)-\alpha(l))\,\dd x/\sinh x$ with
+  $y=m-l$, at most $2\alpha_1$, and the second part is at most $\alpha_0(k(\abs y)-k(1))$. If $m\le l-1$, then
+  $\abs J\le\int_m^{l-1}\abs\alpha/\abs\sinh+2\alpha_1+\int_{l+1}^\infty\abs\alpha/\sinh$. Now multiply by
+  $\abs{c_1(m)}w(m)$ and integrate over $m<m_*$. The contributions of $l'>l+1$ add up to
+  $\int_{l'>l+1}\abs{\alpha(l')}/\sinh(l'-l)\int_{m<\min(l',m_*)}\abs{c_1}w$, and the inner integral is at most
+  $\ee^{p(l'-l)}U(\min(l',m_*))$. Those of $l'<l-1$ give $\int\abs{\alpha(l')}U(l')/\abs\sinh$, since $w\le1$
+  there. The terms $2\alpha_1$ occur for $m<l$ only and give $2\alpha_1U(l)$, and the logarithmic terms give
+  $\alpha_0c_{\mathrm{loc}}\ee^p\int_{-1}^1(k(\abs y)-k(1))\,\dd y\le2\ee^p\alpha_0c_{\mathrm{loc}}$. The
+  statement on $D_1-D_2$ follows from $\abs{D_1-D_2}\le\eta\abs{D_2}+(3\pi)^{-1}\abs{c_1}\abs J$ below $m_*$,
+  and above $m_*$ both kernels are bounded as in the first step. For a nonincreasing weight the only change
+  is in the integrals of $\abs{c_1}w$ over $m<l'$ and over $m<l$, which are now at most
+  $\gamma\bar U(l')w(l')$ and $\gamma\bar U(l)$.
+\end{proof}
+
+\subsection{The Reference Wave and the Two-Scale Approximation}
+
+Let $\theta_0$, $A_0$, $F_0$ be the functions of the reference wave and $a_0=\aref$. The reference wave is
+known through the certificate of \citet[Prop.~2]{hernanz2026}: an explicit trigonometric polynomial of degree $880$
+in a strip variable, with an error bound of $9\cdot10^{-31}$ in a norm that controls the function and
+its derivative. Through \cref{eq:dictionary} this gives an analytic function $\bar\theta$ with
+$\abs{\theta_0-\bar\theta}\le5.86\cdot10^{-18}$, and $A_0$ with a relative error of $1.9\cdot10^{-16}$. A program
+encloses $\bar\theta$, its first two derivatives in $l$, and $A_0$ on a partition of $\R$ into $6600$ cells, of
+length $0.0075$ in $l$ in the neck and longer near the crest and the trough, and on refinements with $26400$ and $105600$ cells
+(\cref{sec:computations}). The cells cover the three regions of the wave: the inner zone $u\lesssim10^5a_0$,
+where $\theta_0$ rises from $0$ to its maximum and returns to $\pi/6$ with oscillations; the \emph{neck}, the
+long interval of $l$ in which the reference wave is the corner flow up to small errors; and the outer zone
+$u\gtrsim10^{-2}$, where $\theta_0$ is the highest wave up to small errors.
+
+We fix the \emph{neck point} $l_c=-25.9996$, an edge of the partition, at which
+$u=1.02\cdot10^{-11}$. There $\theta_0(l_c)-\pi/6=-1.9\cdot10^{-10}$ and
+$\hat\beta:=\abs{A_0(l_c)/\ee^{l_c}-1}\le1.2\cdot10^{-9}$. For $\tau\ge0$ let $a=a_0\ee^{-\tau}$ and
+\begin{equation}
+  P_\tau(l)=\begin{cases}\theta_0(l+\tau), & l\le l_c-\tau,\\ \pi/6, & l_c-\tau<l<l_c,\\ \theta_0(l), & l\ge l_c.\end{cases}
+  \label{eq:template}
+\end{equation}
+This is the inner part of the reference wave, rescaled to the size $a$, joined to the outer part of the
+reference wave by the corner flow. It has jumps of $1.9\cdot10^{-10}$ at the two joints. The weights
+\begin{equation}
+  \om_{\mathrm{in}}(l)=\begin{cases}1, & l\le l_c-\tau,\\ \ee^{-p_1(l-l_c+\tau)}, & l_c-\tau<l<l_c,\\ \ee^{-p_1\tau}, & l\ge l_c,\end{cases}
+  \qquad
+  \om_{\mathrm{out}}(l)=\begin{cases}\ee^{p_2(l-l_c)}, & l<l_c,\\ 1, & l\ge l_c,\end{cases}
+  \label{eq:weights}
+\end{equation}
+with $p_1=0.1$ and $p_2=0.6$, measure the influence of the inner zone, which decays into the neck and beyond,
+and the influence of the outer zone, which decays toward the crest. Let
+\[
+  \om_\tau=\om_{\mathrm{in}}+\om_{\mathrm{out}}, \qquad \norm{\phi}_\tau=\sup_l\frac{\abs{\phi(l)}}{\om_\tau(l)} .
+\]
+Note that $1\le\om_\tau\le2$ on $l\le l_c-\tau$ and on $l\ge l_c$, and that $\om_\tau$ is of the order of
+$\ee^{-p_1p_2\tau/(p_1+p_2)}$ in the middle of the neck.
+
+\begin{theorem}
+  \label{thm:tube}
+  For every $\tau\ge0$ and $a=\aref\ee^{-\tau}$ the operator $T_a$ maps the ball
+  \[
+    B_\tau=\{\theta:\norm{\theta-P_\tau}_\tau\le10^{-6}\}
+  \]
+  into itself and is a contraction in the norm
+  $\norm{\cdot}_\tau$ with the constant $\varkappa=0.8105$. Its fixed point $\theta_a$ is the only solution
+  of \cref{eq:nek-l} in $B_\tau$, and
+  \begin{equation}
+    \abs{\theta_a(l)-P_\tau(l)}\le r_\theta\,\om_\tau(l), \qquad r_\theta=5.21\cdot10^{-8} .
+    \label{eq:tube}
+  \end{equation}
+  For every $\theta\in B_\tau$ the kernel of $D[\theta]$ satisfies
+  \[
+    \int\abs{D[\theta](l,m)}\,\om_\tau(m)\,\dd m\le\varkappa\,\om_\tau(l), \qquad
+    \sup_l\int\abs{D[\theta](l,m)}\,\dd m\le0.805 .
+  \]
+  The map $a\mapsto\theta_a$ is real-analytic from
+  $(0,\aref]$ to $L^\infty$, and $\theta_{\aref}=\theta_0$.
+\end{theorem}
+
+\begin{proof}
+  \emph{Reduction to the reference wave.} Fix $\tau$, and for a shift $s\in[0,\tau]$ let
+  \[
+    (c^s,A^s)(m_0)=\bigl(\ee^sS(m_0-s)\cos P_\tau(m_0-s),\,\ee^sA_\tau(m_0-s)\bigr)
+  \]
+  be the profile of $P_\tau$ in coordinates shifted by $s$, where $A_\tau=a+\int S\sin P_\tau$. By the covariance of the kernel, the row
+  $l$ of $D[P_\tau]$ is the row $l_0=l+s$ of the kernel of $(c^s,A^s)$. We use $s=\tau$ for the rows
+  $l\le l_c-\tau$ (inner rows, $l_0\le l_c$), $s=l_c-l$ for the rows of the neck ($l_0=l_c$), and $s=0$ for
+  $l\ge l_c$ (outer rows). In each case the shifted profile is compared with the reference wave by
+  \cref{lem:rows}. The comparison rests on the following facts, which express that $S$ is $2E$ and that $A_0$
+  is $E$ up to relative errors $E^2$ and $\hat\beta$ near $l_c$. With $E_c=\ee^{l_c}$,
+  $\beta'=(\hat\beta+4E_c^2)/(1-\hat\beta-4E_c^2)$ and $t=m-l_c+\tau$:
+  \begin{enumerate}[label=(\roman*)]
+    \item for $m\le l_c-\tau$: $S(m)=\ee^{-\tau}S(m+\tau)\sigma$ with $\sigma\in[1,1+E_c^2]$ and
+          $A_\tau(m)=\ee^{-\tau}A_0(m+\tau)(1+e_1)$ with $e_1\in[0,E_c^2]$;
+    \item for $l_c-\tau\le m\le l_c$: $\abs{F_\tau(m)-1}\le(\beta_1\ee^{-t}+2\ee^{2m})/(1-\hat\beta-4E_c^2)\le\beta'$
+          with $\beta_1=\hat\beta+2E_c^2$, where $F_\tau=S\sin(P_\tau)/A_\tau$;
+    \item for $m\ge l_c$: $A_\tau(m)=A_0(m)+(A_\tau(l_c)-A_0(l_c))$ and
+          $\abs{A_\tau(l_c)/A_0(l_c)-1}\le\beta'$;
+    \item for every shift $s\in[0,\tau]$: $\abs{A^s(l_c)/A_0(l_c)-1}\le\beta'$, because the point $l_c-s$ lies in
+          the neck.
+  \end{enumerate}
+  They follow by integrating $S\sin P_\tau$ over the three pieces. Let $\Theta(m)$ and $\Phi(m)$ be the
+  suprema of $\abs{\theta_0-\pi/6}$ and of $\abs{F_0-1}$ between $l_c$ and $m$, which are small in a long
+  interval around $l_c$. Then, on the side of $l_c$ on which the shifted profile is not the reference wave
+  itself (the right side for inner rows, the left side for outer rows, both sides for the neck),
+  \begin{gather*}
+    \abs{P_\tau(m_0-s)-\theta_0(m_0)}\le2\Theta(m_0), \qquad
+    \abs{F^s(m_0)-F_0(m_0)}\le\phi_*(m_0):=2\Phi(m_0)+1.2\beta', \\
+    \Bigl\lvert\frac{A_0}{A^s}(m_0)-1\Bigr\rvert\le\nu_*(m_0):=\frac{1}{1-\beta'}\exp\Bigl\lvert\int_{l_c}^{m_0}\phi_*\Bigr\rvert-1,
+  \end{gather*}
+  and on the other side the differences are at most $3E_c^2$ or $1.2\beta'$. Indeed the point $m_0-s$ of the
+  template is of one of the three types above, and in each case the value of $P_\tau$ there is $\pi/6$ or a
+  value of $\theta_0$ between $l_c$ and $m_0$. These majorants do not depend on $\tau$ or $s$. They give the
+  data $\eta$, $\hat\nu$, $\alpha_0$, $\alpha_1$ of \cref{lem:rows} for the pair (shifted template, reference
+  wave), with $m_*=l_c+16$ for inner and neck rows and $m_*=\infty$ for outer rows, in terms of cell
+  enclosures of the reference wave.
+
+  \emph{The weights.} For the weight $\om_{\mathrm{in}}$ the ratio $\om_{\mathrm{in}}(m)/\om_{\mathrm{in}}(l)$
+  is at most $1$ for inner rows and at most $\max(1,\ee^{p_1(l_c-m_0)})$ in the coordinates of a neck or outer
+  row. The latter weight is nonincreasing, and the second form of \cref{lem:rows} applies to it with
+  $\bar U=(1+E^2)u$ and
+  \[
+    \gamma=\Bigl(1+\frac{p_1}{(1-p_1)\cos(\theta_{\max}+2\delta)}\Bigr)(1+E_c^2)^2\le1.13,
+  \]
+  where $\theta_{\max}=\sup\theta_0$ and $\delta=10^{-6}$:
+  an integration by parts gives $\int_{-\infty}^m\abs{c^s}w=U(m)w(m)+p_1\int U w$ over the part of
+  $(-\infty,m)$ where $w$ decays, and there $U\le(1+E_c^2)u$, $u(l'')\le(1+E_c^2)\ee^{l''-m'}u(m')$ with $m'$ the smaller of $m$ and the end of that part, and
+  $u(m)\le U(m)/\cos(\theta_{\max}+2\delta)$, because $S\le\abs{c^s}/\cos P_\tau\le(1+E^2)S$. For $\om_{\mathrm{out}}$ it is at most $1$ for outer rows and at most $\ee^{p_2(m_0-l_0)^+}$ for inner
+  and neck rows. So six weighted row sums of the reference wave, each with a column weight that carries the
+  factor $1+\eta$, bound the first term of \cref{lem:rows} for all $\tau$ at once. The program
+  encloses them on every cell (\cref{sec:computations}), adds the remaining terms of \cref{lem:rows}, and
+  finds
+  \[
+    \int\abs{D[P_\tau](l,m)}\,\om_x(m)\,\dd m\le0.810270\,\om_x(l)\qquad(x=\mathrm{in},\mathrm{out})
+  \]
+  for all $l$ and all $\tau\ge0$. The largest of the six constants belongs to $\om_{\mathrm{out}}$ on inner
+  rows.
+
+  \emph{The ball.} For $\theta\in B_\tau$ we apply \cref{lem:rows} once more, to the profile of $\theta$ and
+  that of $P_\tau$, with $m_*=\infty$, and $\eta=2\delta/\cos(\theta_{\max}+2\delta)$; here
+  $A_\theta$ is $\varepsilon$-monotone with $\varepsilon=5\cdot10^{-8}$, because $\sin\theta<0$ is possible
+  only where $\theta_0<2\delta$, in the first and the last cell. On neck and outer rows the weight
+  $\om_{\mathrm{in}}$ is again treated with the second form of the lemma. This gives the constant
+  $0.810424$ on $B_\tau$, which is less than $\varkappa$, and $0.80497$ for the row sums without weights and for those with the
+  weight $\om_{\mathrm{in}}$ alone. Since $B_\tau$ is convex, $T_a$ is a contraction on it.
+
+  \emph{The residual.} For inner and outer rows $P_\tau(l)=\theta_0(l_0)=\KK[F_0](l_0)$ and
+  $T_aP_\tau(l)=\KK[F^s](l_0)$, so $\abs{P_\tau-T_aP_\tau}(l)\le\KK[\min(\phi_*,2.2)](l_0)$. For rows in the
+  neck, $P_\tau-T_aP_\tau=-\KK[F_\tau-1]$ because $\KK[1]=\pi/6$, and with (i)--(iii), $t=l-l_c+\tau$,
+  $t'=l_c-l$, $t_m=m-l_c+\tau$ and $t'_m=l_c-m$,
+  \begin{multline*}
+    3\pi\abs{P_\tau-T_aP_\tau}(l)\le\int_0^\infty k(t+x)\bigl(\abs{F_0-1}(l_c-x)+3E_c^2\bigr)\,\dd x\\
+    +\int_0^\infty k(t'+x)\bigl(\abs{F_0-1}(l_c+x)+1.2\beta'\bigr)\,\dd x\\
+    +1.01\int_{l_c-\tau}^{l_c}k(l-m)\bigl(\beta_1\ee^{-t_m}+2E_c^2\ee^{-2t'_m}\bigr)\,\dd m .
+  \end{multline*}
+  The three terms decay like $\ee^{-p_1t}$, $\ee^{-p_2t'}$ and their sum, with constants that are integrals of
+  $\abs{F_0-1}$ against exponentials on the two sides of $l_c$. The program evaluates these bounds and finds
+  $\norm{P_\tau-T_aP_\tau}_\tau\le9.87\cdot10^{-9}$ for all $\tau$. Hence $T_a$ maps $B_\tau$ into itself,
+  and its fixed point satisfies \cref{eq:tube}, since $9.87\cdot10^{-9}/(1-0.810424)\le5.21\cdot10^{-8}=r_\theta$.
+
+  \emph{Analyticity.} For fixed $\tau$ the weight $\om_\tau$ is bounded above and below, so $1-D_a$ is
+  invertible on $L^\infty$, and the implicit function theorem gives an analytic curve of solutions through
+  $(a,\theta_a)$. The curve stays in the balls $B_{\tau'}$ for $\tau'$ near $\tau$, because $\theta_a$ lies in
+  the ball of radius $r_\theta$, the map $\tau\mapsto P_\tau$ is continuous in the supremum norm except for
+  jumps of size $1.9\cdot10^{-10}$, and $\om_{\tau}\ge1$ near the joints. By uniqueness it coincides with
+  $a'\mapsto\theta_{a'}$. For $\tau=0$ the template is $\theta_0$, which is a solution, so
+  $\theta_{\aref}=\theta_0$.
+\end{proof}
+
+\subsection{Derivatives Along the Surface and in the Parameter}
+
+For a solution we write $z=\partial_l\theta=\sin(u)\,\theta_u$, $v=a\,\partial_a\theta$ at fixed $l$, and
+$\varpi=v+z$, the derivative along the scaling. Differentiating \cref{eq:nek-l} gives, with $D_a$ as above,
+\begin{align}
+  (1-D_a)z&=\KK[F\,b], & b&=\frac aA-(1-\cos u)+\frac1A\int_0^u\sin\theta(u')(1-\cos u')\,\dd u', \label{eq:z}\\
+  (1-D_a)v&=-\KK\Bigl[\frac{aF}{A}\Bigr], &
+  (1-D_a)\varpi&=-\KK\Bigl[\frac FA\int_0^uA\sin u'\,\dd u'\Bigr]. \label{eq:v}
+\end{align}
+The right side of the equation for $\varpi$ is of size $\min(E,1)^2$: the scaling is an exact symmetry of the
+corner flow and of the inner problem, and it is broken only by the outer region.
+
+\begin{proposition}
+  \label{prop:derivatives}
+  For all $a\le\aref$, with $\tau=\log(\aref/a)$:
+  \begin{enumerate}[label=(\alph*)]
+    \item $\abs{z_a}\le Z_0=5.81$ and $\abs{\partial_lz_a}\le Z_1=31.6$.
+    \item $\abs{z_a-Z_\tau}\le\delta_z\om_\tau$ with $\delta_z=5.23\cdot10^{-5}$, where $Z_\tau(l)=z_0(l+\tau)$
+          for $l\le l_c-\tau$, $Z_\tau=0$ in the neck, and $Z_\tau=z_0$ for $l\ge l_c$. The derivative $z_0$ of
+          the reference wave is known on every cell up to $1.93\cdot10^{-8}$.
+    \item $\abs{\varpi_a(l)}\le8.74\,\min(E(l),1)^{0.6}$.
+    \item $\abs{v_a}\le2.91\,\om_{\mathrm{in}}$; in particular
+          \[
+            \abs{v_a(l)}\le2.91\,(a/\aref)^{0.1}\quad(l\ge l_c),\qquad
+            \abs{v_a(l)}\le2.91\,\bigl(E(l)/(E_ca/\aref)\bigr)^{-0.1}\quad\text{in the neck}.
+          \]
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (a) From \cref{eq:z}, $\abs b\le2.001$, and the bound $0.805$ for the norm of $D_a$ on $L^\infty$,
+  $\abs z\le(\pi/6)\,2.001\sup F/(1-0.805)$, where $\sup F\le1.081$: the cell enclosures give $F_0\le1.0802$, and by
+  the bounds for $F$ in \cref{lem:transfer,lem:flat}, which use only \cref{eq:tube}, $F_a$ exceeds this by at
+  most $1.4\cdot10^{-6}$ (the program uses the cruder bound $1.0812$). For the second bound, $z=\KK[G]$ with $G=\partial_lF=Cz+F(\cos u-F)$,
+  so $\partial_lz(l)=-(3\pi)^{-1}\int_0^\infty(G(l-x)-G(l+x))\,\dd x/\sinh x$. For $x\ge1$ we use the bound for
+  $\abs G$, and for $x<1$ the Lipschitz bounds for $C$ and $F$ together with the modulus of continuity of
+  $\KK$, $\abs{z(l+d)-z(l)}\le(\sup\abs G/3\pi)\,4\int_0^{d/2}k$.
+
+  (b) For the reference wave, $\theta_0=\bar\theta+e$ with $\abs e\le5.86\cdot10^{-18}$, and the inequality of
+  Landau, $\sup\abs{e'}^2\le2\sup\abs e\sup\abs{e''}$, with
+  $\abs{e''}\le\abs{\partial_lz_0}+\abs{\partial_l^2\bar\theta}\le31.56+0.12$ from the bound of (a), which the program
+  finds to be $31.56$, and the enclosures of $\partial_l^2\bar\theta$ on the cells, gives
+  $\abs{z_0-\partial_l\bar\theta}\le1.93\cdot10^{-8}$. The difference $\zeta=z_a-Z_\tau$ satisfies
+  $(1-D_a)\zeta=\KK[F_ab_a]-Z_\tau+D_aZ_\tau$. For an inner or outer row we subtract the identity
+  $(1-D_0)z_0=\KK[F_0b_0]$ of the reference wave at the row $l_0$; the right side becomes a sum of
+  $\KK[(Fb)^s-F_0b_0](l_0)$, of $\int(D^s-D_0)(l_0,\cdot)z_0$, and of $\int D^s(l_0,\cdot)(Z^s-z_0)$, where the
+  index $s$ denotes the shifted coordinates. These are bounded with the majorants of the proof of
+  \cref{thm:tube}, with the second statement of \cref{lem:rows} for the difference of the kernels, and with
+  $\abs{Z^s-z_0}\le2\sup\abs{z_0}$ between $l_c$ and $m_0$. For a row in the neck $Z_\tau(l)=0$, and the three
+  contributions decay into the neck like the weights, as in the residual of \cref{thm:tube}, because
+  $\abs{z_0(m)}$ is at most $3.6\cdot10^{-8}\ee^{p_2(m-l_c)}$ to the right of $l_c$ and at most
+  $2.6\cdot10^{-2}\ee^{p_1(l_c-m)}$ to the left. The program finds the bound $9.913\cdot10^{-6}\,\om_\tau$ for the right side,
+  and $9.913\cdot10^{-6}/(1-0.810424)\le\delta_z$.
+
+  (c) The right side of the equation for $\varpi$ in \cref{eq:v} is $\KK[F(b-a/A)]$ with
+  $\abs{b-a/A}\le2.002\min(E,1)^{p_2}$. For inner and neck rows the row sums with the weight $\min(E,1)^{p_2}$ are
+  those computed for $\om_{\mathrm{out}}$, and for the rows $l\ge l_c$ \cref{lem:rows} with $p=p_2$ gives
+  $0.7936$; so the constant $0.8105$ holds for this weight, and
+  $\int k(x)\ee^{p_2x}\,\dd x=(\pi/p_2)\tan(\pi p_2/2)$. The bounded solution $\varpi_a$ is the sum of the
+  Neumann series, which converges in $L^\infty$, where the norm of $D_a$ is at most $0.805$, and in the norm with
+  the weight $\min(E,1)^{p_2}$.
+
+  (d) The right side of the equation for $v$ is at most $0.567$ on the inner rows and at most
+  $8.7\cdot10^{-9}\om_{\mathrm{in}}$ elsewhere, because $a/A_a$ decays like $a/E$ beyond the inner zone, and
+  the row sums with the weight $\om_{\mathrm{in}}$ alone are at most $0.80497$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref*{thm:curve}}{Theorem 1}}
+\label{sec:proof-curve}
+
+(a) The existence, the analyticity, the uniqueness in $B_\tau$ and the invertibility of the linearization are
+\cref{thm:tube}. The program encloses the maximum of $\theta_0$ from the cell enclosures, the maximum of
+$P_\tau$ is that of $\theta_0$, and $\om_\tau\le2$ outside the neck, so \cref{eq:tube} gives the bounds for
+$\sup\theta_a$. For the positivity let $\mathcal{P}$ be the set of $a\in(0,\aref]$ with
+$\theta_a>0$ on $(0,\pi)$. It contains $\aref$ by \citet[Prop.~1]{hernanz2026}. If $\theta_a\ge0$, then
+$\sin\theta_a\ge0$, and since the kernel of \cref{eq:nekrasov} is positive and $\theta_a\neq0$, the equation
+gives $\theta_a>0$ on $(0,\pi)$ with $\theta_a'(0)>0>\theta_a'(\pi)$. So $\mathcal{P}$ is closed in
+$(0,\aref]$, and it is open because $a\mapsto\theta_a$ is continuous with values in $C^1[0,\pi]$
+(\cref{lem:regular}). Hence $\mathcal{P}=(0,\aref]$.
+
+(b) Let $\vartheta(\tau,l_0)=\theta_a(l_0-\tau)$ with $a=\aref\ee^{-\tau}$. Then
+$\partial_\tau\vartheta=-\varpi_a(l_0-\tau)$, so by \cref{prop:derivatives}(c)
+$\abs{\partial_\tau\vartheta}\le8.74\,\ee^{0.6(l_0-\tau)}$. Therefore $\vartheta(\tau,\cdot)$ converges
+locally uniformly as $\tau\to\infty$ to a function $\hat\theta$, with
+$\abs{\theta_a(l)-\hat\theta(l+\tau)}\le(8.74/0.6)E(l)^{0.6}$; for $E(l)>1$ we use instead that
+$0\le\theta_a,\hat\theta\le0.54$. Passing to the limit in the shifted
+equations, by dominated convergence, shows that $\hat\theta$ solves
+$\hat\theta=\KK[2\ee^m\sin\hat\theta/(a_0+\int_{-\infty}^m2\ee^{m'}\sin\hat\theta)]$, and
+$\Theta(t)=\hat\theta(\log(a_0t/2))$ solves \cref{eq:inner}; this is \cref{eq:innerconv}. The source of the last equation is at most $2\ee^m/a_0$, so
+$\hat\theta(l_0)\to0$ as $l_0\to-\infty$, and $\Theta$ is continuous on $[0,\infty)$ with $\Theta(0)=0$. By \cref{eq:tube},
+$\abs{\hat\theta-\theta_0}\le2r_\theta$ on $l_0\le l_c$, which gives the bounds for $\sup\Theta$. For $l_0>l_c$
+and $\tau>l_0-l_c$ the point $l_0-\tau$ lies in the neck, where the template is $\pi/6$, so
+$\abs{\vartheta(\tau,l_0)-\pi/6}\le r_\theta(\ee^{-p_1(l_0-l_c)}+\ee^{p_2(l_0-\tau-l_c)})$, and in the limit
+$\abs{\hat\theta(l_0)-\pi/6}\le r_\theta\ee^{-p_1(l_0-l_c)}$. Hence $\Theta(t)\to\pi/6$ as $t\to\infty$.
+
+(c) At fixed $l$ we have $\partial_\tau\theta_a=-v_a$, and by \cref{prop:derivatives}(d) this is at most
+$2.91\,\ee^{-0.1\tau}$ for $l\ge l_c$ and at most $2.91\,\ee^{-0.1(\tau-(l_c-l))}$ for $l<l_c$ once
+$\tau>l_c-l$. So $\theta_a$ converges as $a\to0$, uniformly on $\{l\ge l_c-M\}$ for every $M$, to a function
+$\theta^*$. By \cref{eq:tube}, $\abs{\theta^*-\theta_0}\le2r_\theta$ for $l\ge l_c$, and
+$\abs{\theta^*(l)-\pi/6}\le r_\theta\ee^{p_2(l-l_c)}$ for $l<l_c$, so $\theta^*\to\pi/6$ at the crest. The
+functions $A_a$ converge uniformly to $A^*=\int_{-\infty}^{\,\cdot}S\sin\theta^*$, and $F_a$ is bounded and
+converges pointwise to $S\sin(\theta^*)/A^*$, so $\theta^*$ solves \cref{eq:nek-l} with $a=0$ by dominated
+convergence. Finally $\log A_a\to\log A^*$ in $L^1(0,\pi)$, since $u/4.37\le A_a\le a+u$ by the bounds used in the proof of
+\cref{thm:tube}, so
+$\lambda(a)$ converges by \cref{eq:lambda}.
+
+\subsection{Regularity in the Parameter}
+
+\begin{lemma}
+  \label{lem:regular}
+  For every $k\ge0$ the map $a\mapsto\theta_a$ is real-analytic from $(0,\aref]$ to $C^k[0,\pi]$. Consequently
+  the functions $V_a$, $\hper_a$, $Y_a$ of \cref{sec:linear} are real-analytic in $a$ with values in $C^k$,
+  and $\lambda_a$ and the moments $m_a$ of \cref{eq:moment} are real-analytic in $a$. If $(\theta,a')$ is a solution of
+  \cref{eq:nekrasov} with $a'>0$ close to $a$ and $\theta$ close to $\theta_a$ in $L^\infty$, then
+  $\theta=\theta_{a'}$, where for $a'>\aref$ close to $\aref$ this denotes the analytic continuation of the
+  curve.
+\end{lemma}
+
+\begin{proof}
+  On odd functions of period $2\pi$ the operator of \cref{eq:nekrasov} is $\frac13\abs{D}^{-1}$, which maps
+  $L^\infty$ to $C^{0,\alpha}$ and $C^{k,\alpha}$ to $C^{k+1,\alpha}$ for $0<\alpha<1$. For $a>0$ the map
+  $(\theta,a)\mapsto\sin\theta/(a+\int_0^u\sin\theta)$ is analytic on $L^\infty\times(0,\infty)$ and on
+  $C^{k,\alpha}\times(0,\infty)$, since the denominator is bounded below by a positive constant near $\theta_a$. As
+  $\theta_a$ is a fixed point and $a\mapsto\theta_a$ is analytic with values in $L^\infty$ by
+  \cref{thm:tube}, it is analytic with values in $C^{0,\alpha}$, then in $C^{1,\alpha}$, and so on. The
+  functions $\hper_a$ and $Y_a$ are given by \cref{eq:Y} in terms of $\theta_a$, $A_a$ and their derivatives
+  in $a$. The last statement is the implicit function theorem for \cref{eq:nekrasov} on
+  $L^\infty\times(0,\infty)$, where the linearization $1-D_a$ is invertible by \cref{thm:tube}.
+\end{proof}

@@ -1,0 +1,228 @@
+\section{Introduction}
+\label{sec:introduction}
+
+A Stokes wave is a periodic wave of permanent form on the surface of an irrotational, inviscid fluid of infinite
+depth under gravity, symmetric about its crests. The waves of a given length form a one-parameter family that begins
+at the flat surface and ends at the wave of greatest height, whose crests are stagnation points with a corner of
+$120^\circ$. The existence of the family goes back to \citet{nekrasov1921}, \citet{levicivita1925} and
+\citet{krasovskii1961}, the global theory to \citet{keady1978}, the highest wave to \citet{toland1978}, and the
+corner to \citet{amick1982} and \citet{plotnikov2002}; see \citet{toland1996} and \citet{haziot2022} for the history.
+
+For a century the speed of the wave was thought to increase with its height. \Citet{longuethiggins1975} found
+numerically that the speed and the energy reach maxima before the highest wave, and
+\citet{longuethiggins1977,longuethiggins1978} explained this by a matched asymptotic expansion. Near the crest
+an almost highest wave is a rescaled copy of one universal flow, the inner solution, whose surface approaches the
+corner flow of Stokes in an oscillatory manner; matching this flow to the highest wave they obtained
+\begin{equation}
+  c^2=\frac{g}{k}\bigl\{1.1931-1.18\,\epsilon^3\cos(2.143\ln\epsilon+2.22)\bigr\},
+  \label{eq:lhf}
+\end{equation}
+where $\epsilon$ is proportional to the speed of the fluid at the crest in the frame of the wave. According to
+\cref{eq:lhf} the speed has infinitely many maxima and minima on the way to the highest wave, and the same holds
+for the energy and the momentum. The exponent $2.143=3\kappa$ comes from the equation
+$\kappa\tanh(\pi\kappa/2)=1/\sqrt3$, and successive extrema are a factor $\ee^{\pi/\kappa}=81.2985\ldots$ apart in
+$\epsilon^3$. The oscillations were confirmed by computations of increasing precision
+\citep{dyachenko2016,lushnikov2017,dyachenko2023}, which resolve a handful of them.
+
+On the rigorous side \citet{plotnikov1992} proved, for solitary waves, that the Morse index of the waves is
+unbounded along the family, and \citet{buffoni2000b} proved it for Stokes waves, with the consequence that their
+global branch contains infinitely many points that are turning points or bifurcation points.
+\Citet{shargorodsky2013} bounded the Morse index of a Stokes wave on periodic functions from below by the cube root of the logarithm of
+the reciprocal of the speed at the crest. Which of the two
+occurs is not decided by the method of Buffoni, Dancer and Toland: the numerical evidence is that only turning points occur, and they state
+this as an open question. \Citet{mcleod1997} proved that the slope exceeds $30^\circ$, in a boundary layer at the
+crest, for all waves close enough to the highest one; in his argument the rescaled crests converge along
+subsequences to solutions of an integral equation on the half-line \citep[\S10]{toland1996}. His argument that
+the number of oscillations of the slope grows without bound is formal \citep[\S13]{toland1996}; a proof relative
+to stated inputs is claimed in a recent preprint \citep{neko2026mcleod}. The questions are discussed in the survey of \citet[\S2.6, \S4.3]{haziot2022}.
+In \citet{hernanz2026} we proved by a computer-assisted continuation that the branch, up to a wave whose height
+computations place within a relative distance of $3.4\cdot10^{-14}$ of the greatest height, has exactly ten singular points, all of them
+nondegenerate folds. A recent preprint \citep{neko2026b}, not refereed, derives from a contraction for
+Nekrasov's equation and from the theorems of \citet{buffoni2000b} and \citet{kobayashi2004} that beyond a certain
+wave there are no bifurcation points and that the speed has infinitely many strict local extrema; its abstract
+states neither that the extrema are nondegenerate nor where they are.
+Five further preprints by the same author, posted on 12 December 2026 and not refereed, treat related
+questions; we have read their abstracts. The first \citep{neko2026unique} states, with a proof without
+computation, that \cref{eq:nekrasov} has exactly one nonzero continuous solution $\theta\ge0$ for every
+$a\in(0,1/3)$, and deduces, relative to the theorems of \citet{buffoni2000b} and of Kobayashi, that every point of
+the alternative of \citet{buffoni2000b} is a turning point at which the speed has a strict extremum of even order.
+The second \citep{neko2026energy} states, relative to published theorems, that the energy and the momentum have
+infinitely many strict local extrema along the branch, that all sufficiently late ones are quadratic and alternate
+with those of the speed, and that the parameters of consecutive extrema, of the energy and of the speed, have
+ratios that tend to $\ee^{\pi/\kappa}$. The third \citep{neko2026mcleod} states, relative to stated inputs that
+include the first, the second and the fifth, that the speed, the momentum and the energy have leading oscillatory
+terms of the form \cref{eq:lhf} with nonzero coefficients. The fourth \citep{neko2026unstable} states a theorem
+that is conditional on the computations of \citet{hernanz2026} and on an assumption on the parameter along the
+branch: every wave of the branch other than the flat surface is linearly unstable to perturbations of some
+multiple of the period, and beyond the part of the branch treated in \citet{hernanz2026} the linearized problem
+has at least $\lfloor\log(1/(80a))/10\rfloor-2$ real positive eigenvalues for perturbations of the same period, a
+number that tends to infinity at the highest wave. The fifth \citep{neko2026solitary} treats solitary waves on
+water of finite depth, for which it states that the speed has infinitely many strict extrema and an oscillatory
+expansion of the same kind with a nonzero coefficient. We do not use these preprints.
+
+In this paper we prove, with explicit bounds and on the whole part of the branch that is not covered by
+\citet{hernanz2026}, the statements on the turning points, on the law \cref{eq:lhf} and on the instability to
+perturbations of the same period, and further statements on the spectrum and on waves of larger period. We do not
+prove the uniqueness stated in \citep{neko2026unique} (\cref{rem:uniqueness}), the statement of \citep{neko2026mcleod} on the
+oscillations of the slope, or the statements of \citep{neko2026energy} that the late extrema of the energy are quadratic, that
+exactly one of them lies between two consecutive late folds, so that the ratios of consecutive extrema of the
+energy tend to $\ee^{\pi/\kappa}$, and that a pair of eigenvalues passes through zero at each of them, and we do
+not treat solitary waves. We prove that \emph{every} singular point of the branch is a
+nondegenerate fold, that the folds obey the law of Longuet-Higgins and Fox with explicit bounds from the eleventh
+fold on, and that the squared speed, the energy and the momentum have the form \cref{eq:lhf} with a nonzero
+amplitude. The statements are in \cref{sec:results}. Their main points are as follows, with $a>0$ the reciprocal
+of the parameter of Nekrasov, which is proportional to $\epsilon^3$ and tends to zero at the highest wave.
+
+\begin{itemize}
+  \item The waves $\theta_a$ exist for all small $a$, depend analytically on $a$, and converge as $a\to0$ to a
+        wave with a corner of $120^\circ$; their crests, rescaled by $a$, converge to a solution $\Theta$ of the
+        inner problem; and $\sup\theta_a\in[30.3786878^\circ,30.3787142^\circ]$ (\cref{thm:curve}).
+        \Citet{longuethiggins1977} computed $30.37^\circ$, and \citet{chandler1993} and \citet{dyachenko2023}
+        $30.3787\ldots^\circ$.
+  \item The zeros of the derivative of the speed are simple. Along the branch they form a sequence
+        $a_1,a_2,\dots$, decreasing from the eleventh on, with
+        $72.46\le a_n/a_{n+1}\le91.21$ for all $n\ge11$ and $a_n/a_{n+1}\to\ee^{\pi/\kappa}$
+        (\cref{thm:folds}). The global branch of \citet{buffoni2000b} has no bifurcation points, and its
+        singular points are these folds (\cref{cor:bdt}).
+  \item The squared speed is $\lambda^*+\mathcal{A}_\lambda\,a\cos(\kappa\log a+\varphi_\lambda)+o(a)$ with
+        $\mathcal{A}_\lambda>0$, and the energy and the momentum have expansions of the same form with a phase
+        that differs from $\varphi_\lambda$ by a number that is not a multiple of $\pi$ (\cref{thm:law}).
+        Between two consecutive folds the energy and the momentum have a critical point.
+  \item The Morse index of the wave on symmetric perturbations increases by exactly one at every fold, so it
+        equals $(\kappa/\pi)\log(1/a)$ up to a bounded term. On antisymmetric perturbations the linearized
+        operator has only the kernel that comes from translations. Hence no waves of the same period, symmetric
+        or not, bifurcate from the branch (\cref{thm:kernel}).
+  \item Waves of twice the period, and of $q$ times the period for every prime $q$, bifurcate from the
+        branch at infinitely many points that accumulate at the highest wave (\cref{thm:subharmonic}). For
+        large $q$ this is a theorem of \citet{buffoni2000b}; for period doubling it was conjectured by
+        \citet{dyachenko2023b}. The Morse index on the even functions that change their sign from one crest
+        to the next is at most that on the functions of the same period, and the two differ by a bounded
+        number.
+  \item Between the $j$th and the $(j+1)$st fold the linearized water wave problem has at least $j$ real
+        positive eigenvalues for perturbations of the same period. The number of real unstable modes tends to
+        infinity at the highest wave (\cref{thm:instability}).
+  \item For perturbations of twice the period the linearized water wave problem has at least
+        $(\kappa/\pi)\log(1/a)-C$ further real positive eigenvalues, with eigenfunctions that change their sign
+        from one crest to the next (\cref{thm:doubling}).
+\end{itemize}
+
+\subsection{The Method}
+
+The proof has a nonlinear and a linear part, and three ideas.
+
+\emph{A contraction that is uniform up to the highest wave.} In Nekrasov's formulation a wave is a fixed
+point of an integral operator $T_a$ for the angle $\theta$ of the surface. The preprint \citep{neko2026b}
+states a contraction estimate for $T_a$ in a tube around an explicit approximate solution, uniform for
+arbitrarily small $a$. We prove an estimate of this kind in a weighted norm, with explicit constants
+(\cref{thm:tube}): around an explicit two-scale function $P_a$,
+made of the inner part of one reference wave rescaled to the size $a$, the constant $\pi/6$ in between, and the
+outer part of the same reference wave, the operator $T_a$ is a contraction with constant $0.8105$ for \emph{all}
+$a$ below the parameter $\aref$ of the reference wave, and the wave $\theta_a$ differs from $P_a$ by at most
+$5.21\cdot10^{-8}$ times a weight that decays into the region between the two scales. The reference wave is the last
+wave of the validated curve of \citet{hernanz2026}, with $\aref=5.66\cdot10^{-21}$, which is known with a relative
+error below $2\cdot10^{-16}$. Because the kernel of $T_a$ is covariant under the scaling that relates the two parts of $P_a$,
+all row sums reduce to row sums of the reference wave, which a program encloses once and for all. The same
+mechanism controls the derivatives of $\theta_a$ with respect to $a$ and along the surface.
+
+\emph{The linearized problem as a boundary problem with an inverse-square potential.} The derivative of the
+wave with respect to $a$ is encoded in a function $\hper_a$ on the surface, harmonic in the fluid, which
+satisfies $(\abs{D}-V_a)\hper_a=\lambda_a\rho_a$, where $\abs{D}$ is the Dirichlet-to-Neumann operator, $V_a$ a
+potential with $V_a(u)\approx1/(\sqrt3\abs{u})$ between the two scales, $\rho_a$ a positive function, and
+$\lambda_a$ is proportional to the derivative of the speed. Folds are the zeros of $\lambda_a$, and then $\hper_a$ spans the
+kernel of the operator $\Lop_a=\abs{D}-V_a$, which is congruent to the Hessian of the variational functional of
+Babenko. The potential $1/(\sqrt3\abs u)$ is the boundary analogue of an inverse-square potential above the
+Hardy threshold: its even solutions are $\operatorname{Re}(c\abs{u}^{\ii\kappa})$. We construct the Green's
+function of the corner flow (\cref{lem:green}) and use it to prove that $\abs{\hper_a}\le3.25\,a$ near the crest
+and $\abs{\lambda_a}\le49\,a$ for all $a\le\aref$ (\cref{prop:closing}). Near the crest $\hper_a$ is an explicit
+expression in the wave, which gives its oscillating part: a complex number $m_a=\abs{m_a}\ee^{\ii\varphi_a}$, normalized by the factor $(a/\aref)^{\ii\kappa}$ of
+the scaling, with $\abs{m_a}\in[0.593,0.616]$ and with a phase $\varphi_a$ that varies by at most $0.038$ over all
+$a\le\aref$.
+
+\emph{An identity between two waves.} For two waves $a$ and $b$ Green's formula for the harmonic functions
+$\hper_a$ and $\hper_b$ gives
+\begin{equation}
+  \lamh_aq_b-\lamh_bq_a=\frac{2}{\om}\abs{m_a}\abs{m_b}\sin\bigl(\kappa\log(a/b)+\varphi_b-\varphi_a\bigr)
+  +\mathrm{err}(a,b),\qquad\abs{\mathrm{err}(a,b)}\le0.02653,
+  \label{eq:wedge-intro}
+\end{equation}
+for all $a,b\le\aref$, where $\lamh_a=\lambda_a/a$, $q_a$ is the pairing of $\rho_a$ with $\hper_a/a$, and
+$\om=1.197\ldots$ (\cref{prop:pair}). The left side is the determinant of the two vectors
+$(\lamh_a,q_a)$ and $(\lamh_b,q_b)$ in the plane, and the right side says that, up to the error, this
+vector turns at a constant rate in $\log a$. Together with the sign of a certain integral at the zeros of
+$\lambda_a$ (\cref{thm:signI}), which makes all folds nondegenerate and orients them, \cref{eq:wedge-intro}
+implies that $\lamh_a$ has exactly one zero in each half turn. No analysis of a limit problem is needed for
+this. As $a\to0$ the error in \cref{eq:wedge-intro} tends to zero when the two functions are compared
+at the scale $\sqrt a$, which gives the asymptotic law. The cancellation that excludes a term
+$a\log a$ in the speed is built into the antisymmetry of \cref{eq:wedge-intro}.
+
+The computer-assisted steps are bounds for integrals of explicit functions of the reference wave, evaluated in
+ball arithmetic with the library Arb \citep{johansson2017}, and the norm of the inverse of one integral operator
+on the outer part of the wave. They are listed in \cref{sec:computations}; the complete run takes less than one hour on a
+laptop. All programs and their outputs are in \deposit{}.
+
+The statements on waves of larger period need no further computation. In the variable $\log\abs u$ the
+operator $\abs D$ acts on even functions through the multiplier $t\tanh(\pi t/2)$, which equals $1/\sqrt3$ at
+$t=\kappa$, so that $\abs D-V_a$ is, between the two scales, a perturbation of a multiple of
+$-\dd^2/\dd l^2-\kappa^2$ on an interval of length $\log(1/a)$. Test functions that are supported near the
+crests, with signs that alternate from one crest to the next, then show that the number of negative
+eigenvalues on functions of twice the period grows like $(\kappa/\pi)\log(1/a)$, and every change of this
+number is a bifurcation, at a fold as well, because the folds are nondegenerate. On functions that are odd
+about the crests the multiplier is $t\coth(\pi t/2)\ge2/\pi>1/\sqrt3$, and the number of negative eigenvalues
+stays bounded; the difference of the two counts gives the instabilities.
+
+\subsection{Related Work}
+
+The contraction for Nekrasov's equation has a history: \citet{kobayashi2004,kobayashi2010} proved the uniqueness
+of the solution for moderate parameters and of the highest wave with validated numerics, \citet{fraenkel2007} gave
+a constructive existence proof for the highest wave, and \citet{amick1987b} bounded the slope of all waves by
+$31.15^\circ$. The behavior of the highest wave at its crest was determined by \citet{amick1987} and \citet{mcleod1987}, and its
+convexity by \citet{plotnikov2004}. The inner problem was derived by \citet{longuethiggins1977}; our
+\cref{thm:curve} gives a solution of it, with the convergence of the crests of the waves on the branch to it and
+with its maximal slope, but we do not prove that the inner problem has only one solution. For the same reason
+the wave with a corner in \cref{thm:curve} is identified with the highest wave only through the uniqueness
+theorem of \citet{kobayashi2010}, which we do not use.
+
+The instability of steep waves under perturbations of the same period was discovered by \citet{tanaka1983}
+at the first maximum of the energy, and \citet{saffman1985} related it to the extrema of the energy.
+Computations show a new unstable mode at each of the further extrema that have been computed
+\citep{korotkevich2023,deconinck2023}, and \citet{deconinck2024} conjecture that the pattern of bifurcations of
+the stability spectrum recurs infinitely often \citep[see also][]{dyachenko2026}. \Citet{dyachenko2025} analyzed the passage of a pair of eigenvalues through zero at an extremum of
+the energy under assumptions on the kernel, and the preprint \citep{neko2026energy} states such a passage at every
+extremum of the energy beyond an index that is not effective, under further assumptions. According to the
+preprint \citep{xu2026}, not refereed, the largest growth rate near the highest wave is bounded above and below by
+constants times the inverse square root of the distance of the steepness to its limit. Computations show that the
+fastest perturbations of the same period and of twice the period grow at nearly equal rates, and the preprint
+\citep{li2026} explains why this extends to perturbations of every Floquet exponent; these results concern growth
+rates, not the number of unstable eigenvalues that \cref{thm:instability,thm:doubling} bound. For water of
+finite depth see the preprints \citep{byrnes2026}, with case studies at four depths of the stability to
+subharmonic perturbations of waves from small to almost maximal steepness, and \citep{rodrigues2026}, for the generic spectral instability of Stokes waves of arbitrary amplitude at high
+frequencies. In \citet{hernanz2026} the count of real eigenvalues was proved
+on the first part of the branch, with a method that goes back to \citet{lin2009} for solitary waves;
+\cref{thm:instability} extends a weaker form of the count to the whole branch, and \cref{thm:doubling} to
+perturbations of twice the period. We do not treat perturbations of other periods.
+
+Waves with crests of different heights were found numerically by \citet{chen1980} as bifurcations from the
+branch of Stokes waves. \Citet{buffoni2000b} proved that waves of a large multiple of the period bifurcate
+from their branch, \citet{kozlov2023} proved a statement of this kind for waves with vorticity on water of
+finite depth, and \citet{dyachenko2023b} computed three period doubling points and conjectured that there are
+infinitely many, one between any two consecutive turning points. \Cref{thm:subharmonic} proves that there are
+infinitely many, and infinitely many bifurcation points of waves of $q$ times the period for every prime
+$q$; their positions remain open.
+
+Compared with the abstracts of the preprints
+\citep{neko2026b,neko2026unique,neko2026energy,neko2026mcleod,neko2026unstable}, the following statements are
+added here, on the part $a\le\aref$ of the branch, which joins the part validated in \citet{hernanz2026}: every fold is nondegenerate, which the abstract of \citep{neko2026unique} lists as not
+claimed; the bounds of \cref{thm:folds}(b) hold from the eleventh fold on; the Morse index is known exactly between
+any two consecutive folds; the energy and the momentum have a critical point between any two consecutive folds, not only between the late
+ones; and the number of real unstable eigenvalues is at least the number of folds passed. The form of the law with
+nonzero amplitudes, the limit $\ee^{\pi/\kappa}$ of the ratios of consecutive extrema of the speed, the infinitely many extrema
+of the energy, the absence of bifurcation points of the same period, the convergence, away from the crest, to a
+wave with a corner of $120^\circ$, a number of real unstable eigenvalues of the same period that tends to infinity (at least
+$\lfloor\log(1/(80a))/10\rfloor-2$ there; here at least the number of folds passed, which is at
+least $(\kappa/\pi)\log(1/a)-C$ with a constant $C$ that is not explicit), and the linear instability of every
+wave of the branch other than the flat surface to perturbations of some multiple of its period, which here
+follows from \cref{thm:instability} and
+\citet[Cor.~3]{hernanz2026}, are also stated in those preprints,
+under their inputs. The bifurcations of waves of $q$ times the
+period of \cref{thm:subharmonic} and the count for perturbations of twice the period of \cref{thm:doubling} are not
+among the results stated in their abstracts.

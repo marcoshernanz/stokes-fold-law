@@ -1,0 +1,112 @@
+\section{The Computations}
+\label{sec:computations}
+
+All inequalities between explicit numbers in \cref{sec:nonlinear,sec:bounds,sec:pair} and \cref{sec:appendix} on which the
+proofs rest are verified by
+programs in ball arithmetic with the library Arb \citep{johansson2017}, through its Python interface, at a
+precision of $128$ bits ($384$ bits for the table of the reference wave, $64$ bits for the entries of the
+matrices of \cref{prop:outer}). The programs are in the directory \texttt{rig} of \deposit, and their results in
+\texttt{data}. Floating point numbers are used in four ways: in \cref{prop:outer}, where the approximate inverses are
+floating point matrices, their defects, the sums $T_i$ and the vector that gives $\varphi_n$ are bounded with
+floating point matrix products and a priori bounds for the rounding errors of these products, and the
+rounding of the midpoint of a ball to a double is covered by $2.3\cdot10^{-16}$ times the midpoint, added to
+its radius or to the bound in which the midpoint enters, or by the factor that follows; in the last steps of
+\texttt{deriv.py} and \texttt{outer.py}, where the sums, products and quotients of nonnegative floating point
+numbers and the differences in the denominators ($1-0.810424$ and the like in \texttt{deriv.py}, where the
+bounds for the row sums are subtracted unrounded; $1-q$ and $1-\zeta_ne_n$ in \texttt{outer.py}) are covered
+by factors that exceed their rounding errors ($1+10^{-12}$ and $1+10^{-9}$); in the row sums of \cref{lem:rows}, which \texttt{rowsum.py} stores as
+doubles rounded to nearest (one intermediate bound of seven rows is rounded in the same way) and which
+\texttt{tube.py} and \texttt{deriv.py} enlarge by $10^{-12}$, more than a thousand units in their last place,
+when they read them; and for the linear system of the first part of \cref{prop:closing}, which is solved in
+floating point and whose solution is then verified in ball arithmetic. Decimal constants that the programs write as
+floating point literals, such as $1.01$, $0.59$ or $0.68$, are the nearest doubles, with three exceptions: the
+exponents $p_1$, $p_2$ and the radius $\delta$ are converted back to the decimal numbers $0.1$, $0.6$ and $10^{-6}$
+before every computation (one comparison uses the double of $\delta$, which is smaller than $10^{-6}$). Some
+constants, such as $2.001$ in the proof of \cref{prop:derivatives}, are written as decimal strings. These and the
+three exceptions enter as balls that contain the decimal numbers. Each of the doubles is either compared in the
+program with the quantity that it bounds or exceeds that quantity by a relative $8\cdot10^{-4}$ or more, far more
+than the relative difference, at most $1.2\cdot10^{-16}$, between a decimal number and its double. Where the text prints a sharper constant than the program uses, it says so. No step relies on a numerical solution of the water wave problem other than the
+certificate of the reference wave. The script \texttt{rig/run\_all.sh} runs the programs in order and
+writes the output of every step to \texttt{data/logs}. This text describes the commit \depositcommit{} of the
+repository; the commits after it add or change only the LaTeX source of this text in the
+directory \texttt{paper}, the file \texttt{paper.pdf} and the file \texttt{README.md}, and change no program and no
+file of the directory \texttt{data}.
+
+\subsection{The Input}
+
+The only input is the last disc of the certificate of \citet{hernanz2026}: the $881$ coefficients of a
+trigonometric polynomial $\bar v$ of degree $880$ in the strip variable, the number $\bar\lambda$, and the radius
+$r\le8.97\cdot10^{-31}$ of the ball around them that contains the solution of height $\Href$, in a norm that
+dominates $\bar v$ and its derivative pointwise. The program \texttt{refwave.py} reads it, and \texttt{table.py} evaluates $\theta$, $A$ and
+their derivatives through \cref{eq:dictionary} and produces the enclosures on the cells: Taylor polynomials of degree $19$ of $\bar v$ at the centers of the cells with Lagrange remainders. The
+partition has $6600$ cells that are equal in the strip variable, which makes them equal in $l$ in the neck. The
+enclosures of $\sup\theta_a$ in \cref{thm:curve} come from these cells and the radius of \cref{thm:tube}.
+
+\subsection{The Programs}
+
+\Cref{tab:programs} lists the programs in the order in which they run. Each reads the results of the previous
+ones from \texttt{data} as upper or lower bounds, enlarged by at least one unit in the last place to account for
+the conversion. The total time is less than one hour on a laptop with two processes; the longest steps are the row
+sums of \cref{lem:rows} and the matrices of \cref{prop:outer}.
+
+\begin{table}[ht]
+  \centering
+  \caption{The programs. The last column gives the statement that uses the result.}
+  \label{tab:programs}
+  \begin{tabular}{lp{0.47\linewidth}l}
+    \toprule
+    program & result & used in \\
+    \midrule
+    \texttt{refwave.py} & reads the certificate of the reference wave & all \\
+    \texttt{table.py} & enclosures of the reference wave on $6600$, $26400$ and $105600$ cells & all \\
+    \texttt{rowsum.py} & weighted row sums of $D_{a_0}$ and of the comparison kernel & \cref{lem:rows} \\
+    \texttt{tube.py} & contraction constant, residual, radius of the tube & \cref{thm:tube} \\
+    \texttt{deriv.py} & bounds for $z$, $\varpi$, $v$; enclosure of $\sup\theta_a$ & \cref{prop:derivatives,thm:curve} \\
+    \texttt{mellin.py} & $\kappa$, $\om$, $P_j$, $c_j$ and tails of the sums & \cref{lem:green} \\
+    \texttt{inner.py} & the quantities of \cref{eq:inner-const} & \cref{sec:bounds} \\
+    \texttt{neck.py} & the constants of \cref{tab:constants} & \cref{eq:neck} \\
+    \texttt{outer.py} & inverse bounds on the outer region, decay at the trough & \cref{prop:outer} \\
+    \texttt{fold.py} & closing at a fold, tail of the integral $I$ & \cref{thm:signI} \\
+    \texttt{general.py} & closing for all waves & \cref{prop:closing} \\
+    \texttt{pair.py} & the error $e_0$ and the set of the moments & \cref{prop:pair} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three points of the implementation deserve a comment. First, the statements are for all $a\le\aref$, while the
+tables describe one wave. Every program therefore works with the functions of the reference wave enlarged
+by the radii of \cref{thm:tube,prop:derivatives}, and treats the flat part of the template, which has
+arbitrary length, by hand; the corresponding estimates are in \cref{sec:appendix}.
+Second, the inner zone is the only place where precision is needed, because the constants $d_1$ and
+$\gamma_{\mathrm A}$ leave little room in $1-\gamma_{\mathrm A}-4.384\,\gamma_{\mathrm{AB}}\ge0.5629$ and because
+$\abs{m_a}$ enters \cref{eq:s0} squared. With $6600$ cells the inner part of the moment is enclosed in a box of side about $0.06$,
+with $105600$ cells in a box of side about $0.006$; the inner zone alone is recomputed on the finer partitions.
+Third, the bound $e_0$ of \cref{prop:pair} is dominated by the term $e_\theta$, which comes from the factor
+$29.97$ in \cref{prop:closing} and would be smaller by an order of magnitude with a sharper bound on the
+outer region.
+
+The proofs were checked in two further ways. Every identity of \cref{sec:linear,sec:consequences} was
+compared with floating point computations of the waves by Newton's method for $a$ between $3\cdot10^{-11}$ and
+$3\cdot10^{-3}$ (directory \texttt{experiments}); these computations also produced the figures and the
+numerical values quoted in \cref{sec:results}. And the certified quantities agree with them: for example
+$I(a)/a^2=-0.8713$ in floating point against the enclosure $[-0.87533,-0.86697]$, and the folds of the floating
+point branch at $a=2.26\cdot10^{-5}$, $2.76\cdot10^{-7}$, $3.45\cdot10^{-9}$ have ratios between $80$ and $82$,
+inside the interval of \cref{thm:folds}(b) although these waves are far above $\aref$.
+
+\subsection{What Remains Open}
+
+The amplitude $\mathcal{A}_\lambda$ and the phase $\varphi_\lambda$ of \cref{eq:law} are known here only
+through the bounds of \cref{rem:amplitude}. They are determined by the linearized problem at the highest wave
+with the oscillating boundary behavior at the crest, and an enclosure would need a quantitative version of
+\cref{prop:limit} together with a sharper treatment of the outer region. The interval of
+\cref{thm:folds}(b) could be narrowed in the same way. We do not prove that the solution $\Theta$ of
+\cref{eq:inner} is unique among solutions that tend to $\pi/6$. For the wave of extreme form a uniqueness
+theorem was proved by \citet{kobayashi2010}; we have not used it, and the statements about $\theta^*$ do not
+depend on it. Finally, \cref{thm:subharmonic,thm:doubling} show that there are infinitely many period doubling points and
+count the instabilities for perturbations of twice the period from below, but they do not locate the period
+doubling points. Their alternation with the folds, conjectured by \citet{dyachenko2023b}, would follow from
+the inequalities $m-1\le m_2\le m$ between the two indices of \cref{thm:subharmonic}(a) at every wave, in the
+following form: then $j+1\le m_2\le j+2$ between the $j$th and the $(j+1)$st fold, so every closed
+arc of $\mathcal{C}$ between two consecutive folds contains a point at which $L$ is singular on $N_2$ and $m_2$ jumps. We prove the second inequality and the first up to a
+constant. The first needs a quantitative analysis of the linearized
+operator on functions of twice the period, for which the function $\hper_a$ is not available.

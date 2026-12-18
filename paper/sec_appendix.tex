@@ -1,0 +1,284 @@
+\appendix
+\section{Estimates for the Inner Zone and the Neck}
+\label{sec:appendix}
+
+The programs of \cref{sec:computations} evaluate functions of $\theta_a$ on the cells of the reference wave. Here we
+give the estimates that make these evaluations valid for all $a\le\aref$: the transfer of the enclosures to $a<\aref$,
+the bounds in the first cell of the partition, and the bounds on the flat part of the template, which has no
+counterpart in the reference wave.
+Throughout, $a=\aref\ee^{-\tau}$ with $\tau\ge0$, and for $l\le l_c-\tau$ we write $l_0=l+\tau$ for the corresponding
+point of the reference wave, as in the proof of \cref{thm:tube}. The edges of the partition are
+$\ell_1<\ell_2<\cdots$, with $E_i=\ee^{\ell_i}$; the neck point $l_c$ is one of them, and the first cell is
+$(-\infty,\ell_1]$. For the wave $a$ the first cell is $l\le\ell_1-\tau$, and there $E(l)/a\le E_1/\aref$, because the
+ratio $E/a$ takes the same value at $l$ and at $l_0$.
+
+\subsection{The Inner Zone for \texorpdfstring{$a<\aref$}{a < aref}}
+\label{sec:app-inner}
+
+Let $c_A=4.37$, which bounds $u/A_0$ and $u/A_a$ (\cref{sec:proof-curve}), and recall $\theta_{\max}=\sup\theta_0$ and
+$\delta=10^{-6}$ from the proof of \cref{thm:tube}. On the surface let
+$Y_{\mathrm s}=Y_{\mathrm n}+\sin u=\frac23q\ee^{\ii\theta}(x-\ii y)$.
+
+\begin{lemma}
+  \label{lem:transfer}
+  Let $l\le l_c-\tau$, let $\delta_\theta\ge r_\theta\sup_{m\le l}\om_\tau(m)$, and let $\delta_A=1.01\,c_A\delta_\theta$. Then
+  \begin{gather*}
+    \abs{\theta_a(l)-\theta_0(l_0)}\le\delta_\theta, \qquad \abs{z_a(l)-z_0(l_0)}\le\delta_z\om_\tau(l), \qquad
+    \Bigl\lvert\frac{\ee^\tau A_a(l)}{A_0(l_0)}-1\Bigr\rvert\le\delta_A,\\
+    \Bigl\lvert\frac{C_a(l)}{C_0(l_0)}-1\Bigr\rvert\le0.6\,\delta_\theta+1.01\,\delta_A, \qquad
+    \abs{F_a(l)-F_0(l_0)}\le\frac{S}{A_0}(l_0)\,(\delta_\theta+1.01\,\delta_A).
+  \end{gather*}
+  The same holds for $l\ge l_c$ with $l_0=l$, without the factor $\ee^\tau$, and with $\delta_\theta=2r_\theta$. If
+  moreover $\delta_A\le10^{-6}$, then for $l\le l_c-\tau$
+  \[
+    \Bigl\lvert\frac{Y_{\mathrm s,a}(l)}{a}-\frac{Y_{\mathrm s,0}(l_0)}{\aref}\Bigr\rvert\le\nu_Y\frac{\abs{Y_{\mathrm s,0}(l_0)}}{\aref},
+    \qquad \nu_Y=1.01\Bigl(\frac{1.01}{3}\delta_A+\delta_\theta+\max(\nu_x,0.68\,\delta_A)\Bigr),
+  \]
+  where $\nu_x=(\delta_\theta+0.34\,\delta_A)/\cos(\theta_{\max}+2\delta)$.
+\end{lemma}
+
+\begin{proof}
+  The first two inequalities are \cref{eq:tube} and \cref{prop:derivatives}(b), since $P_\tau(l)=\theta_0(l_0)$ and
+  $Z_\tau(l)=z_0(l_0)$. Let $A_\tau=a+\int_{-\infty}^{\,\cdot}S\sin P_\tau$. Then
+  $\abs{A_a(l)-A_\tau(l)}\le\int_{-\infty}^lS\abs{\sin\theta_a-\sin P_\tau}\le\delta_\theta u(l)$, and by fact~(i) of
+  the proof of \cref{thm:tube} $A_\tau(l)=\ee^{-\tau}A_0(l_0)(1+e_1)$ with $0\le e_1\le E_c^2$. Since
+  $u(l)\le2E(l)\le(1+E(l_0)^2)\,\ee^{-\tau}u(l_0)$ and $u(l_0)\le c_AA_0(l_0)$, this gives the bound for $A$; the factor
+  $1.01$ covers $E_c^2<10^{-22}$. The ratio $C_a(l)/C_0(l_0)$ is the product of $\sigma=\ee^\tau S(l)/S(l_0)\in[1,1+E_c^2]$
+  (fact~(i)), of $\ee^{-\tau}A_0(l_0)/A_a(l)$, and of $\cos\theta_a(l)/\cos\theta_0(l_0)$, which differs from $1$ by at
+  most $\tan(\theta_{\max})\,\delta_\theta+\delta_\theta^2/2\le0.6\,\delta_\theta$. In the same way
+  $F_a(l)=\sigma(S/A_0)(l_0)\sin\theta_a(l)\,\ee^{-\tau}A_0(l_0)/A_a(l)$ and $\abs{\sin\theta_a(l)-\sin\theta_0(l_0)}\le\delta_\theta$.
+  For $l\ge l_c$ we have $\int_{-\infty}^lS\om_\tau\le2u(l)$, and fact~(iii) adds $\beta'<1.2\cdot10^{-9}$ to the relative
+  error of $A$, which is less than the margin $0.01\,c_A\delta_\theta$.
+
+  For $Y_{\mathrm s}$, write $q_a(m)=\ee^{-\tau/3}q_0(m_0)(1+e_q)$ with $\abs{e_q}\le1.01\delta_A/3$, from the bound for $A$.
+  Then $x_a(l)=\int_{-\infty}^lS\cos\theta_a/q_a\,\dd m=\ee^{-2\tau/3}x_0(l_0)(1+e_x)$, where $\abs{e_x}\le\nu_x$, because
+  $\abs{\cos\theta_a-\cos\theta_0}\le\delta_\theta$ and $\cos\theta_0\ge\cos(\theta_{\max}+2\delta)$; also
+  $y_a(l)=\frac32q_a^2=\ee^{-2\tau/3}y_0(l_0)(1+e_y)$ with $\abs{e_y}\le0.68\,\delta_A$. Hence
+  \[
+    \frac{Y_{\mathrm s,a}(l)}{a}=\frac{Y_{\mathrm s,0}(l_0)}{\aref}\,(1+e_q)\,\ee^{\ii(\theta_a(l)-\theta_0(l_0))}\,
+    \frac{x_0(1+e_x)-\ii y_0(1+e_y)}{x_0-\ii y_0},
+  \]
+  and $\abs{x_0e_x-\ii y_0e_y}\le\max(\abs{e_x},\abs{e_y})\abs{x_0-\ii y_0}$ because $x_0,y_0\ge0$. The outer factor
+  $1.01$ in $\nu_Y$ covers the products of the three relative errors.
+\end{proof}
+
+By the definition of $\xi_0$, in the inner zone $l_0\le\log\tan(R_1\aref/2)$ and
+$\om_{\mathrm{in}}=1$, so $\sup_{m\le l}\om_\tau(m)\le1+(\tan(R_1\aref/2)/E_c)^{p_2}\le1.0028$. The program takes
+$\delta_\theta=1.001\cdot1.0028\,r_\theta\le5.23\cdot10^{-8}$, which gives $\delta_A\le2.31\cdot10^{-7}$ and
+$\nu_Y\le2.9\cdot10^{-7}$, and it enlarges the cell enclosures of $\theta_0$, $z_0$, $C_0$ and $F_0$ by the amounts of
+\cref{lem:transfer}, where $z_0$ carries the additional error $1.93\cdot10^{-8}$ of \cref{prop:derivatives}(b). On the
+cells of the neck and of the outer region it uses $\delta_\theta=2.002\,r_\theta$ and the radius
+$2.002\,\delta_z+1.93\cdot10^{-8}$ for $z$, since $\om_\tau\le2$ there. The enclosure of $Y_{\mathrm n,0}/\aref$ on a cell
+is enlarged by $\nu_Y(\abs{Y_{\mathrm n,0}}+\sin u)/\aref$, which by \cref{lem:transfer} accounts for $Y_{\mathrm n}/a$ of
+all waves, and by the term with $\mathcal{E}$ in \cref{eq:inner-h}, which the next lemma bounds.
+
+\begin{lemma}
+  \label{lem:defect}
+  The function $\mathcal{E}$ of \cref{sec:bounds} satisfies $\mathcal{E}(0)=0$ and \cref{eq:defect}, and for
+  $0<u\le10^{-3}$
+  \[
+    \abs{\mathcal{E}(u)}\le c_1'u^{p_2+2/3}+c_2'u^{8/3}, \qquad
+    c_1'=\frac{8.74\,(1+c_A/3)\,c_A^{1/3}}{2^{p_2}(p_2+2/3)}, \qquad c_2'=\frac{c_A^{1/3}}{4} .
+  \]
+  For $l$ in the inner zone, with $e_{\mathcal E}(l_0)=1.01\,q_0(l_0)\bigl(c_1'u(l_0)^{p_2+2/3}+c_2'u(l_0)^{8/3}\bigr)/\aref$,
+  \[
+    \frac{q_a(l)\abs{\mathcal{E}_a(u(l))}}{a}\le e_{\mathcal E}(l_0)\le1.05\cdot10^{-3}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $\Omega=\log z_w=-\log q+\ii\theta$ as in the proof of \cref{lem:h}. Then
+  $\mathcal{E}_w=z_w\bigl(\dot\Omega-\frac23+\cos w+\sin(w)\,\Omega_w\bigr)$, and on the surface $\Omega_w=-p+\ii\theta'$
+  and $\dot\Omega=-\dot q/q+\ii\dot\theta$. The imaginary part of the bracket is $\dot\theta+\sin(u)\theta'=\varpi$. For
+  the real part, $\dot q/q=\dot A/(3A)$ and $\dot A=a+\int_0^u\dot\theta\cos\theta$; inserting
+  $\dot\theta=\varpi-\sin(u')\theta'$ and integrating by parts,
+  \[
+    \dot A=A-\sin u\sin\theta-\int_0^u(1-\cos u')\sin\theta\,\dd u'+\int_0^u\varpi\cos\theta\,\dd u' .
+  \]
+  Since $\sin(u)\,p=\sin u\sin\theta/(3A)$, the real part of the bracket is the real part of the bracket in
+  \cref{eq:defect}. Moreover $\dot z(0)=\ii a^{2/3}=\frac23z(0)$, so $\mathcal{E}(0)=0$.
+
+  For the bound, $\theta\ge0$ gives $0\le\int_0^u(1-\cos u')\sin\theta\le(1-\cos u)A$, so the first two terms of the
+  bracket in \cref{eq:defect} have modulus at most $\frac43(1-\cos u)\le\frac23u^2$. The program proves
+  \cref{prop:derivatives}(c) with the constant $8.7308$, which the statement rounds up to $8.74$, and $\tan(u/2)^{p_2}\le1.0001\,(u/2)^{p_2}$ for $u\le10^{-3}$, so
+  $\abs{\varpi(u')}\le8.74\,(u/2)^{p_2}$ for $u'\le u$. With $\int_0^u\abs{\cos\theta}\le u\le c_AA$ the remaining two terms
+  have modulus at most $8.74\,(1+c_A/3)(u/2)^{p_2}$, and $\abs{z_w}=A^{-1/3}\le(c_A/u)^{1/3}$. Integrating from $0$ to
+  $u$ gives the bound. For the second statement, $u(l)\le(1+E_c^2)\ee^{-\tau}u(l_0)$ and
+  $q_a(l)\le(1+\delta_A)\ee^{-\tau/3}q_0(l_0)$ by \cref{lem:transfer}, so the two terms of $q_a\abs{\mathcal{E}_a}/a$ are
+  at most the corresponding terms for the reference wave times $1.01\,\ee^{-p_2\tau}$ and $1.01\,\ee^{-2\tau}$. Both
+  terms increase with $l_0$, and at the end of the inner zone, $u(l_0)=R_1\aref$, the program finds
+  $e_{\mathcal E}\le1.05\cdot10^{-3}$.
+\end{proof}
+
+The program uses the larger values $c_A=4.41$, $c_1'=18.44$ (against $18.29$) and $c_2'=0.2525\,c_A^{1/3}$.
+
+\subsection{The First Cell of the Inner Zone}
+\label{sec:app-first}
+
+The first cell has infinite length in $l$, and the cell enclosures of $\theta_0$ and $z_0$ there are intervals
+around $0$ of radius $3.2\cdot10^{-5}$ (on the partition with $105600$ cells), comparable to $\theta_0$ itself; so the
+propagation of $Y_{\mathrm n}$ through the cell enclosures in \cref{sec:bounds} does not apply. We bound $z$ instead from $z=\KK[\partial_lF]$ and
+then $Y_{\mathrm s}$ from its differential equation. Let $\ell_*$ be the first edge with $E_*:=\ee^{\ell_*}\ge\ee E_1$
+and $\beta_*=\log(E_*/E_1)-1$; let $\vartheta_*$ and $\zeta_*$ be bounds for $\theta_a$ and $\abs{z_a}$ on
+$l\le\ell_*-\tau$, valid for all $a\le\aref$, which \cref{lem:transfer} provides. For $\ell_*\le\ell_i<l_c$ let $G_i$
+bound $\abs{\partial_lF_a}$ on $[\ell_i-\tau,\ell_{i+1}-\tau]$ for all $a$; by \cref{lem:transfer} with $\delta_\theta=2.002\,r_\theta$
+we may take for $G_i$ the upper bound of $\abs C\abs z+\abs F(\abs{1-F}+2E_{i+1}^2)$ over the enlarged cell enclosures,
+since $\partial_lF=Cz+F(\cos u-F)$ and $1-\cos u\le2E^2$. Finally let $G_0=2.2\,Z_0+2.3$: the cell enclosures give
+$C_0\le2.1$ and $0\le F_0\le1.081$, by \cref{lem:transfer,lem:flat} the same bounds hold for all $a$ up to a factor
+$1+10^{-6}$, and so $\abs{\partial_lF_a}\le2.2\,Z_0+1.09\cdot2.09\le G_0$ everywhere.
+
+\begin{lemma}
+  \label{lem:first-cell}
+  Suppose that $2\vartheta_*E_*/\aref\le0.01$, and let
+  \[
+    \Sigma=\sum_{\ell_*\le\ell_i<l_c}G_i\Bigl(\frac{E_1}{E_i}-\frac{E_1}{E_{i+1}}\Bigr)+G_0\,\frac{E_1}{E_c}, \qquad
+    K=\int_{-\infty}^1k(x)\,\ee^x\,\dd x, \qquad g_*=\zeta_*+\vartheta_* ,
+  \]
+  $\mu_1=2c_1g_*E_1/(3\pi\aref)$ and $\mu_0=\bigl(2g_*(E_1/\aref)(K+c_1\beta_*)+c_1\Sigma\bigr)/(3\pi)$. Then for all
+  $a\le\aref$ and $l\le\ell_1-\tau$, with $s=\ell_1-\tau-l$,
+  \[
+    \abs{z_a(l)}\le(\mu_0+\mu_1s)\,\ee^{-s}, \qquad
+    \Bigl\lvert\frac{Y_{\mathrm s,a}(l)}{a}+\ii\Bigr\rvert\le1.0013\int_{-\infty}^l\abs{z_a}
+    +(1.34+0.68\,\vartheta_*)\,\ee^{-s}\,\frac{E_1}{\aref} .
+  \]
+  Moreover $K\le2\log2+\ee\pi^2/4<8.1$.
+\end{lemma}
+
+\begin{proof}
+  Since $\theta_a\ge0$ by \cref{thm:curve}(a), $A_a\ge a$, so $C\le S/A\le2E/a$ and $0\le F\le2E\theta/a$. For
+  $m\le\ell_*-\tau$ this gives $F\le2\vartheta_*E_*/\aref\le0.01$, hence $\abs{\cos u-F}\le1$ and
+  $\abs{\partial_lF_a(m)}\le\abs{C}\abs{z}+F\le2g_*E(m)/a$. Now $z_a=\KK[\partial_lF_a]$, and we split the integral at
+  $m=\ell_*-\tau$. For $m>\ell_*-\tau$ we have $m-l\ge\ell_*-\ell_1\ge1$, so $k(l-m)\le c_1\ee^{l-m}$, and
+  $\int_{m>\ell_*-\tau}\ee^{l-m}\abs{\partial_lF_a(m)}\,\dd m\le\ee^{-s}\Sigma$: the integral of $\ee^{-m}$ over the
+  shifted cell $i$ is $\ee^\tau(1/E_i-1/E_{i+1})$, and over $m>l_c-\tau$ it is $\ee^\tau/E_c$, while
+  $\ee^{l}=\ee^{-s-\tau}E_1$. For $m\le\ell_*-\tau$, with $x=m-l\le1+\beta_*+s$,
+  \[
+    \frac{1}{3\pi}\int_{-\infty}^{\ell_*-\tau}k(l-m)\,\frac{2g_*E(m)}{a}\,\dd m
+    =\frac{2g_*E(l)}{3\pi a}\int_{-\infty}^{1+\beta_*+s}k(x)\ee^x\,\dd x
+    \le\frac{2g_*E(l)}{3\pi a}\bigl(K+c_1(\beta_*+s)\bigr),
+  \]
+  and $E(l)/a=\ee^{-s}E_1/\aref$. This proves the bound for $z$. Next,
+  $\int_{-\infty}^0k(x)\ee^x\,\dd x=\int_0^12\artanh(y)\,\dd y=2\log2$, and $\int_0^1k(x)\ee^x\,\dd x\le\ee\int_0^1k\le\ee\pi^2/4$
+  because $\int_\R k=\pi^2/2$.
+
+  As in \cref{sec:bounds}, $\partial_lY_{\mathrm s}=(F/3+\ii z)Y_{\mathrm s}+\frac23S$, and $Y_{\mathrm s}\to-\ii a$ at
+  the crest. With $\Phi(l)=\int_{-\infty}^l(F/3+\ii z)$,
+  \[
+    \frac{Y_{\mathrm s}(l)}{a}+\ii=-\ii\bigl(\ee^{\Phi(l)}-1\bigr)+\frac23\int_{-\infty}^l\ee^{\Phi(l)-\Phi(m)}\,\frac{S(m)}{a}\,\dd m .
+  \]
+  Here $0\le\operatorname{Re}\Phi(l)\le\frac23\vartheta_*E(l)/a\le0.01/(3\ee)<0.00123$ and
+  $\abs{\operatorname{Im}\Phi(l)}\le\int_{-\infty}^l\abs z$, so
+  $\abs{\ee^\Phi-1}\le\ee^{\operatorname{Re}\Phi}(\abs{\operatorname{Im}\Phi}+\operatorname{Re}\Phi)$,
+  $\abs{\ee^{\Phi(l)-\Phi(m)}}\le\ee^{\operatorname{Re}\Phi(l)}$ for $m<l$, and $\int_{-\infty}^lS/a\le2E(l)/a$. Since
+  $1.0013\cdot\frac23\le0.68$ and $1.0013\cdot\frac43\le1.34$, the bound for $Y_{\mathrm s}$ follows.
+\end{proof}
+
+Integrating the bound for $z$ over $s\ge0$ gives $\int_{l\le\ell_1-\tau}\abs{z_a}\le\mu_0+\mu_1$ and
+$\int_{l\le\ell_1-\tau}\abs{z_a}\,s\,\dd l\le\mu_0+2\mu_1$, and $\sup\abs{z_a}\le\mu_0$ on the first cell if $\mu_0\ge\mu_1$.
+By \cref{eq:inner-h} with $\lambda_a=0$, $Y-\ii\hper=Y_{\mathrm s}-\sin u+q\,\ee^{\ii\theta}\bar{\mathcal{E}}$, so
+$\abs{\hper/a-1}$ and $\abs{Y+\sin u}/a$ are at most $\abs{Y_{\mathrm s}/a+\ii}+e_{\mathcal E}(\ell_1)$, with $e_{\mathcal E}$ from
+\cref{lem:defect}. Hence on the first cell
+\[
+  \Bigl\lvert\frac\hper a-1\Bigr\rvert\le d_Y:=1.01(\mu_0+\mu_1)+(1.34+0.68\,\vartheta_*)\frac{E_1}{\aref}+e_{\mathcal E}(\ell_1),
+  \qquad \frac{\abs Y}{a}\le d_Y+\frac{2E_1}{\aref},
+\]
+and $\int\abs{\hper/a-1}\,\dd l\le1.01(\mu_0+2\mu_1)+(1.34+0.68\,\vartheta_*)E_1/\aref+e_{\mathcal E}(\ell_1)$, since
+$e_{\mathcal E}/E$ increases. The source of \cref{eq:rep}, without the terms with $\lambda_a$, is
+$f=(C/3-z)\hper-c_0(\hper-a\eta)-a\,\xi\abs{D_\xi}\eta$, where $0\le1-\eta\le(\xi/a)^2$ and
+$\abs{\xi\abs{D_\xi}\eta}\le\xi/a$. With $\int C\le2E_1/\aref$ over the first cell this gives
+\[
+  \frac1a\int\abs f\,\dd l\le\Bigl(\frac{2E_1}{3\aref}+\mu_0+\mu_1\Bigr)(1+d_Y)
+  +c_0\Bigl(\int\Bigl\lvert\frac\hper a-1\Bigr\rvert\dd l+\frac{E_1^2}{2\aref^2}\Bigr)+\frac{E_1}{\aref},
+\]
+which bounds the contribution of the first cell to $m^{\mathrm I}_a$ and to the sum in \cref{eq:inner-const}. For
+$I_{\mathrm I}$, the integrand of \cref{eq:I} times $\dd u/\dd l=\sin u$ is, by \cref{eq:vg} with $\lambda_a=0$,
+$v=\dot\theta=\varpi-z$ and $g=\dot A/A=(\hper\cos\theta+Y\sin\theta)/A$, $\bigl(-gC\hper^2+vF\hper^2\bigr)/3-2v\hper z(Y+\sin u)+2v\hper\varpi\sin u$. By the formula for
+$\dot A$ in the proof of \cref{lem:defect}, $\abs{g-1}\le0.01$ on the first cell, and $\abs v\le\bar v:=\mu_0+8.74E_1^{p_2}$. The two
+halves $\pm u$ of the first cell therefore contribute to $I_{\mathrm I}(a)/a^2$ at most
+\[
+  2(1+d_Y)\Bigl[\frac{2.02\,(1+d_Y)E_1}{3\aref}+\frac{2\bar v\vartheta_*(1+d_Y)E_1}{3\aref}
+  +2\bar v\Bigl((\mu_0+\mu_1)d_Y+17.5\,E_1^{p_2}\frac{E_1}{\aref}\Bigr)\Bigr].
+\]
+On the partition with $105600$ cells, $E_1/\aref=1.2234\cdot10^{-4}$, so the first cell is $u\le2.45\cdot10^{-4}a$; further
+$\ell_*=\ell_3$, $\beta_*\le0.0987$, $\vartheta_*\le9.6\cdot10^{-5}$, $\zeta_*\le1.48\cdot10^{-4}$ and $\Sigma\le1.54\cdot10^{-4}$. The program
+checks $2\vartheta_*E_*/\aref\le0.01$ and $\mu_0\ge\mu_1$, and finds $\mu_0\le3.78\cdot10^{-5}$, $\mu_1\le1.5\cdot10^{-8}$,
+$d_Y\le2.03\cdot10^{-4}$, the bound $3.59\cdot10^{-4}$ for $\frac1a\int\abs f$, and $1.65\cdot10^{-4}$ for the contribution to
+$I_{\mathrm I}(a)/a^2$. It uses $9.61$ for $K$, whose value is $3.953$, the margins $1.001$ in $g_*$ and in
+$\int C$, and $2.002\,(\mu_0+\mu_1)$ in place of $17.5\,E_1^{p_2}$, which is larger by nine orders of magnitude.
+
+\subsection{The Flat Part of the Template}
+\label{sec:app-flat}
+
+For $a<\aref$ the neck contains the flat part $\mathrm{A}_{\mathrm{fl}}=(l_c-\tau,l_c)$ of the template, of length $\tau$,
+where $P_\tau=\pi/6$ and $Z_\tau=0$. There $C_\tau=S\cos(\pi/6)/A_\tau=\sqrt3F_\tau$, so the function
+$\varepsilon=C/3-z-c_0$ of \cref{eq:halfplane}, evaluated for the template, is $c_0(F_\tau-1)$.
+
+\begin{lemma}
+  \label{lem:flat}
+  Let $l\in\mathrm{A}_{\mathrm{fl}}$ and $t=l-l_c+\tau$. Then
+  \begin{gather*}
+    \Bigl\lvert\frac{A_a(l)}{A_\tau(l)}-1\Bigr\rvert\le4.24\,r_\theta\om_\tau(l), \qquad
+    \Bigl\lvert\frac{C_a(l)}{3}-c_0F_\tau(l)\Bigr\rvert\le2.9\,r_\theta\om_\tau(l),\\
+    \abs{\varepsilon_a(l)}\le0.59\,\bigl(\beta_1\ee^{-t}+2E(l)^2\bigr)+(2.9\,r_\theta+\delta_z)\,\om_\tau(l),
+  \end{gather*}
+  and $\abs{F_a(l)-1}\le10^{-6}$, $\abs{C_a(l)-\sqrt3}\le10^{-6}$, $\abs{z_a(l)}\le2\delta_z$. Consequently
+  \begin{align*}
+    \sup_{\mathrm{A}_{\mathrm{fl}}}\abs{\varepsilon_a}&\le\bar\varepsilon:=2(2.9\,r_\theta+\delta_z)+0.59\,(\beta_1+2E_c^2)\le1.05\cdot10^{-4},\\
+    \int_{\mathrm{A}_{\mathrm{fl}}}\abs{\varepsilon_a}\,\dd l&\le L_{\mathrm{fl}}:=\Bigl(\frac1{p_1}+\frac1{p_2}\Bigr)(2.9\,r_\theta+\delta_z)+0.59\,(\beta_1+E_c^2)\le6.12\cdot10^{-4}.
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  We have $\abs{A_a(l)-A_\tau(l)}\le r_\theta\int_{-\infty}^lS\om_\tau$ with $S\le2\ee^m$. On $m\le l_c-\tau$ the weight is
+  $1+\om_{\mathrm{out}}$, and on the flat part $\om_{\mathrm{in}}(m)=\ee^{-p_1(m-l_c+\tau)}$, so
+  \[
+    \int_{-\infty}^l2\ee^m\om_\tau(m)\,\dd m\le2\ee^l\Bigl(\ee^{-t}+\frac{\om_{\mathrm{in}}(l)}{1-p_1}+\frac{\om_{\mathrm{out}}(l)}{1+p_2}\Bigr)
+    \le4.23\,\ee^l\om_\tau(l),
+  \]
+  because $\ee^{-t}\le\om_{\mathrm{in}}(l)$ and $2+2/(1-p_1)<4.23$. By fact~(i) of the proof of \cref{thm:tube} and
+  $\abs{A_0(l_c)/E_c-1}=\hat\beta$, $A_\tau(l)\ge\ee^{l_c-\tau}(1-\hat\beta)+\int_{l_c-\tau}^lS/2\ge\ee^l(1-\hat\beta-E_c^2)\ge\ee^l(1-10^{-8})$,
+  which gives the bound for $A$. Next, $C_a/C_\tau=(\cos\theta_a/\cos(\pi/6))(A_\tau/A_a)$ with
+  $\abs{\theta_a-\pi/6}\le r_\theta\om_\tau\le2r_\theta$, so
+  $\abs{C_a/C_\tau-1}\le(\tan(\pi/6)+4.24)\,r_\theta\om_\tau\,(1+10^{-6})$, and $C_\tau/3=c_0F_\tau\le c_0(1+10^{-8})$ by
+  fact~(ii); since $c_0(\tan(\pi/6)+4.24)<2.79$, this is the second bound. Now
+  $\varepsilon_a=(C_a/3-c_0F_\tau)-z_a+c_0(F_\tau-1)$, with $\abs{z_a}\le\delta_z\om_\tau$ by \cref{prop:derivatives}(b), and
+  $c_0\abs{F_\tau-1}\le c_0(\beta_1\ee^{-t}+2E^2)/(1-\hat\beta-4E_c^2)\le0.59(\beta_1\ee^{-t}+2E^2)$ by fact~(ii). In the
+  same way $F_a/F_\tau=(\sin\theta_a/\sin(\pi/6))(A_\tau/A_a)$ differs from $1$ by at most
+  $(\cot(\pi/6)+4.24)\,2r_\theta(1+10^{-6})<7\cdot10^{-7}$, which gives the bounds for $F_a$ and $C_a$. Finally
+  $\om_\tau\le2$ on the flat part, $\int_0^\infty\ee^{-t}\,\dd t=1$, $\int_{-\infty}^{l_c}2\ee^{2m}\,\dd m=E_c^2$ and
+  $\int_{\mathrm{A}_{\mathrm{fl}}}\om_\tau\le1/p_1+1/p_2$.
+\end{proof}
+
+\emph{The constants of the neck.} For $a<\aref$ the neck $\mathrm A$ of \cref{eq:neck} consists of the cells of the
+reference wave between $\xi_0$ and $l_c$, shifted by $-\tau$, of $\mathrm{A}_{\mathrm{fl}}$, and of the cells between $l_c$
+and $\xi_1$. On the cells, $\abs{\varepsilon_a}$ is bounded by the enclosures of the reference wave enlarged as in
+\cref{lem:transfer} with $\delta_\theta=2.002\,r_\theta$. Write $g(r)=(2/\om)\mathbf{1}_{r>1}+\chi(\abs{\log r})$ with
+$\chi(x)=\sum_jc_j\ee^{-P_jx}$, which decreases. For a point $\xi$ and a source $s$ on the cells, $\log(\xi/s)$ is that of the reference wave if both lie on the
+same side of the flat part, and larger by $\tau$ in modulus, with the same sign, otherwise; so the contribution of the
+cells to $\int_{\mathrm A}g(\xi/s)\abs{\varepsilon_a(s)}\,\dd s/s$ is at most the row sum of the reference wave at the
+corresponding point, and the part $2/\om$ of $g$ sees the same integral of $\abs{\varepsilon_a}$. For $\xi$ on the flat part, the sources on the inner cells are at least as far as from the
+point $l_c$ of the reference wave approached from the right, and the sources on the outer cells and in $\mathrm B$ at least as
+far as from $l_c$ approached from the left; the program bounds these contributions by the row sums of the reference wave on
+the two cells adjacent to $l_c$, on the corresponding sides. The sources on the flat part contribute, at every $\xi$,
+\[
+  \int_{\mathrm{A}_{\mathrm{fl}}}g(\xi/s)\abs{\varepsilon_a(s)}\,\frac{\dd s}{s}\le\frac2\om L_{\mathrm{fl}}+2\bar\varepsilon\sum_j\frac{c_j}{P_j}
+  \le1.09\cdot10^{-3},
+\]
+since $\int_\R\chi(\abs x)\,\dd x=2\sum_jc_j/P_j$, and with the majorant of $G_{\mathrm c}$ the same argument gives
+$(2c_0/(\om\kappa))L_{\mathrm{fl}}+2(c_0/P_1)\bar\varepsilon\sum_jc_j/P_j\le8.5\cdot10^{-4}$. These terms are added to
+$\gamma_{\mathrm A}$ and $\gamma^{\mathrm c}_{\mathrm A}$. The program uses $1.001(\delta_z+6.5\,r_\theta)$ in place of
+$2.9\,r_\theta+\delta_z$ and adds $G_+(\ee^{-1})L_{\mathrm{fl}}$ (times $c_0/P_1$ for $G_{\mathrm c}$); its values are $1.054\cdot10^{-4}$ and $6.15\cdot10^{-4}$ in the place
+of $\bar\varepsilon$ and $L_{\mathrm{fl}}$, and $1.13\cdot10^{-3}$ and $8.64\cdot10^{-4}$ in the place of
+$1.09\cdot10^{-3}$ and $8.5\cdot10^{-4}$. The bound $L_{\mathrm{fl}}$ and the bound for the flat sources enter
+\cref{prop:pair} as well, since the moment $m_a$ integrates over the flat part. For
+the source $\lambda_a\varrho$, $\varrho\le qS\le2q_a(l_c)\ee^l$ on the flat part, so both $\sup\varrho$ and
+$\int\varrho\,\dd l$ there are at most $2A_a(l_c)^{1/3}E_c<2\cdot10^{-15}$, which is negligible in $k$ and $k^{\mathrm c}$.
+
+\emph{The tail of the fold integral.} In the proof of \cref{thm:signI} the flat part enters the integrals over
+$\mathrm A$ of $p^2$, $\theta'^2$, $V^2$ and of products such as $p\theta'$ and $\cos^2\theta/(3A^2)$; multiplied by $a$,
+they are of the form $\int f\,(a/S)\,\dd l$ with $f$ built from $F$, $C$, $z$ and $\mathsf{v}$, because $p=F/(3S)$,
+$\theta'=z/S$, $\cos\theta/A=C/S$, $\sin\theta/A=F/S$ and $V=\mathsf{v}/S$. On the flat part \cref{lem:flat} gives
+$0\le F\le1.1$, $0\le C\le1.91$, $\abs z\le0.01$ and $\abs{\mathsf v}=\abs{C/3-z}\le0.7$, and $1/S=\cosh l\le(1+E_c^2)\ee^{-l}/2$,
+so that $\int_{\mathrm{A}_{\mathrm{fl}}}f\,(a/S)\,\dd l\le\sup f\cdot a(1+E_c^2)\ee^{\tau-l_c}/2
+=\sup f\cdot\aref(1+E_c^2)/(2E_c)\le5.6\cdot10^{-10}\sup f$, while the same integrals over the cells of the neck are
+of the order $1/R_1$.

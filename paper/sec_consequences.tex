@@ -1,0 +1,587 @@
+\section{The Curve, the Energy, and the Spectrum}
+\label{sec:consequences}
+
+This section contains no further computation. It transfers the results on $\lambda_a$ and $\Lop_a$ to the
+equation of Babenko, joins the curve of \cref{thm:curve} to that of \citet{hernanz2026}, and proves the
+remaining statements of \cref{sec:results}.
+
+\subsection{The Two Linearizations}
+
+Let $(\mathsf{w},\lambda)$ be a regular solution of \cref{eq:babenko}, which means $\mathsf{w}(0)<\lambda/2$
+for the waves considered here, and let $L$ be its linearization. \Citet[Lemma~10]{hernanz2026} writes
+$L=M^*BM$ with an isomorphism $M$ of $H^s(\T)$ for every $s\ge0$ that preserves parity, and
+$Bf=U\abs{D}(Uf)-\mathfrak{b}f$ with smooth functions $U<0$ and $\mathfrak{b}$ given by the conformal map. In the
+variables of \cref{eq:dictionary} one finds $\mathfrak{b}/U^2=\cos\theta/(3A)-\theta'=V$, so
+\begin{equation}
+  L=(UM)^*\,\Lop_a\,(UM) .
+  \label{eq:congruence}
+\end{equation}
+Hence $L$ and $\Lop_a$ have kernels of the same dimension and the same number of negative eigenvalues, on even
+functions and on odd functions.
+
+\begin{proposition}
+  \label{prop:kernel}
+  Let $a\in(0,\aref]$ and let $L$ be the linearization of \cref{eq:babenko} at the wave $\theta_a$.
+  \begin{enumerate}[label=(\alph*)]
+    \item $L$ is invertible from $H^1_{\mathrm e}$ to $L^2_{\mathrm e}$ if and only if $\lambda_a\neq0$. If
+          $\lambda_a=0$, the kernel on even functions is spanned by $\partial_a\mathsf{w}_a\neq0$.
+    \item At a zero $a_*$ of $\lambda_a$ a simple eigenvalue $\mu(a)$ of $\Lop_a$ on even functions vanishes,
+          with $a\,\dd\mu/\dd a=-I(a_*)/\norm{\hper_{a_*}}_{L^2}^2>0$. The number of negative eigenvalues of
+          $L$ on even functions increases by exactly one as $a$ decreases through $a_*$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (a) $L$ is self-adjoint with compact resolvent, so it is invertible if and only if its kernel is trivial, and
+  the kernel has the dimension of that of $\Lop_a$, which is given by \cref{lem:kernel}. Differentiating
+  \cref{eq:babenko} along the curve gives
+  $L\,\partial_a\mathsf{w}_a=-(\dd\lambda/\dd a)\abs{D}\mathsf{w}_a$, which vanishes at a zero of $\lambda_a$,
+  and $\partial_a\mathsf{w}_a\neq0$ there: otherwise the tangent of the curve
+  $a\mapsto(\mathsf{w}_a,\lambda(a))$ would vanish, while the functional $a$ of \cref{eq:dictionary} has
+  derivative one along it.
+
+  (b) By \cref{lem:regular} the operators $\Lop_a$ form an analytic family of self-adjoint operators with
+  compact resolvent, so the simple eigenvalue zero of $\Lop_{a_*}$ continues analytically
+  \citep[Ch.~VII]{kato1995}, with
+  $\dd\mu/\dd a=-\langle\hper,\partial_aV\,\hper\rangle/\langle\hper,\hper\rangle$. The sign is that of $-I$,
+  which is positive by \cref{thm:signI}. The other eigenvalues stay away from zero near $a_*$, and the count
+  transfers to $L$ by \cref{eq:congruence}. So does the derivative: for the eigenvalue $\nu(a)$ of $L$ that
+  vanishes at $a_*$, with eigenfunction $k=(UM)^{-1}\hper$, one has
+  $\nu'(a_*)\norm{k}^2=\langle k,\partial_aL\,k\rangle=\langle\hper,\partial_a\Lop_a\hper\rangle=\mu'(a_*)\norm{\hper}^2$,
+  because $\Lop_{a_*}\hper=0$.
+\end{proof}
+
+\subsection{The Branch as One Curve}
+
+Let $\Gamma(H)=(\mathsf{w}_H,\lambda(H))$, $0\le H\le\Hend$, be the curve of \citet[Thm.~1]{hernanz2026}, and
+let $\mathfrak{a}(H)>0$ be the value of the functional $a$ of \cref{eq:dictionary} at $\Gamma(H)$ for
+$H>0$. The discs of the certificate control $\mathsf{w}_H$ in a norm that dominates the $C^1$ norm, so the
+slope $\theta$ of $\Gamma(H)$ depends continuously on $H$ in $L^\infty$, and it tends to zero as $H\to0$.
+
+\begin{lemma}
+  \label{lem:direction}
+  The function $\mathfrak{a}$ is decreasing on $[\Href,\Hend]$, and for $H$ in this interval the slope of
+  $\Gamma(H)$ is $\theta_{\mathfrak{a}(H)}$. The slope of $\Gamma(H)$ with $H<\Href$ is not one of the functions
+  $\theta_a$, $a\le\aref$.
+\end{lemma}
+
+\begin{proof}
+  Both $H\mapsto\Gamma(H)$ and $a\mapsto\theta_a$ are injective: the height and the parameter $a$ are
+  functionals of the wave. By the last statement of \cref{lem:regular} the slope of $\Gamma(H)$ is
+  $\theta_{\mathfrak{a}(H)}$ for $H$ near $\Href$, and $\mathfrak{a}$ is injective and continuous there, hence
+  strictly monotone.
+
+  Suppose that $\mathfrak{a}$ is increasing near $\Href$. Let $J$ be the set of $H\in(0,\Href]$ such that for
+  all $H'\in[H,\Href]$ the slope of $\Gamma(H')$ is $\theta_{\mathfrak{a}(H')}$ with
+  $\mathfrak{a}(H')\le\aref$. On such an interval $\mathfrak{a}$ is injective and continuous, hence increasing.
+  The set $J$ is closed in $(0,\Href]$ by continuity, since $\mathfrak{a}>0$, and it is open by
+  \cref{lem:regular}, since the monotonicity keeps $\mathfrak{a}\le\aref$. So $J=(0,\Href]$, and every wave
+  $\Gamma(H)$ with $0<H\le\Href$ has a slope with supremum at least $30.37^\circ$ by \cref{thm:curve}(a). This
+  contradicts the convergence to the flat surface as $H\to0$. Hence $\mathfrak{a}$ is decreasing near
+  $\Href$, and the same continuation argument on $[\Href,\Hend]$ gives the first statement. The last statement
+  is proved in the same way. Suppose that $\theta_{a'}$ is the slope of $\Gamma(H')$ with $H'<\Href$. Then
+  $a'<\mathfrak{a}(\Hend)$ by the first statement, because the curve $\Gamma$ is injectively parametrized; and since $a\mapsto\theta_a$ is
+  injective, no $\theta_a$ with $a<\mathfrak{a}(\Hend)$ is the slope of a wave $\Gamma(H)$ with $H\in[\Href,\Hend]$. We continue in $a$ upward
+  from $a'$. As long as $\theta_a$ is the slope of a wave $\Gamma(H)$ with $0<H<\Href$, the local uniqueness on
+  both curves keeps $\theta_{a''}$ on $\Gamma$ for $a''$ near $a$, with a height below $\Href$ by continuity. At
+  a limit of such parameters the height is positive, because of the supremum of the slope, and at most $\Href$,
+  and the wave is on $\Gamma$ because $\Gamma$ is continuous; the height is not $\Href$, because
+  $\Gamma(\Href)$ has the slope $\theta_{\aref}$, while $a<\mathfrak{a}(\Hend)<\aref$ and $a\mapsto\theta_a$ is
+  injective. So $\theta_a$ is the slope of a wave of
+  $\Gamma$ with a height below $\Href$ for all $a\in[a',\mathfrak{a}(\Hend))$, and in the limit
+  $a\to\mathfrak{a}(\Hend)$ the height of $\theta_{\mathfrak{a}(\Hend)}$ is at most $\Href$. But this wave is
+  $\Gamma(\Hend)$.
+\end{proof}
+
+Thus $\mathcal{C}=\Gamma([0,\Hend])\cup\{(\mathsf{w}_a,\lambda(a)):0<a\le\aref\}$ is an injectively
+parametrized real-analytic curve, the two pieces overlap in the waves with $\Href\le H\le\Hend$, and beyond
+the reference wave the parameter $a$ decreases along it. By \citet[Thm.~1(c)]{hernanz2026} and
+\cref{prop:kernel}, $\lambda_a\neq0$ for $\mathfrak{a}(\Hend)\le a\le\aref$. The zeros of $\lambda_a$ are
+therefore the folds $a_{11}>a_{12}>\cdots$ of \cref{sec:proof-folds}, they follow the ten folds of
+\citet{hernanz2026} along $\mathcal{C}$, and since the tenth is a minimum of $\lambda$ and the zeros of
+the derivative of $\lambda$ along $\mathcal{C}$ are simple, $a_{11}$ is a maximum. This completes the proof of
+\cref{thm:folds}(a).
+
+\begin{proof}[Proof of \cref{thm:folds}(d) and \cref{thm:kernel}(a)]
+  The first two statements of \cref{thm:folds}(d) are contained in \cref{prop:kernel}(a), except for the
+  statement on the range. Since $L$ is
+  self-adjoint, $\abs{D}\mathsf{w}_a$ is in its range at a fold if and only if it is orthogonal to the kernel,
+  that is, if and only if $\dd S/\dd a=2\langle\partial_a\mathsf{w}_a,\abs{D}\mathsf{w}_a\rangle$ vanishes. It
+  does not by \cref{lem:energy} below. For the local uniqueness, at a point where $L$ is invertible on even functions the
+  implicit function theorem applies to \cref{eq:babenko} in $H^1_{\mathrm e}\times\R$. At a fold the map
+  $(k,\mu)\mapsto Lk+\mu\abs{D}\mathsf{w}_a$ from $H^1_{\mathrm e}\times\R$ to $L^2_{\mathrm e}$ is onto with
+  the one-dimensional kernel spanned by $(\partial_a\mathsf{w}_a,0)$, so the solutions near the point form one
+  curve, which is $\mathcal{C}$. On the part $H<\Hend$ this is \citet[Thm.~1(d)]{hernanz2026}.
+
+  \Cref{thm:kernel}(a): by \citet[Thm.~3]{hernanz2026} the index on even functions is $12$ for
+  $H_{10}<H\le\Hend$. It is constant on the intervals between the folds, where $L$ is invertible, and it
+  increases by one at each fold by \cref{prop:kernel}(b). The estimate for $m(a)$ follows from
+  \cref{thm:folds}(c).
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:bdt}]
+  We use the following properties of $\mathfrak{h}$ from \citet[Thm.~3.1]{buffoni2000b}, as they are listed after
+  \citet[Cor.~1]{hernanz2026}: every $\mathfrak{h}(s)$ is a
+  regular solution of the kind considered here, $\mathfrak{h}(s)$ tends to the bifurcation point as $s\to0$,
+  the map is injective on the parameters at which the linearization is invertible on even functions, the other
+  parameters are isolated, and the parameter $1/a$ of Nekrasov is unbounded along $\mathfrak{h}$. Let
+  $\Upsilon(s)$ be $\mathfrak{h}(s)$ in the variables $(\mathsf{w},\lambda)$, and let $\gamma\colon[0,\infty)\to\mathcal{C}$ be
+  a homeomorphism with $\gamma(0)$ the flat surface; it exists by \cref{lem:direction}. The proof of
+  \citet[Cor.~1]{hernanz2026} uses only the following properties of the curve there: it is the continuous
+  injective image of an interval, it starts at the flat surface, every point other than the endpoints has a
+  neighborhood in which all solutions lie on the curve, the linearization is invertible except at isolated
+  points, and $1/a$ is bounded on it. By \cref{thm:folds}(d) these hold for $\gamma([0,p])$ for every $p$.
+  Hence for every $p$ there is $\sigma(p)$ such that $\Upsilon$ is a homeomorphism from $[0,\sigma(p)]$ onto
+  $\gamma([0,p])$, increasing in the parameter of $\gamma$. The numbers $\sigma(p)$ increase with $p$. If
+  they were bounded, with supremum $\bar s$, then $1/a$ would be unbounded on $\Upsilon([0,\bar s])$, which is
+  compact and consists of regular solutions and the flat surface. So $\sigma(p)\to\infty$, and $\Upsilon$ is a
+  homeomorphism from $[0,\infty)$ onto $\mathcal{C}$. The singular points are the folds by
+  \cref{thm:folds}(d) and \citet[Thm.~1]{hernanz2026}. At a fold the squared speed has a strict local extremum
+  along the curve, so $\mathfrak{h}_1$ is not injective near it, and all solutions near it are on the curve:
+  it is a turning point and not a bifurcation point in the sense of \citet[Def.~2.5]{buffoni2000b}. The other
+  points are not bifurcation points by the local uniqueness.
+\end{proof}
+
+\subsection{The Energy and the Momentum}
+
+In the units of \cref{eq:babenko} let $S$, $E$, $P$ be the quantities of \cref{eq:functionals}, and in the
+units of \cref{eq:nekrasov} let $Q=\langle q^2\rangle$.
+
+\begin{lemma}
+  \label{lem:energy}
+  For $a\in(0,\aref]$,
+  \begin{equation}
+    S=\frac32\Bigl[\frac{2\pi}{L}Q-\Bigl(\frac{2\pi}{L}\Bigr)^3\Bigr], \qquad
+    a\frac{\dd Q}{\dd a}=\frac{L}{3\pi}\langle\hper\rangle, \qquad
+    \frac{\dd S}{\dd a}=\frac{L}{3\pi^2}\,q_a+c_S(a)\,\lamh_a,
+    \label{eq:dS}
+  \end{equation}
+  with $c_S=-\frac23\langle\hper_{\mathrm d}\rho\rangle+\frac32(2\pi/L)^2(3(2\pi/L)^2-Q)$, and
+  \begin{equation}
+    \frac{\dd E}{\dd a}=\lambda\Bigl[\frac{L}{3\pi^2}\,q_a+\Bigl(c_S-\frac{3\pi S}{L}\Bigr)\lamh_a\Bigr],
+    \qquad \frac{\dd P}{\dd a}=\lambda^{-1/2}\frac{\dd E}{\dd a} .
+    \label{eq:dE}
+  \end{equation}
+  In particular, at a zero of $\lamh$ the derivatives of $S$, $E$ and $P$ are nonzero and have the sign of
+  $q_a$, which is the sign of $\dd\lamh/\dd a$ and the opposite of the sign of $\dd^2\lambda/\dd a^2$.
+\end{lemma}
+
+\begin{proof}
+  Pairing \cref{eq:babenko} with the constant $1$ gives $\langle\mathsf{w}\rangle=-S$, and by the condition of
+  Bernoulli $\mathsf{w}=(\lambda-\mathsf{q}^2)/2$ with the speed $\mathsf{q}$ in the units of
+  \cref{eq:babenko}, where $\mathsf{q}^2/\lambda=q^2(L/2\pi)^2$. With $\lambda=3(2\pi/L)^3$ this is the first
+  formula. For the second, $a\,\partial_aq^2=\frac23q^2\,a\,\partial_a\log A=\frac23(\hper\cos\theta+Y\sin\theta)/q$
+  by \cref{eq:vg}. Here $\sin\theta/q=\frac32(q^2)'$, so by \cref{eq:S}
+  $\langle Y\sin\theta/q\rangle=\frac32\langle(V\hper+\lambda_a\rho)q^2\rangle$. Moreover
+  $y-(L/2\pi)\psi$ is a bounded harmonic function with $\partial_\psi y=x'=\cos\theta/q$ on the surface, so
+  $\abs{D}q^2=\frac23(L/2\pi-\cos\theta/q)$, and
+  \[
+    \Bigl\langle\frac{\hper\cos\theta}{q}\Bigr\rangle=\frac{L}{2\pi}\langle\hper\rangle-\frac32\langle q^2\abs{D}\hper\rangle
+    =\frac{L}{2\pi}\langle\hper\rangle-\frac32\langle q^2(V\hper+\lambda_a\rho)\rangle .
+  \]
+  The sum is $(L/2\pi)\langle\hper\rangle$, which gives the second formula. The third follows from the first
+  two, from $a\,\dd L/\dd a=2\pi\lambda_a$, from \cref{eq:meanh}, and from
+  $\langle\rho\hper\rangle=aq_a/\pi$. \Cref{eq:dE} follows from
+  $E'=\lambda'S/2+\lambda S'$ and $P'=\lambda^{-1/2}E'$ \citep[Lemma~7]{hernanz2026} and
+  $\dd\lambda/\dd a=-(6\pi\lambda/L)\lamh_a$. The last statement is \cref{thm:signI}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:law}]
+  The expansion of $\lambda$ was proved in \cref{sec:pair}. By \cref{eq:dE},
+  $\dd E/\dd a=\lambda\,\boldsymbol{\ell}(a)\cdot\mathbf{v}(a)$ with
+  $\boldsymbol{\ell}(a)=(c_S-3\pi S/L,\;L/(3\pi^2))$. As $a\to0$ the quantities $L$, $Q$, $S$ and
+  $\langle\hper_{\mathrm d}\rho\rangle$ converge, because $A_a$ and $\theta_a$ converge and the integrands are
+  dominated (\cref{thm:curve}(c)); so $\boldsymbol{\ell}(a)\to\boldsymbol{\ell}^*$ with second component
+  $L^*/(3\pi^2)\neq0$. By \cref{eq:v-limit},
+  \[
+    \frac{\dd E}{\dd a}=\lambda^*\bigl[(\boldsymbol{\ell}^*\cdot\mathbf{P})\cos(\kappa\log a)
+    +(\boldsymbol{\ell}^*\cdot\mathbf{Q})\sin(\kappa\log a)\bigr]+o(1) .
+  \]
+  Since $\mathbf{P}\wedge\mathbf{Q}\neq0$, the vectors
+  $(P_1,Q_1)$ and $(\boldsymbol{\ell}^*\cdot\mathbf{P},\boldsymbol{\ell}^*\cdot\mathbf{Q})$ are linearly
+  independent: their wedge product is $\ell^*_2\,(P_1Q_2-Q_1P_2)$. So the amplitude of $\dd E/\dd a$ is
+  positive and its phase differs from that of $\dd\lambda/\dd a$ by a number that is not a multiple of $\pi$.
+  Integration as in \cref{sec:pair} gives \cref{eq:lawE}; the limit $E^*$ exists because the derivative is
+  bounded.
+
+  (a) is the last statement of \cref{lem:energy} with \cref{thm:folds}(a). (b) By (a) the derivative of $E$
+  along $\mathcal{C}$ has opposite signs at $a_n$ and $a_{n+1}$ for $n\ge11$, so it changes sign between them.
+  For $n\le9$ the statement is \citet[Thm.~2]{hernanz2026}. For $n=10$, in the direction of increasing height
+  $S'(H_{10})>0$ by the same theorem, and at $a_{11}$, where $\lambda$ has a maximum, the derivative of $S$ in
+  the direction of decreasing $a$ is negative by \cref{lem:energy}; at the folds $E'=\lambda S'$. The momentum
+  has the same critical points.
+\end{proof}
+
+\subsection{Other Symmetry Classes and Instability}
+
+\begin{proof}[Proof of \cref{thm:kernel}(b) and (c)]
+  By \cref{thm:curve}(a), $\theta_a>0$ on $(0,\pi)$, so the elevation $\mathsf{w}_a$ is decreasing from the crest
+  to the trough and the surface is a graph, because $\abs{\theta_a}<\pi/2$. The solution
+  $(\mathsf{w}_a,\lambda(a))$ of \cref{eq:babenko} given by \cref{eq:dictionary} (see the paragraph after it) is
+  regular. For such
+  solutions \citet[Thm.~4.3 and its proof]{buffoni2000b} show that the kernel of $L$ on odd functions is spanned by
+  $\mathsf{w}'$ and that $L$ has no negative eigenvalues on odd functions. This is (b). For (c) we follow the
+  proof of \citet[Thm.~4(b)]{hernanz2026}, which uses the kernel of $L$ on odd functions, and on even functions
+  the two facts of \cref{thm:folds}(d): away from the folds $L$ is invertible, and at a fold the kernel is
+  spanned by the tangent of the curve while $\abs{D}\mathsf{w}_a$ is not in the range. With these the equation
+  projected along $\mathsf{w}_a'$ has, near the point, only the solutions of $\mathcal{C}$ and their
+  translates.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:instability}]
+  The proof of \citet[Thm.~5]{hernanz2026} applies to every regular wave for which the kernel of $L$ on
+  odd functions is spanned by $\mathsf{w}'$, $L$ is nonnegative on odd functions, and $L$ on even functions is
+  invertible or has a one-dimensional kernel; by \cref{thm:kernel}(b) and \cref{thm:folds}(d) these hypotheses
+  hold for $a\le\aref$. It shows that the number of real positive eigenvalues, counted
+  with geometric multiplicity, is at least $n_--2$, where $n_-$ is the number of negative eigenvalues of
+  $L$ on even functions \citep[Lemmas~11--15 and \S8.7]{hernanz2026}. By \cref{thm:kernel}(a),
+  $n_-=j+2$ for $a$ as in the statement and $n_-=j+1$ at $a=a_j$, $j\ge11$.
+\end{proof}
+
+The count of \cref{thm:instability} is not sharp: on the part of each of the intervals of \cref{thm:instability} on which
+$\dd E/\dd a$ and $\dd\lambda/\dd a$ have opposite signs the same argument gives one more eigenvalue, as in
+\citet[Thm.~5]{hernanz2026}. For perturbations of twice the period \citet{dyachenko2023b,dyachenko2026}
+describe a second sequence of instabilities that interlaces with the first. \Cref{thm:doubling}, which
+is proved in \cref{sec:doubling}, gives a lower bound for the number of real eigenvalues of this kind.
+
+\subsection{Waves of Larger Period}
+\label{sec:subharmonic}
+
+We prove \cref{thm:subharmonic}; the upper bound in (a) for $q=2$ is proved at the end of
+\cref{sec:doubling}. Let $q\ge2$, and let $\langle\cdot,\cdot\rangle$ now denote the mean over a
+period $2\pi q$. The operators $M$ and $U$ of \cref{eq:congruence} are formed with the wave and commute with the
+shift by $2\pi$. The proof of \citet[Lemma~10]{hernanz2026} uses the period of $\mathsf{w}$ and not that of
+the functions on which the operators act; the lemma and the paragraph after it include the functions of period
+$4\pi$, and \citet[\S4.2]{buffoni2000b} state the corresponding identity for every $q$. So \cref{eq:congruence}
+holds on the functions of period $2\pi q$, the isomorphism $UM$ preserves $N_q$, and $m_q(a)$ is the number of
+negative eigenvalues of $\Lop_a=\abs{D}-V_a$ on $N_q$, while the kernels of $L$ and $\Lop_a$ on $N_q$ have the
+same dimension. On $N_q$ the operator $\Lop_a$ is self-adjoint with compact resolvent and bounded below, because
+$V_a$ is bounded.
+
+\begin{lemma}
+  \label{lem:logform}
+  Let $\psi\in H^1(\R)$ have compact support and $f(u)=\psi(\log\abs{u})$. Then, with the numbers $\kappa$ and
+  $\om$ of \cref{eq:omega},
+  \[
+    \int_\R f\,\abs{D}f\,\dd u=\frac1\pi\int_\R t\tanh\frac{\pi t}{2}\,\abs{\hat\psi(t)}^2\,\dd t
+      \le\frac{\om}{\kappa}\int_\R\psi'^2\,\dd l+(2c_0-\om\kappa)\int_\R\psi^2\,\dd l ,
+  \]
+  where $\hat\psi(t)=\int_\R\psi(l)\ee^{-\ii tl}\,\dd l$.
+\end{lemma}
+\nopagebreak
+
+\begin{proof}
+  The left side is $(2\pi)^{-1}\iint(f(u)-f(s))^2(u-s)^{-2}\,\dd u\,\dd s$. Since $f$ is even, the substitution
+  $\abs{u}=\ee^x$, $\abs{s}=\ee^y$ turns it into
+  \[
+    \frac1\pi\iint_{\R^2}\bigl(\psi(x)-\psi(y)\bigr)^2k_1(x-y)\,\dd x\,\dd y, \qquad
+    k_1(t)=\frac{1}{4\sinh^2(t/2)}+\frac{1}{4\cosh^2(t/2)}=\frac{\cosh t}{\sinh^2t} ,
+  \]
+  which by the theorem of Plancherel is
+  $\pi^{-2}\int_\R\abs{\hat\psi(t)}^2\int_\R k_1(x)(1-\cos tx)\,\dd x\,\dd t$. One integration by parts gives
+  $\int_\R k_1(x)(1-\cos tx)\,\dd x=t\int_\R\sin(tx)/\sinh x\,\dd x=\pi t\tanh(\pi t/2)$. This is the equality;
+  the multiplier is $t\tanh(\pi t/2)=\sigma(\ii t)+c_0$ with the function $\sigma$ of \cref{sec:bounds}. For the
+  inequality, the function $s\mapsto\sqrt s\tanh(\pi\sqrt s/2)$ is concave on $[0,\infty)$: with
+  $x=\pi\sqrt s/2$ its derivative is $\frac\pi2\bigl(\tanh(x)/(2x)+\frac12\sech^2x\bigr)$, which decreases. Its
+  tangent at $s=\kappa^2$, where the value is $c_0$ and the slope is $\om/(2\kappa)$, lies above it, so
+  $2t\tanh(\pi t/2)\le2c_0+(\om/\kappa)(t^2-\kappa^2)$ for all real $t$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:subharmonic}(a), the lower bound]
+  By \cref{eq:halfplane}, $V_a\sin u=c_0+\varepsilon_a$, and $u\sin1\le\sin u\le u$ for $0\le u\le1$, so
+  \begin{equation}
+    V_a(u)\ge\frac{c_0-\frac65\abs{\varepsilon_a}}{\abs{u}} \qquad\text{for }0<\abs{u}\le1 .
+    \label{eq:hardy}
+  \end{equation}
+  Let $g\in H^1(\R)$ be even with support in $[-1,1]$, let $j$ be an integer with $1\le j\le q/2$, and
+  \[
+    g_{q,j}(u)=\sum_{n\in\Z}\cos(2\pi jn/q)\,g(u-2\pi n) .
+  \]
+  This function is even, it has the period $2\pi q$, and it belongs to $N_q$, because its Fourier coefficient
+  at an integer frequency is a multiple of $\sum_{n=0}^{q-1}\cos(2\pi jn/q)=0$. On bounded smooth functions
+  $\abs{D}f(u)=\pi^{-1}\,\pv\int_\R(f(u)-f(s))(u-s)^{-2}\,\dd s$. So for smooth $g$, and then for all $g$ by
+  continuity in $H^1$, with $c_{q,j}=\sum_{n=0}^{q-1}\cos^2(2\pi jn/q)>0$,
+  \[
+    \frac{2\pi q}{c_{q,j}}\,\langle g_{q,j},\Lop_ag_{q,j}\rangle
+      =\int_\R g\,\abs{D}g\,\dd u-\int_\R V_ag^2\,\dd u
+       -\frac1\pi\sum_{m\ne0}\cos\frac{2\pi jm}{q}\iint\frac{g(u)\,g(s-2\pi m)}{(u-s)^2}\,\dd u\,\dd s ,
+  \]
+  because $\sum_{n=0}^{q-1}\cos(2\pi jn/q)\cos(2\pi j(n+m)/q)=c_{q,j}\cos(2\pi jm/q)$. In the last term
+  $\abs{u-s}\ge2\pi\abs{m}-2$, so it is at most
+  $\pi^{-1}\norm{g}_{L^1}^2\sum_{m\ne0}(2\pi\abs{m}-2)^{-2}\le\norm{g}_{L^1}^2/20$. Now let $g(u)=\psi(\log\abs{u})$
+  with $\psi\in H^1(\R)$ supported in the interval $J=[\log(2a),0]$, of length $\Lambda=\log(1/(2a))$; in the
+  rest of this proof $l=\log\abs{u}$. Then $\int g^2/\abs{u}\,\dd u=2\int\psi^2\,\dd l$ and
+  $\norm{g}_{L^1}^2=(2\int\abs{\psi}\ee^l\,\dd l)^2\le4\int\psi^2\ee^l\,\dd l$. With \cref{lem:logform,eq:hardy},
+  \begin{equation}
+    \frac{2\pi q}{c_{q,j}}\,\langle g_{q,j},\Lop_ag_{q,j}\rangle
+      \le\frac{\om}{\kappa}\Bigl[\int_J\psi'^2\,\dd l-\kappa^2\int_J\psi^2\,\dd l\Bigr]+\int_JW\psi^2\,\dd l,
+      \qquad W=\tfrac{12}{5}\abs{\varepsilon_a}+\tfrac15\ee^l .
+    \label{eq:sl}
+  \end{equation}
+  The constant $2c_0$ of the lemma has cancelled against the potential: at the frequency $\kappa$ the corner flow
+  is critical. For $\ee^l=\abs{u}\in[2a,1]$ the number $\xi=\tan(\abs{u}/2)$ lies between $\abs{u}/2\ge a$ and
+  $\abs{u}$, so by \cref{eq:eps-decay} $\int_JW\,\dd l\le W_0=\frac{12}{5}C_\varepsilon(10+\frac53)+\frac15$ for
+  all $a\le\aref$. Let $\eta=\om/\Lambda$, and let $\varphi$ be the solution of
+  \[
+    -\frac{\om}{\kappa}\,\varphi''+(W+\eta-\om\kappa)\,\varphi=0
+  \]
+  on $J$ with $\varphi=0$ and $\varphi'=\kappa$ at the left end. Its Pr\"ufer angle $\vartheta$, defined by
+  $\varphi=r\sin\vartheta$, $\varphi'=\kappa r\cos\vartheta$ and $\vartheta=0$ at the left end, satisfies
+  \[
+    \vartheta'=\kappa-\om^{-1}(W+\eta)\sin^2\vartheta\ge\kappa-(W+\eta)/\om .
+  \]
+  So $\vartheta\ge\kappa\Lambda-1-W_0/\om$ at the right end, $\vartheta$ increases through every multiple of $\pi$,
+  and the zeros of $\varphi$ divide $J$ into intervals of which at least $(\kappa\Lambda-1-W_0/\om)/\pi-1$ have
+  a zero at both ends. Let $\varphi_k$ be $\varphi$ on the $k$th of these intervals and zero elsewhere. It
+  belongs to $H^1(\R)$, and an integration by parts shows that the right side of \cref{eq:sl} at
+  $\psi=\varphi_k$ is $-\eta\int\varphi_k^2<0$. The right side of \cref{eq:sl} is the integral of a quadratic
+  expression in $\psi(l)$ and $\psi'(l)$, and the $\varphi_k$ have disjoint supports, so it is negative on their
+  span, except at zero. The map $\psi\mapsto g_{q,j}$ is linear and injective. Hence for each $j$ the form of
+  $\Lop_a$ is negative on a subspace $E_j$ of $N_q\cap H^1_q$ of dimension at least $(\kappa/\pi)\log(1/a)-C$,
+  with $C$ independent of $a$, $q$ and $j$. Finally, if $g$, $\tilde g$ are two functions as above and
+  $1\le j<j'\le q/2$, then
+  $\langle g_{q,j},\Lop_a\tilde g_{q,j'}\rangle=0$ by the same computation, because
+  $\sum_{n=0}^{q-1}\cos(2\pi jn/q)\cos(2\pi j'(n+m)/q)=0$ for every $m$. So the form is negative on the sum of
+  the $E_j$, which is direct, and $m_q(a)\ge\lfloor q/2\rfloor\bigl((\kappa/\pi)\log(1/a)-C\bigr)$.
+\end{proof}
+
+For the second part we use a result on bifurcation for gradient maps. Let $X$ be a Banach space that is
+continuously and densely embedded in a Hilbert space $Y$, let $\mathcal{F}:\R\times X\to Y$ be real-analytic, and
+suppose that $\mathcal{F}(\varsigma,\cdot)$ is the gradient, for the inner product of $Y$, of a functional
+that is real-analytic on $\R\times X$. Let $\sigma\mapsto(\varsigma(\sigma),x(\sigma))$, $\abs{\sigma}\le1$, be a $C^1$ curve of zeros
+of $\mathcal{F}$ on which $\varsigma$ is injective. Suppose that at the zeros of $\mathcal{F}$ near the curve the
+derivative $\partial_x\mathcal{F}$ is a Fredholm operator of index zero whose spectrum meets $(-\infty,0]$ in
+finitely many eigenvalues of finite multiplicity and is bounded below, uniformly on compact sets, and that
+it is invertible on the curve for $\sigma\neq0$. If the numbers of negative eigenvalues of
+$\partial_x\mathcal{F}$ at $\sigma=-1$ and at $\sigma=1$ differ, then every neighborhood of
+$(\varsigma(0),x(0))$ contains a zero of $\mathcal{F}$ that is not on the curve. This is the proposition of
+\citet[\S2.2]{buffoni2000b} on secondary bifurcation, which they derive from a theorem of \citet{kielhofer1988}, with
+their set $U$ equal to the set of the zeros of $\mathcal{F}$ in a neighborhood of the curve.
+
+\begin{proof}[Proof of \cref{thm:subharmonic}(b)]
+  \emph{The singular parameters are isolated.} By \cref{lem:regular} the operators $\Lop_a$ on $N_q$ form an
+  analytic family of self-adjoint operators with compact resolvent, so their eigenvalues are analytic functions
+  of $a$ \citep[Ch.~VII]{kato1995}. If zero were an eigenvalue for infinitely many $a$ in a compact subinterval of
+  $(0,\aref]$, it would be one for all $a$, because near an accumulation point $a_0$ only the finitely many
+  branches that vanish at $a_0$ are small, so one of them has infinitely many zeros and vanishes identically, and $L$ would be singular on $N_q$ along $\mathcal{C}$ near the
+  reference wave. On the first part of the branch $L$ is an analytic family in $H\in[0,\Hend]$ of self-adjoint
+  operators with compact resolvent on the functions of period $2\pi q$; this is shown for $q=2$ in the proof of
+  \citet[Thm.~6]{hernanz2026}, by an argument that applies to all frequencies in $q^{-1}\Z$. So $L$ would be
+  singular on $N_q$ for all $H$. But at
+  $H=0$ it is $\abs{D}-1$, with the eigenvalues $\abs{\mathfrak{k}}-1\neq0$ on $N_q$. Hence the set of the
+  $a\in(0,\aref]$ at which $L$ is singular on $N_q$ accumulates only at zero. Away from it $m_q$ is locally
+  constant, and $m_q(a)\to\infty$ as $a\to0$ by part (a), so $m_q$ jumps at the points of a sequence
+  $b_1>b_2>\cdots$ that tends to zero.
+
+  \emph{Bifurcation.} Let $b$ be one of these points. On $H^1_q\times\R$ let
+  $F(\mathsf{w},\lambda)=\lambda\abs{D}\mathsf{w}-\mathsf{w}-\mathsf{w}\,\abs{D}\mathsf{w}-\tfrac12\abs{D}(\mathsf{w}^2)$,
+  with values in the even functions of period $2\pi q$ in $L^2$. It is the gradient in $\mathsf{w}$ of
+  $\mathcal{J}(\mathsf{w},\lambda)=\frac\lambda2\langle\mathsf{w},\abs{D}\mathsf{w}\rangle
+  -\frac12\langle\mathsf{w},\mathsf{w}\rangle-\frac12\langle\mathsf{w}^2,\abs{D}\mathsf{w}\rangle$, and its
+  derivative at a wave of $\mathcal{C}$ is $L$, the sum of its parts on $L^2_{\mathrm e}$ and on $N_q$. The
+  solutions of $F=0$ near $(\mathsf{w}_b,\lambda(b))$ satisfy $\max\mathsf{w}<\lambda/2$. After a rescaling of
+  the period they are solutions of the same equation with the period $2\pi$, so they are real-analytic, and a
+  sequence of them that converges in $H^1_q$ to such a solution converges in $C^2$; this is the regularity
+  theory of \citet{buffoni2000a}, as it is used in \citet[\S3.1, \S3.2]{buffoni2000b}. In particular the
+  solutions near $(\mathsf{w}_b,\lambda(b))$ are regular waves whose surface is a graph. At each of them the
+  derivative $L_{\mathsf{w}}$ of $F$ in $\mathsf{w}$ is self-adjoint with compact resolvent, as in the proof of
+  \citet[Thm.~6]{hernanz2026}, and
+  $\langle k,L_{\mathsf{w}}k\rangle\ge-(1+2\sup\abs{\abs{D}\mathsf{w}})\langle k,k\rangle$: with
+  $\mathcal{N}(k)=2k\abs{D}k-\abs{D}(k^2)\ge0$ one has
+  $\langle k,L_{\mathsf{w}}k\rangle=\langle\frac\lambda2-\mathsf{w},\mathcal{N}(k)\rangle
+  -\langle k,k\rangle-2\langle k^2,\abs{D}\mathsf{w}\rangle$. So these operators are bounded below uniformly
+  on sets of solutions that are compact in $H^1_q$.
+
+  Suppose first that $\dd\lambda/\dd a\neq0$ at $b$. Then $\lambda$ is injective near $b$, the operator $L$ is
+  invertible on $H^1_{\mathrm e}$ for $a$ near $b$ by \cref{thm:folds}(d), and on $N_q$ for $a\neq b$ near $b$.
+  The number of negative eigenvalues of $L$ on the two sides of $b$ differs by the jump of $m_q$. By the result
+  quoted above, with $\mathcal{F}=F$ and the parameter $\lambda$, every neighborhood of
+  $(\mathsf{w}_b,\lambda(b))$ contains a solution that is not on the arc of $\mathcal{C}$ near this point.
+  Since $L$ is invertible on $H^1_{\mathrm e}$ at $b$, the implicit function theorem shows that the solutions
+  of period $2\pi$ in a small neighborhood are the points of this arc. So the new solutions do not have the
+  period $2\pi$.
+
+  Suppose now that $\dd\lambda/\dd a=0$ at $b$. Then $b$ is a fold $a_n$, and $\dd S/\dd a\neq0$ there by
+  \cref{thm:law}(a), where $S(a)=\langle\mathsf{w}_a,\abs{D}\mathsf{w}_a\rangle$. On $X=H^1_q\times\R$ let
+  \[
+    \mathcal{F}\bigl(\varsigma,(\mathsf{w},\lambda)\bigr)
+      =\Bigl(F(\mathsf{w},\lambda),\ \tfrac12\bigl(\langle\mathsf{w},\abs{D}\mathsf{w}\rangle-\varsigma\bigr)\Bigr),
+  \]
+  which is the gradient of $\mathcal{J}(\mathsf{w},\lambda)-\lambda\varsigma/2$ with respect to
+  $(\mathsf{w},\lambda)$. Its zeros are the solutions of \cref{eq:babenko} with
+  $\langle\mathsf{w},\abs{D}\mathsf{w}\rangle=\varsigma$, and its derivative at a wave of $\mathcal{C}$ is
+  $(k,\mu)\mapsto(Lk+\mu\abs{D}\mathsf{w}_a,\langle\abs{D}\mathsf{w}_a,k\rangle)$. This operator is self-adjoint
+  with compact resolvent and bounded below, and so is the derivative at every zero of $\mathcal{F}$ near the
+  curve, uniformly on compact sets, as a perturbation of rank two of $L\oplus0$; and it is the sum of its part on $L^2_{\mathrm e}\times\R$ and of
+  $L$ on $N_q$. The first part is invertible at $a=b$: if $Lk+\mu\abs{D}\mathsf{w}_b=0$ and
+  $\langle\abs{D}\mathsf{w}_b,k\rangle=0$ with $k\in H^1_{\mathrm e}$, then $\mu=0$, because
+  $\abs{D}\mathsf{w}_b$ is not in the range of $L$, so $k$ is a multiple of $\partial_a\mathsf{w}_a$ by
+  \cref{thm:folds}(d), and $\langle\abs{D}\mathsf{w}_a,\partial_a\mathsf{w}_a\rangle=\frac12\,\dd S/\dd a\neq0$
+  gives $k=0$. So this part is invertible for $a$ near $b$, with a constant number of negative eigenvalues. Along
+  the curve $a\mapsto(S(a),(\mathsf{w}_a,\lambda(a)))$ near $b$ the parameter $S$ is injective, the derivative of
+  $\mathcal{F}$ is invertible for $a\neq b$, and its number of negative eigenvalues changes at $b$ by the jump of
+  $m_q$. Hence every neighborhood of $(S(b),(\mathsf{w}_b,\lambda(b)))$ contains a zero
+  $(\varsigma,(\mathsf{w},\lambda))$ of $\mathcal{F}$ that is not on this curve. The part of the derivative of
+  $\mathcal{F}$ on the functions of period $2\pi$ is invertible at this point, so by the implicit function
+  theorem the zeros of $\mathcal{F}$ of period $2\pi$ in a small neighborhood are the points of this curve.
+  Hence $\mathsf{w}$ does not have the period $2\pi$.
+
+  \emph{The minimal period.} Let $\mathsf{w}\in H^1_q$ be a solution near $\mathsf{w}_b$ that does not have
+  the period $2\pi$. Its minimal period is $2\pi q/k$ with an integer $k\ge1$. Let $d$ be the greatest common
+  divisor of $q$ and $k$. Modulo $2\pi$ the multiples of $2\pi q/k$ are the multiples of $2\pi d/k$. If $k$
+  does not divide $q$, then $k/d\ge2$, so one of them is a number $\tau\in[\pi/2,3\pi/2]$, and
+  $\sup\abs{\mathsf{w}_b(\cdot+\tau)-\mathsf{w}_b}\le2\sup\abs{\mathsf{w}-\mathsf{w}_b}$. The left side is
+  bounded below on this interval of $\tau$, because $\mathsf{w}_b$ has the minimal period $2\pi$. So in a
+  small enough neighborhood $k$ divides $q$, and the minimal period is $2\pi q'$ with $q'=q/k>1$.
+\end{proof}
+
+\subsection{Perturbations of Twice the Period}
+\label{sec:doubling}
+
+An odd function $f$ with $f(u+2\pi)=-f(u)$ is odd about every crest, and on such functions the corner flow
+is not critical: the multiplier of \cref{lem:logform} becomes $t\coth(\pi t/2)\ge2/\pi>c_0$. This is the reason
+for the following bound, which with \cref{thm:subharmonic}(a) gives \cref{thm:doubling}.
+
+\begin{lemma}
+  \label{lem:oddanti}
+  There is a number $N$ such that for every $a\in(0,\aref]$ the operator $\Lop_a$ has at most $N$ eigenvalues
+  in $(-\infty,0]$, counted with multiplicity, on the odd functions $f$ with $f(u+2\pi)=-f(u)$.
+\end{lemma}
+
+\begin{proof}
+  \emph{The potential.} Let $W_a=V_a\sin u=c_0+\varepsilon_a=C/3-z$ as a function of $l=\log\tan(u/2)$, as in
+  \cref{eq:halfplane}. There is a number $M_*$ such that for every sufficiently large $s_*\ge2$ and all
+  $a\le\aref$
+  \begin{equation}
+    \abs{W_a(l)}\le\begin{cases}M_*\min\bigl(1,\ee^{(l-\log a)/2}\bigr), & l\le\log a+s_*,\\
+      c_0+\frac1{50}, & \log a+s_*\le l\le-s_*,\\
+      M_*\min\bigl(1,\ee^{-l/2}\bigr), & l\ge-s_*.\end{cases}
+    \label{eq:Wbounds}
+  \end{equation}
+  The middle line is \cref{eq:eps-decay} if $C_\varepsilon(\ee^{-s_*/10}+\ee^{-3s_*/5})\le\frac1{50}$. For the
+  rest, $\abs z\le Z_0$ by \cref{prop:derivatives}(a), so
+  \cref{eq:eps-decay} gives $C=3(c_0+\varepsilon_a+z)\le K_1=3(c_0+2C_\varepsilon+Z_0)$ for $\log a\le l\le0$. For
+  $l\le\log a$ we have $A\ge a$ and $S\le2\ee^l$, so $C\le S/A\le2\ee^{l-\log a}$. For $l\ge0$ the function $A$
+  is increasing, because $\theta_a>0$, and $A(0)=\cos\theta_a(\pi/2)/C(0)\ge1/(2K_1)$, so
+  $C\le S/A\le4K_1\ee^{-l}$. Hence $C$ is bounded by a number $K_2$ for all $l$ and $a$. As in the proof of
+  \cref{prop:derivatives}(a), $z=\KK[G]$ with $G=Cz+F(\cos u-F)$ and $0\le F=C\tan\theta\le C$, so
+  $\abs G\le K_3C$ with $K_3=Z_0+1+K_2$. Let $l\ge2$. With $k(x)\le c_1\ee^{-\abs x}$ for $\abs x\ge1$ and
+  $\int_\R k=\pi^2/2$,
+  \[
+    3\pi\abs{z(l)}\le c_1K_2K_3\int_{-\infty}^{l/2}\ee^{-(l-m)}\,\dd m
+      +\frac{\pi^2}{2}\sup_{m\ge l/2}\abs{G(m)}\le\bigl(c_1K_2K_3+2\pi^2K_1K_3\bigr)\ee^{-l/2} ,
+  \]
+  and in the same way $3\pi\abs{z(l)}\le(c_1K_2K_3+\pi^2K_3)\ee^{(l-\log a)/2}$ for $l\le\log a-2$. With the bounds
+  for $C$ this is \cref{eq:Wbounds}.
+
+  \emph{The form.} Let $f\in H^{1/2}$ be odd with $f(u+2\pi)=-f(u)$, and let $\Phi$ be its harmonic
+  extension to the fluid $\{\psi>0\}$ that tends to zero as $\psi\to\infty$. Then $\Phi=0$ on the line
+  $\phi=0$ under the crest,
+  $\partial_\phi\Phi=0$ on the line $\phi=\pi$ under the trough, and the Dirichlet integral of $\Phi$ over
+  $\{0<\phi<4\pi\}$ is four times that over $\{0<\phi<\pi\}$. The map $\zeta=\tan(w/2)=\ee^{l+\ii\vartheta}$ takes
+  $\{0<\phi<\pi,\ \psi>0\}$ to the strip $\Sigma=\{(l,\vartheta):l\in\R,\ 0<\vartheta<\pi/2\}$, the surface to the
+  side $\vartheta=0$, and the lines under the crest and under the trough to the parts $l<0$ and $l>0$ of the
+  side $\vartheta=\pi/2$. Since $\dd u=\sin u\,\dd l$ on the surface,
+  \begin{equation}
+    \pi\,\langle f,\Lop_af\rangle=Q_a[\Phi]:=\int_\Sigma\abs{\nabla\Phi}^2\,\dd l\,\dd\vartheta
+      -\int_\R W_a(l)\,\Phi(l,0)^2\,\dd l ,
+    \label{eq:Qstrip}
+  \end{equation}
+  where the mean in $\langle\cdot,\cdot\rangle$ is over a period $4\pi$. Let $\mathcal{X}$ be the space of the
+  functions on $\Sigma$ with a finite Dirichlet integral that vanish on $\{\vartheta=\pi/2,\ l<0\}$. For
+  $\Phi\in\mathcal{X}$ and $l<0$,
+  \begin{equation}
+    \Phi(l,0)^2\le\frac\pi2\int_0^{\pi/2}\Phi_\vartheta^2\,\dd\vartheta, \qquad
+    \int_0^{\pi/2}\Phi^2\,\dd\vartheta\le\int_0^{\pi/2}\Phi_\vartheta^2\,\dd\vartheta .
+    \label{eq:poincare}
+  \end{equation}
+  We fix $s_*$ so large that also $M_*\ee^{-s_*/2}\le c_0$. Let
+  $\delta_0=1-\frac\pi2(c_0+\frac1{50})>\frac1{20}$, let
+  $I_a=[\log a-s_*,\log a+s_*]$ if $\log a+s_*+1\le0$ and $I_a=\emptyset$ otherwise, and $I_0=[-2s_*-1,0]$. By
+  \cref{eq:Wbounds} $W_a\le c_0+\frac1{50}+M_*(1_{I_a}+1_{I_0})$ for $l<0$, so by
+  \cref{eq:poincare}, for the functions $\Phi$ of \cref{eq:Qstrip},
+  \begin{multline}
+    Q_a[\Phi]\ge\delta_0\int_{\Sigma\cap\{l<0\}}\abs{\nabla\Phi}^2+\int_{\Sigma\cap\{l>0\}}\abs{\nabla\Phi}^2\\
+      -M_*\int_{I_a}\Phi(l,0)^2\,\dd l-M_*\int_{-2s_*-1}^\infty\min\bigl(1,\ee^{-l/2}\bigr)\Phi(l,0)^2\,\dd l .
+    \label{eq:Qlower}
+  \end{multline}
+
+  \emph{The two compact terms.} Let $R=(-s_*-1,s_*+1)\times(0,\pi/2)$ and let $\mathcal{X}_1$ be the space of
+  the functions in $H^1(R)$ that vanish on the side $\vartheta=\pi/2$, with the norm
+  $(\int_R\abs{\nabla\Psi}^2)^{1/2}$, which is equivalent to that of $H^1(R)$ by \cref{eq:poincare}. The trace
+  $\Psi\mapsto\Psi(\cdot,0)$ is compact from $H^1(R)$ to $L^2(-s_*,s_*)$, so there is a closed subspace of
+  $\mathcal{X}_1$ of finite codimension $n_1$ on which
+  $M_*\int_{-s_*}^{s_*}\Psi(l,0)^2\,\dd l\le\frac{\delta_0}{4}\int_R\abs{\nabla\Psi}^2$. Let $\mathcal{X}_2$ be the space
+  of the functions on $\Sigma_2=(-2s_*-2,\infty)\times(0,\pi/2)$ with a finite Dirichlet integral that vanish on
+  $\{\vartheta=\pi/2,\ l<0\}$, with the norm $\norm{\Psi}_2=(\int_{\Sigma_2}\abs{\nabla\Psi}^2)^{1/2}$. For $l\ge0$ let
+  $\bar\Psi(l)$ be the mean of $\Psi(l,\cdot)$. Then $(\Psi(l,0)-\bar\Psi(l))^2\le\frac\pi2\int\Psi_\vartheta^2\,\dd\vartheta$,
+  and $\bar\Psi(l)^2\le2\bar\Psi(l_0)^2+2(l-l_0)\int_{l_0}^l\bar\Psi'^2$ for $-1<l_0<0$, where
+  $\bar\Psi(l_0)^2\le\frac2\pi\int\Psi_\vartheta(l_0,\vartheta)^2\,\dd\vartheta$ by \cref{eq:poincare}. The mean over
+  $l_0$ gives
+  \[
+    \Psi(l,0)^2\le\pi\int_0^{\pi/2}\Psi_\vartheta(l,\vartheta)^2\,\dd\vartheta+3\,(l+1)\norm{\Psi}_2^2 \qquad\text{for }l\ge0,
+  \]
+  and in the same way $\int_0^{\pi/2}\Psi(l,\vartheta)^2\,\dd\vartheta$ is bounded by a multiple of
+  $\int\Psi_\vartheta^2\,\dd\vartheta+(l+1)\norm{\Psi}_2^2$. So the norm of $\mathcal{X}_2$ controls that of $H^1$ on
+  the bounded parts of $\Sigma_2$, where the trace is compact, and
+  $\int_{l_1}^\infty\ee^{-l/2}\Psi(l,0)^2\,\dd l\le(\pi\ee^{-l_1/2}+3\int_{l_1}^\infty(l+1)\ee^{-l/2}\,\dd l)\norm{\Psi}_2^2$ tends
+  to zero with $l_1\to\infty$ uniformly on the unit ball. Hence the last form in \cref{eq:Qlower} is compact on
+  $\mathcal{X}_2$, and there is a closed subspace of finite codimension $n_2$ on which it is at most
+  $\frac{\delta_0}{4}\norm{\Psi}_2^2$.
+
+  \emph{The count.} Suppose that $\Lop_a$ has more than $N=n_1+n_2$ eigenvalues in $(-\infty,0]$ on the odd
+  functions that change their sign under the shift by $2\pi$. Their eigenfunctions span a space on which
+  $\langle f,\Lop_af\rangle\le0$, and the extensions $\Phi$ of its elements form a subspace of $\mathcal{X}$ of
+  the same dimension. It contains a function $\Phi\ne0$ whose translate $\Phi(\cdot+\log a,\cdot)$, restricted
+  to $R$, lies in the first subspace, if $I_a$ is not empty, and whose restriction to $\Sigma_2$ lies in the
+  second. For this function the last two terms of \cref{eq:Qlower} are at most
+  $\frac{\delta_0}{4}\int_{\Sigma\cap\{l<0\}}\abs{\nabla\Phi}^2+\frac{\delta_0}{4}\int_\Sigma\abs{\nabla\Phi}^2$,
+  because $R+\log a$ lies in $\{l<0\}$. So $Q_a[\Phi]\ge\frac{\delta_0}{2}\int_\Sigma\abs{\nabla\Phi}^2>0$, which
+  contradicts \cref{eq:Qstrip}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:doubling}]
+  We use the proof of \citet[Thm.~5]{hernanz2026} in the class of the functions that change their sign under
+  the shift by $2\pi$, as it is used in the proof of \citet[Thm.~7]{hernanz2026}. For a regular wave it gives
+  numbers $\alpha_*>0$ and $k_*$ and real symmetric matrices $C(\alpha)$ of size $2k_*$, analytic in
+  $\alpha\in[0,\alpha_*]$, with the following properties
+  \citep[Lemmas~8, 9, 12--15, \S8.7 and \S9.3]{hernanz2026}. All real
+  eigenvalues with eigenfunctions in this class are smaller than $\alpha_*$, and for $\alpha>0$ the dimension of
+  the space of the eigenfunctions in this class is that of the kernel of $C(\alpha)$. The matrix $C(\alpha_*)$ is
+  invertible and has $k_*$ negative eigenvalues. The matrix $C(0)$ is the direct sum of two matrices
+  $C_{\mathrm e}$ and $-C_{\mathrm o}$ of size $k_*$, and the numbers of negative and of zero eigenvalues of
+  $C_{\mathrm e}$ and of $C_{\mathrm o}$ are those of $L$ on the even and on the odd functions of the class
+  \citep[Lemma~10 and the paragraph after it]{hernanz2026}. By \cref{eq:congruence}, which holds on these
+  functions and respects the parity, these are the numbers for $\Lop_a$. So by \cref{lem:oddanti} the matrix
+  $-C_{\mathrm o}$ has at least $k_*-N$ negative eigenvalues, the matrix $C(0)$ has at least $m_2(a)+k_*-N$, and
+  so has $C(\alpha)$ for small $\alpha>0$. The number of negative eigenvalues of $C(\alpha)$ changes only at the
+  zeros of its determinant, which are finitely many, and at each of them by at most the dimension of the kernel.
+  Hence there are at least $m_2(a)-N$ real positive eigenvalues, counted with these dimensions, and
+  $m_2(a)\ge(\kappa/\pi)\log(1/a)-C$ by \cref{thm:subharmonic}(a).
+\end{proof}
+
+The upper bound of \cref{thm:subharmonic}(a) for $q=2$ is a comparison of two boundary conditions under the
+trough.
+
+\begin{proof}[Proof of \cref{thm:subharmonic}(a), the upper bound for $q=2$]
+  Let $\mathcal{D}=\{0<\phi<\pi,\ \psi>0\}$ be the part of the fluid between the lines under a crest and under
+  the next trough, and for a function $\Phi$ on $\mathcal{D}$ with a finite Dirichlet integral let
+  \[
+    Q[\Phi]=\int_{\mathcal{D}}\abs{\nabla\Phi}^2\,\dd\phi\,\dd\psi-\int_0^\pi V_a(u)\,\Phi(u,0)^2\,\dd u .
+  \]
+  An even function $f\in H^{1/2}$ with $f(u+2\pi)=-f(u)$ has a harmonic extension $\Phi$ that is even
+  about the line $\phi=0$ and vanishes on the line $\phi=\pi$, and $\pi\langle f,\Lop_af\rangle=Q[\Phi]$ as in
+  \cref{eq:Qstrip}. So there is a space $E$ of dimension $m_2(a)$ of functions on $\mathcal{D}$ on which $Q$ is
+  negative, except at zero. If $\Phi\in E$ vanishes on the surface, then $Q[\Phi]\ge0$, so $\Phi=0$: the traces
+  $\Phi(\cdot,0)$ of the elements of $E$ form a space of dimension $m_2(a)$. Let $g\ne0$ be such a trace,
+  extended to an even function of period $2\pi$. The function $\Phi$, reflected evenly in the lines $\phi=0$ and
+  $\phi=\pi$, is a function of period $2\pi$ with locally finite Dirichlet integral and the trace $g$. So
+  $g\in H^{1/2}$, and by the principle of Dirichlet the harmonic extension of $g$ has a Dirichlet integral over
+  $\mathcal{D}$ that is not larger than that of $\Phi$. With the mean over a period $2\pi$ this is
+  $\pi\langle g,\Lop_ag\rangle\le Q[\Phi]<0$. Hence $\Lop_a$ is negative on a space of even functions of period
+  $2\pi$ of dimension $m_2(a)$, and $m_2(a)\le m(a)$ by \cref{eq:congruence}.
+\end{proof}
+
+The argument uses only that the wave is regular and symmetric: the functions of $N_2$ satisfy a Dirichlet
+condition under the troughs, the even functions of period $2\pi$ a Neumann condition, and the quadratic form
+is the same.
